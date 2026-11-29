@@ -1676,6 +1676,16 @@
    "name": "Adovany FC",
    "fixtures": [
     {
+     "round": 3,
+     "date": "Ne 29.11.26",
+     "time": "17:30",
+     "venue_code": "ZAK",
+     "opponent": "SoClose United",
+     "home": false,
+     "score": "2:4",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Ne 22.11.26",
      "time": "16:15",
@@ -1764,16 +1774,6 @@
      "home": false,
      "score": "3:3",
      "official": true
-    },
-    {
-     "round": 3,
-     "date": "Ne 29.11.26",
-     "time": "17:30",
-     "venue_code": "ZAK",
-     "opponent": "SoClose United",
-     "home": false,
-     "score": "",
-     "official": false
     },
     {
      "round": 11,
@@ -3086,6 +3086,16 @@
    "name": "Al Nasser FC A",
    "fixtures": [
     {
+     "round": 4,
+     "date": "Ne 29.11.26",
+     "time": "16:15",
+     "venue_code": "ZAK",
+     "opponent": "United clans",
+     "home": false,
+     "score": "3:1",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Ne 22.11.26",
      "time": "17:30",
@@ -3174,16 +3184,6 @@
      "home": true,
      "score": "4:4",
      "official": true
-    },
-    {
-     "round": 4,
-     "date": "Ne 29.11.26",
-     "time": "16:15",
-     "venue_code": "ZAK",
-     "opponent": "United clans",
-     "home": false,
-     "score": "",
-     "official": false
     },
     {
      "round": 11,
@@ -12396,6 +12396,16 @@
    "name": "Buzuluk Úvaly FC",
    "fixtures": [
     {
+     "round": 6,
+     "date": "Ne 29.11.26",
+     "time": "18:45",
+     "venue_code": "ZAK",
+     "opponent": "Prádelna TJ",
+     "home": false,
+     "score": "1:9",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Ne 22.11.26",
      "time": "19:45",
@@ -12484,16 +12494,6 @@
      "home": true,
      "score": "3:0",
      "official": true
-    },
-    {
-     "round": 6,
-     "date": "Ne 29.11.26",
-     "time": "18:45",
-     "venue_code": "ZAK",
-     "opponent": "Prádelna TJ",
-     "home": false,
-     "score": "",
-     "official": false
     },
     {
      "round": 11,
@@ -21786,6 +21786,16 @@
    "name": "Drsný šrouby",
    "fixtures": [
     {
+     "round": 4,
+     "date": "Ne 29.11.26",
+     "time": "15:00",
+     "venue_code": "ZAK",
+     "opponent": "Újezd 615 TFC",
+     "home": true,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Ne 22.11.26",
      "time": "17:30",
@@ -21874,16 +21884,6 @@
      "home": false,
      "score": "7:2",
      "official": true
-    },
-    {
-     "round": 4,
-     "date": "Ne 29.11.26",
-     "time": "15:00",
-     "venue_code": "ZAK",
-     "opponent": "Újezd 615 TFC",
-     "home": true,
-     "score": "",
-     "official": false
     },
     {
      "round": 11,
@@ -72566,6 +72566,16 @@
    "name": "Prádelna TJ",
    "fixtures": [
     {
+     "round": 6,
+     "date": "Ne 29.11.26",
+     "time": "18:45",
+     "venue_code": "ZAK",
+     "opponent": "Buzuluk Úvaly FC",
+     "home": true,
+     "score": "1:9",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Ne 22.11.26",
      "time": "20:00",
@@ -72654,16 +72664,6 @@
      "home": false,
      "score": "4:1",
      "official": true
-    },
-    {
-     "round": 6,
-     "date": "Ne 29.11.26",
-     "time": "18:45",
-     "venue_code": "ZAK",
-     "opponent": "Buzuluk Úvaly FC",
-     "home": true,
-     "score": "",
-     "official": false
     },
     {
      "round": 11,
@@ -87616,6 +87616,16 @@
    "name": "SoClose United",
    "fixtures": [
     {
+     "round": 3,
+     "date": "Ne 29.11.26",
+     "time": "17:30",
+     "venue_code": "ZAK",
+     "opponent": "Adovany FC",
+     "home": true,
+     "score": "2:4",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Ne 22.11.26",
      "time": "18:45",
@@ -87704,16 +87714,6 @@
      "home": true,
      "score": "1:6",
      "official": true
-    },
-    {
-     "round": 3,
-     "date": "Ne 29.11.26",
-     "time": "17:30",
-     "venue_code": "ZAK",
-     "opponent": "Adovany FC",
-     "home": true,
-     "score": "",
-     "official": false
     },
     {
      "round": 11,
@@ -101046,6 +101046,16 @@
    "name": "Újezd 615 TFC",
    "fixtures": [
     {
+     "round": 4,
+     "date": "Ne 29.11.26",
+     "time": "15:00",
+     "venue_code": "ZAK",
+     "opponent": "Drsný šrouby",
+     "home": false,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Ne 22.11.26",
      "time": "19:45",
@@ -101134,16 +101144,6 @@
      "home": false,
      "score": "4:1",
      "official": true
-    },
-    {
-     "round": 4,
-     "date": "Ne 29.11.26",
-     "time": "15:00",
-     "venue_code": "ZAK",
-     "opponent": "Drsný šrouby",
-     "home": false,
-     "score": "",
-     "official": false
     },
     {
      "round": 11,
@@ -101976,6 +101976,16 @@
    "name": "United clans",
    "fixtures": [
     {
+     "round": 4,
+     "date": "Ne 29.11.26",
+     "time": "16:15",
+     "venue_code": "ZAK",
+     "opponent": "Al Nasser FC A",
+     "home": true,
+     "score": "3:1",
+     "official": false
+    },
+    {
      "round": 9,
      "date": "Ne 8.11.26",
      "time": "19:45",
@@ -102054,16 +102064,6 @@
      "home": false,
      "score": "6:2",
      "official": true
-    },
-    {
-     "round": 4,
-     "date": "Ne 29.11.26",
-     "time": "16:15",
-     "venue_code": "ZAK",
-     "opponent": "Al Nasser FC A",
-     "home": true,
-     "score": "",
-     "official": false
     },
     {
      "round": 10,
