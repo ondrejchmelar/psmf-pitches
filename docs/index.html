@@ -304,7 +304,7 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 /* The group table, behind the Tabulka tab. Zones are a stripe down the place
    column and a rule under the last place of each, so it reads as psmf.cz's
    does; Výhled says what each side is still playing for. */
-.gt table { min-width:720px; }
+.gt table { min-width:720px; } .gt td.out .rng{display:block;margin:5px 0 0}
 .gt td, .gt th { padding:9px 10px; }
 .gt td.pos { font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace; text-align:right;
   width:40px; border-left:3px solid transparent; color:var(--muted); }
@@ -346,11 +346,16 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .rgax { position:relative; height:12px; margin-top:8px; font:600 10px/12px ui-monospace,SFMono-Regular,Menlo,monospace;
   letter-spacing:0; color:var(--faint); }
 .rgax span { position:absolute; transform:translateX(-50%); }
-.gt td.rg { white-space:nowrap; }
-.gt td.rg.up .rng { color:var(--home); } .gt td.rg.dn .rng { color:var(--away); }
 .togo { display:flex; flex-direction:column; gap:3px; font-size:13.5px; white-space:nowrap; }
+.gt .togo { flex-direction:row; align-items:center; gap:8px; }
+.togo .nx { position:relative; font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted);
+  padding:3px 5px; border:1px solid var(--rule); border-radius:2px; cursor:default; }
+.togo .nx .pop { display:none; position:absolute; right:0; top:calc(100% + 6px); z-index:5; flex-direction:column; gap:5px;
+  padding:10px 12px; background:var(--surface); border:1px solid var(--rule); box-shadow:0 4px 14px rgba(0,0,0,.12);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:13.5px; font-weight:400; line-height:1.3; color:var(--ink); }
+.togo .nx.up .pop { top:auto; bottom:calc(100% + 6px); }
+.togo .nx:hover .pop, .togo .nx:focus .pop { display:flex; }
 .togo .when { color:var(--faint); font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; margin-right:7px; }
-.togo .at { color:var(--faint); margin-right:3px; }
 .togo .op, .gt .op { color:var(--faint); font-size:12px; margin-left:4px; }
 /* On a phone the record is psmf.cz's to show: its three columns go, so the
    outlook is on screen and only the remaining matches scroll. */
@@ -368,7 +373,7 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
 .gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
 .gtleg i.zu { background:var(--home); } .gtleg i.zd { background:var(--away); }
-/* Rozpis | Tabulka | Možná umístění. Labels on a rule, the open one
+/* Rozpis | Tabulka. Labels on a rule, the open one
    underlined in the accent -- tabs rather than buttons, so they read as views
    of one team. The fixtures stay the default; the choice rides in the URL. */
 .tabs { display:flex; gap:4px; margin:0 0 16px; border-bottom:1px solid var(--rule);
@@ -880,6 +885,11 @@ function groupBlock(t) {
   const short = d => (d || '').replace(/\.\d{2}$/, '.');
   const TAGS = {up: 'postup jistý', upr: 'hraje o postup', dnr: 'hraje o záchranu', dn: 'sestupuje',
     t3: 'možná postoupí', upd: 'postupuje'};
+  const X = q => ((q - 0.5) / N * 100).toFixed(2) + '%';
+  const W = n => (n / N * 100).toFixed(2) + '%';
+  const zones = (lastUp ? `<i class="zu" style="left:0;width:${W(lastUp)}"></i>` : '')
+    + (third ? `<i class="zt" style="left:${W(2)};width:${W(1)}"></i>` : '')
+    + (g.dn.length ? `<i class="zd" style="left:${W(firstDn - 1)};width:${W(N - firstDn + 1)}"></i>` : '');
   const rows = g.r.map((r, i) => {
     const [n, z, v, d, l, gf, ga, b] = r;
     const p = i + 1;
@@ -893,7 +903,7 @@ function groupBlock(t) {
     const st = !left.length
       ? (up.has(p) ? 'upd' : dn.has(p) ? 'dn' : third && p === 3 ? 't3' : '')
       : hi <= lastUp ? 'up' : lo >= firstDn ? 'dn'
-      : lo <= lastUp || (third && lo <= 3) ? 'upr' : hi >= firstDn ? 'dnr' : '';
+      : lo === 1 && hi === N ? '' : lo <= lastUp || (third && lo <= 3) ? 'upr' : hi >= firstDn ? 'dnr' : '';
     const rng = lo === hi ? `${lo}.` : `${lo}.–${hi}.`;
     const opp = kitByName.get(n.toLowerCase());
     return `<tr class="${cls}">
@@ -901,34 +911,17 @@ function groupBlock(t) {
       <td><span class="tn">${n === t.name ? esc(n) : teamLink(n)}${opp ? kit(opp.sw, opp.kit) : ''}</span></td>
       <td class="num hx">${z}</td><td class="num hx">${v}–${d}–${l}</td><td class="num b">${b}${ded ? `<sup title="Odečteno ${-ded} b.">&minus;${-ded}</sup>` : ''}</td>
       <td class="num sk">${gf}:${ga}</td>
-      <td class="out">${st ? `<span class="st ${st}">${TAGS[st]}</span>` : '<span class="st">—</span>'}${
+      <td class="out">${st ? `<span class="st ${st}">${TAGS[st]}</span>` : lo === 1 && hi === N ? '' : '<span class="st">—</span>'}${
         left.length ? `<span class="rng" title="Kde ještě může skončit">${rng}</span>` : ''}</td>
+      ${left.length ? `<td><div class="rgbar${n === t.name ? ' me' : ''}">${zones}
+        <b class="rspan ${hi <= lastUp ? 'up' : lo >= firstDn ? 'dn' : ''}" style="left:${X(lo)};width:${W(hi - lo)}"></b><b class="rdot" style="left:${X(p)}"></b></div></td>
+      <td>${mine.length ? (() => {
+        const ms = mine.slice().sort((a, b) => when(a) - when(b));
+        const one = m => { const o = m.home === n ? m.away : m.home;
+          return `<span><span class="when">${esc(short(m.d))}</span>${esc(o)}<span class="op">${pos.get(o)}.</span></span>`; };
+        return `<div class="togo">${one(ms[0])}${ms.length > 1 ? `<span class="nx${i >= N / 2 ? ' up' : ''}" tabindex="0">+${ms.length - 1}<span class="pop">${ms.slice(1).map(one).join('')}</span></span>` : ''}</div>`;
+      })() : '<span class="op">dohráno</span>'}</td>` : ''}
     </tr>`;
-  }).join('');
-  // Možná umístění: the same teams, each drawn as every place it can still
-  // finish -- a bar from best to worst over the zones, a dot where it is now.
-  const X = q => ((q - 0.5) / N * 100).toFixed(2) + '%';
-  const W = n => (n / N * 100).toFixed(2) + '%';
-  const zones = (lastUp ? `<i class="zu" style="left:0;width:${W(lastUp)}"></i>` : '')
-    + (third ? `<i class="zt" style="left:${W(2)};width:${W(1)}"></i>` : '')
-    + (g.dn.length ? `<i class="zd" style="left:${W(firstDn - 1)};width:${W(N - firstDn + 1)}"></i>` : '');
-  const raceRows = !left.length ? '' : g.r.map((r, i) => {
-    const n = r[0], p = i + 1;
-    const lo = race.best[i], hi = race.worst[i];
-    const fate = hi <= lastUp ? 'up' : lo >= firstDn ? 'dn' : '';
-    const cls = [up.has(p) ? 'z-up' : dn.has(p) ? 'z-down' : third && p === 3 ? 'z-third' : '',
-      n === t.name ? 'me' : '', (p === lastUp || p === firstDn - 1 || (third && p === 3)) && p < N ? 'cut' : ''].join(' ');
-    const mine = left.filter(m => m.home === n || m.away === n);
-    return `<tr class="${cls}"><td class="pos">${p}.</td>
-      <td><span class="tn">${n === t.name ? esc(n) : teamLink(n)}</span></td>
-      <td class="num b">${r[7]}</td>
-      <td><div class="rgbar${n === t.name ? ' me' : ''}">${zones}
-        <b class="rspan ${fate}" style="left:${X(lo)};width:${W(hi - lo)}"></b><b class="rdot" style="left:${X(p)}"></b></div></td>
-      <td class="rg ${fate}"><span class="rng">${lo === hi ? lo + '.' : lo + '.–' + hi + '.'}</span></td>
-      <td>${mine.length ? '<div class="togo">' + mine.map(m => {
-        const o = m.home === n ? m.away : m.home;
-        return `<span><span class="when">${esc(short(m.d))}</span>${m.home === n ? '' : '<span class="at" title="venku">@</span>'}${esc(o)}<span class="op">${pos.get(o)}.</span></span>`;
-      }).join('') + '</div>' : '<span class="op">dohráno</span>'}</td></tr>`;
   }).join('');
   const axis = Array.from({length: N}, (_, i) => `<span${i % 2 ? ' class="ev"' : ''} style="left:${X(i + 1)}">${i + 1}</span>`).join('');
   const t3 = third && g.t3r ? ` Ze 3. míst postupují nejlepší ${g.t3} z ${g.t3r[1]} skupin — třetí této skupiny je teď ${g.t3r[0]}. (body, rozdíl skóre, góly).` : '';
@@ -936,17 +929,12 @@ function groupBlock(t) {
   const dnTxt = g.dn.length ? `sestupuje ${g.dn.length === 1 ? g.dn[0] + '.' : firstDn + '.–' + Math.max(...g.dn) + '.'}` : 'nikdo nesestupuje';
   const togo = left.length ? `zbývá ${left.length} ${left.length === 1 ? 'zápas' : left.length < 5 ? 'zápasy' : 'zápasů'}` : 'dohráno';
   const legend = `<p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(t.div)}, ${togo}</span></p>`;
-  const raceHtml = !left.length ? '' : `<div class="scroll gt"><table>
-      <thead><tr><th></th><th>Tým</th><th class="num">B</th>
-      <th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th></th><th>Zbývá</th></tr></thead>
-      <tbody>${raceRows}</tbody></table></div>${legend}
-    <p class="nt">Každý pruh je to, kam až tým může dojít, když se zkusí všechny výsledky zbývajících zápasů (výhra, remíza, prohra); tečka je dnešní místo. Kde by o pořadí rozhodovalo skóre, počítá se s oběma možnostmi.${t3}</p>`;
-  return {race: raceHtml, table: `<div class="scroll gt"><table>
+  return {table: `<div class="scroll gt"><table>
       <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num">B</th><th class="num sk">Skóre</th>
-      <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th></tr></thead>
+      <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th>${left.length ? `<th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th>Zbývá</th>` : ''}</tr></thead>
       <tbody>${rows}</tbody></table></div>
     ${legend}
-    <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů; rozmezí vedle něj je, kde tým ještě může skončit.${t3}</p>`};
+    <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů (výhra, remíza, prohra): rozmezí a pruh ukazují, kde tým ještě může skončit, tečka je dnešní místo. Kde by o pořadí rozhodovalo skóre, počítá se s oběma možnostmi.${t3}</p>`};
 }
 
 function bioLine(t) {
@@ -1384,16 +1372,15 @@ function renderTeam(i) {
   // the only place a reader can check it or see what we leave out.
   const psmf = t.u ? 'https://www.psmf.cz' + t.u : '';
   const gb = groupBlock(t);
-  const table = gb && gb.table, raceView = gb && gb.race;
+  const table = gb && gb.table;
   let tab = 'r';
   try {
     const q = new URLSearchParams(location.search).get('tab');
-    tab = q === 'tabulka' && table ? 't' : q === 'umisteni' && raceView ? 'u' : 'r';
+    tab = (q === 'tabulka' || q === 'umisteni') && table ? 't' : 'r';
   } catch (e) { }
   const tabs = table ? `<div class="tabs" role="tablist">
         <button type="button" role="tab" data-tab="r" aria-selected="${tab === 'r'}">Rozpis</button>
-        <button type="button" role="tab" data-tab="t" aria-selected="${tab === 't'}">Tabulka</button>${
-        raceView ? `<button type="button" role="tab" data-tab="u" aria-selected="${tab === 'u'}">Možná umístění</button>` : ''}</div>` : '';
+        <button type="button" role="tab" data-tab="t" aria-selected="${tab === 't'}">Tabulka</button></div>` : '';
   host.innerHTML = `
     <hr class="rule">
     <div class="h2row">
@@ -1404,7 +1391,6 @@ function renderTeam(i) {
     ${bioLine(t)}
     ${tabs}
     ${table ? `<div class="tabpane" data-pane="t"${tab === 't' ? '' : ' hidden'}>${table}</div>` : ''}
-    ${raceView ? `<div class="tabpane" data-pane="u"${tab === 'u' ? '' : ' hidden'}>${raceView}</div>` : ''}
     <div class="tabpane" data-pane="r"${tab === 'r' ? '' : ' hidden'}>
     <div class="scroll"><table>
       <thead><tr><th>K</th><th>Datum</th>
@@ -1442,7 +1428,7 @@ function renderTeam(i) {
     try {
       const u = new URL(location.href);
       if (k === 'r') u.searchParams.delete('tab');
-      else u.searchParams.set('tab', k === 't' ? 'tabulka' : 'umisteni');
+      else u.searchParams.set('tab', 'tabulka');
       history.replaceState(null, '', u);
     } catch (e) { }
   }));

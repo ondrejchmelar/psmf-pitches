@@ -137,8 +137,8 @@ would otherwise stamp every photo with today and expire every reader's cache
 nightly for nothing.
 
 Every team's group table sits behind tabs in the team's heading — Rozpis |
-Tabulka | Možná umístění (`?tab=tabulka`, `?tab=umisteni`, replaced rather than pushed, so Back still means the
-previous team), from psmf.cz's **výsledná**
+Tabulka (`?tab=tabulka`, replaced rather than pushed, so Back still means the
+previous team; the old `?tab=umisteni` lands there too), from psmf.cz's **výsledná**
 table rather than the průběžná one or our own count: it carries point
 deductions (27 sides had some by December, Pražská eS on −2), and it already
 orders ties by the rules — head-to-head mini-table, then goal difference — where
@@ -154,9 +154,14 @@ VL send their best thirds up across groups, ranked without head-to-head).
 
 Its Výhled column says what each side is still playing for — postup jistý,
 hraje o postup, hraje o záchranu, sestupuje — with the places it can still
-finish beside it. Možná umístění draws the same range as a bar over the zones,
-a dot where each side is now — what English football calls the permutations —
-with Zbývá, the matches left, beside it. The range comes from every
+finish beside it, and nothing at all while that is every place in the group —
+early in a season it is, for everybody, and a column of "hraje o postup" says
+nothing. The same table draws the range as a bar over the zones, a dot where
+each side is now — what English football calls the permutations — and Zbývá,
+the next match, with the rest behind a "+N" that opens on hover or tap. All of
+them listed made a row seven lines tall in October. Those two were a third tab,
+Možná umístění, until it was merged in; on a phone they are past the sideways
+scroll. The popover class is `.nx`: `.more` is taken by the programme button. The range comes from every
 win/draw/loss combination of the matches left (up to 3^11, else plain point
 bounds), ties split by mini-table points where those decide and left open where
 only goals could. A past match with no score is dropped once the table says both
