@@ -1592,7 +1592,7 @@ function whatIf(t, g, left, pos) {
   const mj = myJ[0], mm = left[mj], opp = mm.home === me ? mm.away : mm.home;
   const mine = o => all.filter(k => S.res(k, mj) === (mm.home === me ? o : 2 - o));
   const R = [['V', 'Výhra', 0], ['R', 'Remíza', 1], ['P', 'Prohra', 2]];
-  const head = `<p class="wih">Co když… <span class="op">${esc(me)} ${mm.home === me ? 'doma' : 'venku'} s ${esc(opp)} (${pos.get(opp)}.)${
+  const head = `<p class="wih">Co když… <span class="op">${esc(me)} – ${esc(opp)} (${pos.get(opp)}.)${
     myJ.length > 1 ? ', pak ještě jeden zápas' : ''}</span></p>`;
   const j = split(all, [mj]);
   const notes = [];
