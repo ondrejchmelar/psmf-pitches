@@ -1448,7 +1448,7 @@ function renderTeam(i) {
     histFor(t).then(data => {
       if (shown !== i || (!data.cr && !data.sq)) return;
       const head = `<hr class="rule"><h2>${esc(t.name)} &middot; ${
-        data.sq ? 'co je zapsáno' : 'kudy prošel ligou'}</h2>`;
+        'historie'}</h2>`;
       box.innerHTML = head + (data.cr ? careerLine(data.cr) : '')
         + (data.sq ? '<div id="sqbox"></div>' : '');
       if (!data.sq) return;
