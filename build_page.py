@@ -1537,21 +1537,56 @@ function groupRace(rows, left) {
 // mini-table cannot be read past its points. Returns 1 when y finishes above
 // x, 0 when below, 0.5 when only goals not yet scored can say.
 function tieCmp(T, tied, x, y, os) {
-  const {h2h, gl, gd, L, pairLeft} = T;
+  const {h2h, gl, gd, gf, L} = T;
   const sum = (i, f) => tied.reduce((s, j) => s + (j === i ? 0 : f(i, j)), 0);
+  // 1. mini-table points (with two level, that is just their meetings)
   const a = sum(y, (i, j) => h2h[i][j]), b = sum(x, (i, j) => h2h[i][j]);
   if (a !== b) return a > b ? 1 : 0;
-  if (tied.some(i => tied.some(j => i !== j && pairLeft.has(i * 64 + j)))) return 0.5;
+  // 2. four or more level: the meeting of the two still level decides next
+  if (tied.length >= 4 && h2h[y][x] !== h2h[x][y]) return h2h[y][x] > h2h[x][y] ? 1 : 0;
+  // 3.-4. the mini-table's goal difference, then its goals; 5.-6. the same
+  // over the whole season. Goals still to come are known only by their sign,
+  // so each is the range of (y's figure - x's), with a meeting of x and y
+  // counted once for both of them: a 1:0 there is +1 to one and -1 to the
+  // other, and a draw adds the same goals to each.
+  const diff = mini => { let gl0 = 0, gh = 0, fl = 0, fh = 0;
+    const add = (a, b, c, d) => { gl0 += a; gh += b; fl += c; fh += d; };
+    L.forEach(([p, q], j) => {
+      const o = os[j], hasX = p === x || q === x, hasY = p === y || q === y;
+      if (!hasX && !hasY) return;
+      const other = hasX && hasY ? null : (p === x || p === y) ? q : p;
+      if (mini && other !== null && !tied.includes(other)) return;
+      const yWins = hasY && ((p === y) === (o === 0)) && o !== 1;
+      const xWins = hasX && ((p === x) === (o === 0)) && o !== 1;
+      if (hasX && hasY) {  // they meet
+        if (o === 1) return;
+        if (yWins) add(2, Infinity, 1, Infinity); else add(-Infinity, -2, -Infinity, -1);
+      } else if (hasY) {
+        if (o === 1) add(0, 0, 0, Infinity); else if (yWins) add(1, Infinity, 1, Infinity); else add(-Infinity, -1, 0, Infinity);
+      } else {
+        if (o === 1) add(0, 0, -Infinity, 0); else if (xWins) add(-Infinity, -1, -Infinity, -1); else add(1, Infinity, -Infinity, 0);
+      }
+    });
+    return [gl0, gh, fl, fh];
+  };
+  // 1 y above, 0 x above, null level, '1=' y above or level, '0=' x above or
+  // level, 0.5 either way
+  const decide = ([a, b, c, d]) => (a > 0 || (a >= 0 && c > 0)) ? 1 : (b < 0 || (b <= 0 && d < 0)) ? 0
+    : (a === 0 && b === 0 && c === 0 && d === 0) ? null
+    : (a >= 0 && c >= 0) ? '1=' : (b <= 0 && d <= 0) ? '0=' : 0.5;
   const md = i => sum(i, (p, q) => gl[p][q] - gl[q][p]), mf = i => sum(i, (p, q) => gl[p][q]);
-  if (md(y) !== md(x)) return md(y) > md(x) ? 1 : 0;
-  if (mf(y) !== mf(x)) return mf(y) > mf(x) ? 1 : 0;
-  const span = i => { let lo = gd[i], hi = gd[i];
-    L.forEach(([p, q], j) => { if (p !== i && q !== i) return; const o = os[j];
-      if (o === 1) return; if ((p === i) === (o === 0)) { lo += 1; hi = Infinity; } else { lo = -Infinity; hi -= 1; } });
-    return [lo, hi]; };
-  const [ya, yb] = span(y), [xa, xb] = span(x);
-  return ya > xb ? 1 : xa > yb ? 0 : 0.5;
+  const [ma, mb, mc, mdd] = diff(true), dm = md(y) - md(x), fm = mf(y) - mf(x);
+  const m = decide([ma + dm, mb + dm, mc + fm, mdd + fm]);
+  if (m === 1 || m === 0 || m === 0.5) return m;
+  const [oa, ob, oc, od] = diff(false), dg = gd[y] - gd[x], fg = gf[y] - gf[x];
+  const v = decide([oa + dg, ob + dg, oc + fg, od + fg]);
+  // level in the mini-table, or possibly: the season's goals settle it only
+  // if they point the same way; past them the rules go to a play-off or the lot
+  if (m === null) return v === 1 || v === 0 ? v : 0.5;
+  if (m === '1=') return v === 1 ? 1 : 0.5;
+  return v === 0 ? 0 : 0.5;
 }
+
 function tieBase(rows, played, L) {
   const N = rows.length, idx = new Map(rows.map((r, i) => [r[0], i]));
   const h2h = Array.from({length: N}, () => Array(N).fill(0));
@@ -1564,7 +1599,7 @@ function tieBase(rows, played, L) {
     gl[a][b] += m.hg; gl[b][a] += m.ag;
   }
   const pairLeft = new Set(L.flatMap(([a, b]) => [a * 64 + b, b * 64 + a]));
-  return {idx, h2h, gl, gd: rows.map(r => r[5] - r[6]), L, pairLeft};
+  return {idx, h2h, gl, gd: rows.map(r => r[5] - r[6]), gf: rows.map(r => r[5]), L, pairLeft};
 }
 
 // Co když: the last rounds, from the picked team's side. Every way the matches

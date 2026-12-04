@@ -1,0 +1,21 @@
+name: Testy tabulek
+
+# The group table's ranges and the Co když grid, checked against a brute-force
+# oracle that plays out real scorelines by SŘ čl. 10. See tests/race.test.mjs.
+on:
+  push:
+    paths: ["build_page.py", "tests/**", ".github/workflows/tests.yml"]
+  pull_request:
+    paths: ["build_page.py", "tests/**"]
+  workflow_dispatch:
+
+jobs:
+  race:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test tests/race.test.mjs
