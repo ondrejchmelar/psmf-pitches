@@ -325,7 +325,7 @@ def line(slug, comp):
         for row in standings.get(season, {}).get(div, []):
             if row[1] == slug and int(row[2]) > 0:
                 rec = [season_code(season), div, row[0],
-                       len(standings[season][div])] + row[2:]
+                       len(standings[season][div])] + row[2:8]
         out.append(rec)
     return out
 

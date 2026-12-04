@@ -59,7 +59,12 @@ def probe(season: str, div: str, pause: float) -> dict | None:
 
 
 def table(season: str, div: str, ids: dict, pause: float) -> list:
-    """One division's final standing: place, team, played, W, D, L, score, points."""
+    """One division's final standing: place, slug, played, W, D, L, score, points, name.
+
+    The name goes last so everything that indexes the numbers is unchanged. The
+    archive knows teams only by slug, and a side that has since left the league
+    has its name nowhere else.
+    """
     lvl, letter = div.split("-")
     q = (f"cmd=tables&competition={ids['competition']}&year={ids['year']}"
          f"&season={ids['season']}&league={lvl}"
@@ -70,17 +75,22 @@ def table(season: str, div: str, ids: dict, pause: float) -> list:
     # {"html": ...}. Which one is not a property of the command, so ask the body.
     html = json.loads(body).get("html", "") if body.lstrip().startswith("{") else body
     rows = []
+    num = re.compile(r"-?\d+|\d+:\d+|\d+\.")
     for row in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S | re.I):
-        link = re.search(r'href="/souteze/[^"]*/tymy/([^"/]+)/"', row)
-        if not link:
+        raw = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S | re.I)
+        team = [i for i, c in enumerate(raw) if re.search(r'href="/souteze/[^"]*/tymy/', c)]
+        if not team:
             continue                       # the heading row
-        cells = [S.strip_tags(c) for c in
-                 re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S | re.I)]
-        nums = [c for c in cells if re.fullmatch(r"-?\d+|\d+:\d+|\d+\.", c)]
-        if len(nums) < 6:
+        link = re.search(r'href="/souteze/[^"]*/tymy/([^"/]+)/"', raw[team[0]])
+        cells = [S.strip_tags(c) for c in raw]
+        # Numbers are read on either side of the team cell, never from it: a
+        # side called "666" otherwise gave the row a seventh number.
+        name = next((cells[i] for i in team if cells[i]), link.group(1))
+        before = [c for c in cells[:team[0]] if num.fullmatch(c)]
+        after = [c for c in cells[team[-1] + 1:] if num.fullmatch(c)]
+        if not before or len(after) < 6:
             continue
-        place = int(nums[0].rstrip("."))
-        rows.append([place, link.group(1)] + nums[1:])
+        rows.append([int(before[0].rstrip(".")), link.group(1)] + after[:6] + [name])
     return rows
 
 
@@ -89,6 +99,8 @@ def main():
     ap.add_argument("--season", help="just this one")
     ap.add_argument("--pause", type=float, default=1.0, help="seconds between requests")
     ap.add_argument("--redo", action="store_true", help="re-read seasons already done")
+    ap.add_argument("--unnamed", action="store_true",
+                    help="re-read only seasons stored before names were kept")
     ap.add_argument("--current", action="store_true",
                     help="re-read the seasons being played (the daily job)")
     args = ap.parse_args()
@@ -110,7 +122,11 @@ def main():
     for season in seasons:
         path = OUT / f"{season}.json"
         if path.exists() and not args.redo:
-            continue
+            if not args.unnamed:
+                continue
+            held = json.loads(path.read_text("utf-8"))
+            if all(len(r) == 9 for rows in held.values() for r in rows):
+                continue
         divs = divisions(season)
         if not divs:
             print(f"  {season}: no divisions in the archive", file=sys.stderr)
@@ -123,15 +139,20 @@ def main():
         if not ids:
             print(f"  {season}: no table link on {divs[0]}", file=sys.stderr)
             continue
+        # A re-read that loses a division keeps what we had: one timeout should
+        # not blank a table that cannot change.
+        old = json.loads(path.read_text("utf-8")) if path.exists() else {}
         out = {}
         for d in divs:
             try:
                 rows = table(season, d, ids, args.pause)
             except Exception as e:                    # noqa: BLE001
                 print(f"    {season}/{d}: {e}", file=sys.stderr)
-                continue
+                rows = []
             if rows:
                 out[d] = rows
+            elif old.get(d):
+                out[d] = old[d]
         path.write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
         done += 1
         teams += sum(len(v) for v in out.values())

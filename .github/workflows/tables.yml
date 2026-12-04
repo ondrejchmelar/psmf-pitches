@@ -1,0 +1,64 @@
+name: Staré tabulky
+
+# Every final table since 2007, read again so each row keeps the team's name.
+# The first pass stored slugs only, and a side that has since left the league
+# has its name nowhere else. Seasons already carrying names are skipped, so a
+# re-run after an interruption picks up where it stopped.
+#
+# ~3,200 requests. The pause keeps it under 2.5 a second against somebody
+# else's small site; run it at night. It shares the refresh job's queue, so the
+# two never write data/tables at the same time.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install --quiet requests pyproj
+
+      - name: Fetch every final table, with names
+        run: python scrape_tables.py --unnamed --pause 0.4
+
+      - name: How many rows have a name
+        run: |
+          python - <<'PY'
+          import json, glob
+          n = t = 0
+          for f in glob.glob("data/tables/*.json"):
+              for rows in json.load(open(f)).values():
+                  for r in rows:
+                      t += 1; n += len(r) == 9
+          print(f"{n} of {t} rows named")
+          PY
+
+      - name: Rebuild the page
+        run: python build_page.py --no-images
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tables/ docs/
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Staré tabulky: jména týmů"
+          # Same recovery as the refresh job, for the same reason.
+          if ! git push; then
+            git pull --rebase -X theirs --autostash
+            git push
+          fi
