@@ -366,7 +366,7 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .gtleg i.zu { background:var(--home); } .gtleg i.zd { background:var(--away); }
 /* Rozpis | Tabulka. The fixtures stay the first thing a team opens on; the
    table is one tap away and the choice rides in the URL (?tab=tabulka). */
-.tabs { display:inline-flex; border:1px solid var(--rule); border-radius:3px; overflow:hidden;
+.tabs { display:inline-flex; margin:0 0 14px; border:1px solid var(--rule); border-radius:3px; overflow:hidden;
   background:var(--surface); flex:none; }
 .tabs button { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em;
   text-transform:uppercase; padding:8px 12px; border:0; border-left:1px solid var(--rule);
@@ -1385,18 +1385,19 @@ function renderTeam(i) {
     const q = new URLSearchParams(location.search).get('tab');
     tab = q === 'tabulka' && table ? 't' : q === 'umisteni' && raceView ? 'u' : 'r';
   } catch (e) { }
+  const tabs = table ? `<div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="r" aria-selected="${tab === 'r'}">Rozpis</button>
+        <button type="button" role="tab" data-tab="t" aria-selected="${tab === 't'}">Tabulka</button>${
+        raceView ? `<button type="button" role="tab" data-tab="u" aria-selected="${tab === 'u'}">Možná umístění</button>` : ''}</div>` : '';
   host.innerHTML = `
     <hr class="rule">
     <div class="h2row">
       <h2>${esc(t.name)}${kit(t.sw, t.kit)} &middot; ${esc(t.div)}${table ? '' : ' &middot; rozpis zápasů'}</h2>
-      ${table ? `<div class="tabs" role="tablist">
-        <button type="button" role="tab" data-tab="r" aria-selected="${tab === 'r'}">Rozpis</button>
-        <button type="button" role="tab" data-tab="t" aria-selected="${tab === 't'}">Tabulka</button>${
-        raceView ? `<button type="button" role="tab" data-tab="u" aria-selected="${tab === 'u'}">Možná umístění</button>` : ''}</div>` : ''}
       <div class="btns">${psmf ? `<a class="ics" href="${esc(psmf)}" target="_blank" rel="noopener">Tým na psmf.cz ↗</a>` : ''}
       <button type="button" class="ics" id="ics">Stáhnout do kalendáře (.ics)</button></div>
     </div>
     ${bioLine(t)}
+    ${tabs}
     ${table ? `<div class="tabpane" data-pane="t"${tab === 't' ? '' : ' hidden'}>${table}</div>` : ''}
     ${raceView ? `<div class="tabpane" data-pane="u"${tab === 'u' ? '' : ' hidden'}>${raceView}</div>` : ''}
     <div class="tabpane" data-pane="r"${tab === 'r' ? '' : ' hidden'}>
