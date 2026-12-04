@@ -976,7 +976,10 @@ function whatIf(t, g, left, pos) {
       if (!br.has(s.key)) br.set(s.key, {os: [], s});
       br.get(s.key).os.push(o);
     }
-    return [...br.values()];
+    // What we need first: the better outcome leads, so a footnote reads as
+    // "we need X to happen", whichever way round the match is written.
+    const rank = b => b.s.a * 2 + (b.s.f.has('dn') ? 100 : 0);
+    return [...br.values()].sort((x, y) => rank(x) - rank(y));
   };
   const myJ = left.map((m, j) => j).filter(j => left[j].home === me || left[j].away === me);
   const mj = myJ[0], mm = left[mj], opp = mm.home === me ? mm.away : mm.home;
