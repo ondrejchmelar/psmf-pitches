@@ -154,9 +154,9 @@ VL send their best thirds up across groups, ranked without head-to-head).
 
 Its Výhled column says what each side is still playing for — postup jistý,
 hraje o postup, hraje o záchranu, sestupuje — with the places it can still
-finish beside it, and Zbývá lists its remaining matches. Možná umístění draws
-the same range as a bar over the zones, a dot where each side is now — what
-English football calls the permutations. The range comes from every
+finish beside it. Možná umístění draws the same range as a bar over the zones,
+a dot where each side is now — what English football calls the permutations —
+with Zbývá, the matches left, beside it. The range comes from every
 win/draw/loss combination of the matches left (up to 3^11, else plain point
 bounds), ties split by mini-table points where those decide and left open where
 only goals could. A past match with no score is dropped once the table says both

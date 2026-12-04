@@ -1022,6 +1022,8 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
   .gt td, .gt th { padding:8px 6px; }
   .gt td.pos { width:30px; }
   .gt .tn { white-space:normal; }
+  .gt td.out .rng { display:block; margin:5px 0 0; }
+  .st { letter-spacing:.02em; padding:4px 5px; }
   .gt th.track { width:150px; min-width:150px; white-space:normal; line-height:1.3; }
   .rgax span.ev { display:none; }
 }
@@ -1500,14 +1502,10 @@ function groupBlock(t) {
     return `<tr class="${cls}">
       <td class="pos">${p}.</td>
       <td><span class="tn">${n === t.name ? esc(n) : teamLink(n)}${opp ? kit(opp.sw, opp.kit) : ''}</span></td>
-      <td class="num hx">${z}</td><td class="num hx">${v}–${d}–${l}</td><td class="num hx">${gf}:${ga}</td>
+      <td class="num hx">${z}</td><td class="num hx">${v}–${d}–${l}</td><td class="num">${gf}:${ga}</td>
       <td class="num b">${b}${ded ? `<sup title="Odečteno ${-ded} b.">&minus;${-ded}</sup>` : ''}</td>
       <td class="out">${st ? `<span class="st ${st}">${TAGS[st]}</span>` : '<span class="st">—</span>'}${
         left.length ? `<span class="rng" title="Kde ještě může skončit">${rng}</span>` : ''}</td>
-      ${left.length ? `<td>${mine.length ? '<div class="togo">' + mine.map(m => {
-        const o = m.home === n ? m.away : m.home;
-        return `<span><span class="when">${esc(short(m.d))}</span>${m.home === n ? '' : '<span class="at" title="venku">@</span>'}${esc(o)}<span class="op">${pos.get(o)}.</span></span>`;
-      }).join('') + '</div>' : '<span class="op">dohráno</span>'}</td>` : ''}
     </tr>`;
   }).join('');
   // Možná umístění: the same teams, each drawn as every place it can still
@@ -1530,7 +1528,10 @@ function groupBlock(t) {
       <td><div class="rgbar${n === t.name ? ' me' : ''}">${zones}
         <b class="rspan ${fate}" style="left:${X(lo)};width:${W(hi - lo)}"></b><b class="rdot" style="left:${X(p)}"></b></div></td>
       <td class="rg ${fate}"><span class="rng">${lo === hi ? lo + '.' : lo + '.–' + hi + '.'}</span></td>
-      <td class="hx">${mine.map(m => esc(m.home === n ? m.away : m.home)).join(', ')}</td></tr>`;
+      <td>${mine.length ? '<div class="togo">' + mine.map(m => {
+        const o = m.home === n ? m.away : m.home;
+        return `<span><span class="when">${esc(short(m.d))}</span>${m.home === n ? '' : '<span class="at" title="venku">@</span>'}${esc(o)}<span class="op">${pos.get(o)}.</span></span>`;
+      }).join('') + '</div>' : '<span class="op">dohráno</span>'}</td></tr>`;
   }).join('');
   const axis = Array.from({length: N}, (_, i) => `<span${i % 2 ? ' class="ev"' : ''} style="left:${X(i + 1)}">${i + 1}</span>`).join('');
   const t3 = third && g.t3r ? ` Ze 3. míst postupují nejlepší ${g.t3} z ${g.t3r[1]} skupin — třetí této skupiny je teď ${g.t3r[0]}. (body, rozdíl skóre, góly).` : '';
@@ -1540,12 +1541,12 @@ function groupBlock(t) {
   const legend = `<p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(t.div)}, ${togo}</span></p>`;
   const raceHtml = !left.length ? '' : `<div class="scroll gt"><table>
       <thead><tr><th></th><th>Tým</th><th class="num">B</th>
-      <th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th></th><th class="hx">Zbývá</th></tr></thead>
+      <th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th></th><th>Zbývá</th></tr></thead>
       <tbody>${raceRows}</tbody></table></div>${legend}
     <p class="nt">Každý pruh je to, kam až tým může dojít, když se zkusí všechny výsledky zbývajících zápasů (výhra, remíza, prohra); tečka je dnešní místo. Kde by o pořadí rozhodovalo skóre, počítá se s oběma možnostmi.${t3}</p>`;
   return {race: raceHtml, table: `<div class="scroll gt"><table>
-      <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num hx">Skóre</th><th class="num">B</th>
-      <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th>${left.length ? '<th>Zbývá</th>' : ''}</tr></thead>
+      <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num">Skóre</th><th class="num">B</th>
+      <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     ${legend}
     <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů; rozmezí vedle něj je, kde tým ještě může skončit.${t3}</p>`};
