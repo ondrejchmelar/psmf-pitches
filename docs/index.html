@@ -389,6 +389,8 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .wc.up { background:color-mix(in srgb, var(--home) 16%, transparent); color:var(--home); }
 .wc.t3 { background:color-mix(in srgb, var(--home) 7%, transparent); color:var(--home); }
 .wo.t3 { color:var(--home); }
+/* záchrana: safe but nothing won, so a lighter green than postup, in the Výhra label's colour */
+.wc.sv { background:color-mix(in srgb, var(--home) 8%, transparent); color:var(--home); }
 .wc.dn { background:color-mix(in srgb, var(--away) 16%, transparent); color:var(--away); }
 .wc.mix, .wc.goals { color:var(--muted); background:repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--away) 10%, transparent) 6px 12px); }
 .wifoot { list-style:none; margin:10px 0 0; padding:0; font-size:13px; color:var(--muted); } .wifoot li { margin:4px 0; }
@@ -1036,7 +1038,7 @@ function whatIf(t, g, left, pos) {
       if (k2 >= 0) { notes.push(branches(ks, k2).map(b => `${phrase(k2, b.os)} → <span class="wo ${cls(b.s)}">${label(b.s)}</span> ${rng(b.s)}`).join('; '));
         note = `<sup>${notes.length}</sup>`; }
     }
-    return `<td class="wc ${cls(s)}"><b>${label(s)}${note}</b><span>${rng(s)}</span></td>`;
+    return `<td class="wc ${cls(s)}${race !== 'up' && cls(s) === 'mid' ? ' sv' : ''}"><b>${label(s)}${note}</b><span>${rng(s)}</span></td>`;
   };
   let grid;
   if (j < 0) {  // no other match moves us: one row, our result alone
