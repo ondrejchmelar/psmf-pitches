@@ -53,7 +53,9 @@ does too. The card bar is scaled to the largest ground on both pages.
 
 The page is for the whole league, not just us, and it is in Czech: every venue
 in the directory, every team's fixtures, and the team picked in the browser.
-The choice goes into the URL (`?team=`) so a link shares the view, and each
+The choice goes into the URL as psmf.cz's slug (`?team=zde-je-misto`) so a link
+shares the view — every slug is unique, and the older `?team=Name (7-G)` links
+still resolve, by label and then by bare name — and each
 pick is a history entry so Back returns to the team you were looking at.
 Clearing replaces rather than pushes: it undoes a choice instead of making one,
 and as an entry of its own it made Back land on the empty page you had just
