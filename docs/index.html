@@ -953,7 +953,7 @@ function whatIf(t, g, left, pos) {
     return Math.abs(pos.get(m.home) - p) <= Math.abs(pos.get(m.away) - p) ? 'h' : 'a'; };
   const phrase = (j, os) => {
     const m = left[j], s = subj(j), who = s === 'h' ? m.home : m.away, opp = s === 'h' ? m.away : m.home;
-    const v = {'0': 'vyhraje', '1': 'remizuje', '2': 'prohraje', '01': 'vyhraje nebo remizuje', '12': 'remizuje nebo prohraje',
+    const v = {'0': 'vyhraje', '1': 'remizuje', '2': 'prohraje', '01': 'vyhraje nebo remizuje', '12': 'prohraje nebo remizuje',
       '02': 'nehraje nerozhodně'}[os.map(o => s === 'h' ? o : 2 - o).sort().join('')];
     return `<b>${esc(who)}</b> ${v} <span class="op">s ${esc(opp)}</span>`;
   };
