@@ -136,6 +136,32 @@ stamp is a hash of `out/measurements.json`, not its mtime: a fresh CI checkout
 would otherwise stamp every photo with today and expire every reader's cache
 nightly for nothing.
 
+Every team's group table stands above its fixtures, from psmf.cz's **výsledná**
+table rather than the průběžná one or our own count: it carries point
+deductions (27 sides had some by December, Pražská eS on −2), and it already
+orders ties by the rules — head-to-head mini-table, then goal difference — where
+průběžná uses goal difference alone and put Bandidoz above Kluci z Vršovic in
+7-G. `scrape_tables.py --current` reads it for the season in play, one request
+a group, in the daily job; `build_page.py` keeps those out of the career
+placings, since a December fourth place is not a finish. Who goes up and down is
+`ZONES` in build_page.py, copied by hand from the four Propozice pages on
+psmf.cz/vyveska — places, not counts, because they are not regular (SVL's top
+league drops only 11th, UVL's drops 9th and 10th of ten, and 6th/8th HL and 4th
+VL send their best thirds up across groups, ranked without head-to-head).
+**Re-copy it every season.**
+
+Beside each team the table draws where it can still finish: every
+win/draw/loss combination of the matches left (up to 3^11, else plain point
+bounds), ties split by mini-table points where those decide and left open where
+only goals could. A past match with no score is dropped once the table says both
+sides have played their count — that is a forfeit our copy has not caught.
+
+Forfeits are written "6:0 k." on a team page, and until December the score
+regex wanted the cell to be exactly digits:digits, so ~400 forfeits read as
+never played. `parse_fixtures` now takes the score and sets `forfeit`. The
+results job only looks ten days back, so the old ones were fetched once with the
+refresh workflow's `window` input (`--results --missing-only --window 120`).
+
 `scrape_tables.py` reads the final standing of every division of every season
 into `data/tables`: 144 seasons, 36,426 finishing places, 3.2 MB, for 3,228
 requests. A team page never carries a table — where a side finished and on how

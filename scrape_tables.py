@@ -89,10 +89,22 @@ def main():
     ap.add_argument("--season", help="just this one")
     ap.add_argument("--pause", type=float, default=1.0, help="seconds between requests")
     ap.add_argument("--redo", action="store_true", help="re-read seasons already done")
+    ap.add_argument("--current", action="store_true",
+                    help="re-read the seasons being played (the daily job)")
     args = ap.parse_args()
 
-    seasons = ([args.season] if args.season
-               else newest_first(p.stem for p in ARCHIVE.glob("*.json")))
+    if args.current:
+        # The season in play, all four competitions: what the group tables on
+        # the page are drawn from. psmf.cz's `final` table is the one to take
+        # even mid-season -- it is ordered by the rules (head-to-head before
+        # goal difference) and carries the point deductions, which no fixture
+        # list shows. ~80 requests, one per group.
+        season = json.loads((DATA / "season.json").read_text("utf-8"))
+        args.redo = True
+        seasons = season.get("competitions") or [season["season"]]
+    else:
+        seasons = ([args.season] if args.season
+                   else newest_first(p.stem for p in ARCHIVE.glob("*.json")))
     OUT.mkdir(parents=True, exist_ok=True)
     done = teams = 0
     for season in seasons:

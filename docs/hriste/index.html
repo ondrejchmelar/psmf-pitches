@@ -304,6 +304,60 @@ dialog#prog::backdrop { background:rgba(0,0,0,.5); }
 .programme a.tlink:hover { color:var(--accent); border-color:currentColor; }
 td a.tlink { color:inherit; text-decoration:none; border-bottom:1px solid var(--rule); }
 td a.tlink:hover { color:var(--accent); border-color:currentColor; }
+/* The group table. Zones are a stripe down the place column and a rule under
+   the last place of each, so the table reads as psmf.cz's does -- with where
+   each side can still finish drawn beside it. */
+.gt table { min-width:760px; }
+.gt td, .gt th { padding:9px 10px; }
+.gt td.pos { font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace; text-align:right;
+  width:40px; border-left:3px solid transparent; color:var(--muted); }
+.gt tr.z-up td.pos { border-left-color:var(--home); }
+.gt tr.z-third td.pos { border-left-color:color-mix(in srgb, var(--home) 45%, transparent); }
+.gt tr.z-down td.pos { border-left-color:var(--away); }
+.gt tr.cut td { border-bottom:2px solid var(--muted); }
+.gt tr.me td { background:color-mix(in srgb, var(--mark) 16%, transparent); }
+.gt tr.me .tn { font-weight:650; }
+.gt .tn { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+.gt .tn .kit { margin:0; }
+.gt td.b { font-weight:700; color:var(--ink); }
+.gt td.b sup { color:var(--away); font-size:10.5px; margin-left:2px; }
+.gt th.track { width:30%; min-width:200px; }
+.rgbar { position:relative; height:20px; }
+.rgbar i { position:absolute; top:0; bottom:0; }
+.zu, .gtleg i.zu { background:color-mix(in srgb, var(--home) 14%, transparent); }
+.zt { background:color-mix(in srgb, var(--home) 7%, transparent); }
+.zd, .gtleg i.zd { background:color-mix(in srgb, var(--away) 14%, transparent); }
+.rgbar .rspan { position:absolute; top:7px; height:6px; margin-left:-3px; padding-right:6px;
+  box-sizing:content-box; border-radius:3px; background:var(--faint); opacity:.6; }
+.rgbar .rspan.up { background:var(--home); opacity:.75; }
+.rgbar .rspan.down { background:var(--away); opacity:.75; }
+.rgbar .rdot { position:absolute; top:4px; width:12px; height:12px; margin-left:-6px;
+  border-radius:50%; background:var(--ink); border:2px solid var(--surface); box-sizing:border-box; }
+.rgbar.me .rspan { background:var(--accent); opacity:.9; }
+.rgax { position:relative; height:12px; margin-top:8px; font:600 10px/12px ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:0; color:var(--faint); }
+.rgax span { position:absolute; transform:translateX(-50%); }
+.gt td.rng { color:var(--muted); font-size:12.5px; text-align:left; }
+.gt td.rng.up { color:var(--home); } .gt td.rng.down { color:var(--away); }
+.togo { display:flex; flex-direction:column; gap:3px; font-size:13.5px; white-space:nowrap; }
+.togo .when { color:var(--faint); font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; margin-right:7px; }
+.togo .at { color:var(--faint); margin-right:3px; }
+.togo .op, .gt .op { color:var(--faint); font-size:12px; margin-left:4px; }
+.gtnote { font-size:13px; color:var(--faint); }
+/* On a phone the bar is the point and the record is on psmf.cz: the three
+   columns of it go, so the bar is on screen without scrolling. */
+@media (max-width:640px) {
+  .gt .hx, .gt .tn .kit { display:none; }
+  .gt table { min-width:0; }
+  .gt td, .gt th { padding:8px 6px; }
+  .gt td.pos { width:30px; }
+  .gt th.track { width:150px; min-width:150px; white-space:normal; line-height:1.3; }
+  .gt .tn { white-space:normal; max-width:150px; }
+  .rgax span.ev { display:none; }
+}
+.gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
+.gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+.gtleg i.zu { background:var(--home); } .gtleg i.zd { background:var(--away); }
 .res { font:600 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
   font-variant-numeric:tabular-nums; padding:2px 6px; border-radius:2px;
   background:var(--sunk); color:var(--muted); white-space:nowrap; }

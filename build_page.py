@@ -260,6 +260,11 @@ CAREER_GAP = 4          # seasons out before we call it a different team, as in 
 # pages never carry a table; this is the only record of a placing.
 TABLES = ROOT / "data/tables"
 standings = {p.stem: json.loads(p.read_text("utf-8")) for p in TABLES.glob("*.json")}
+# The season being played is read daily for the group table on the page, but it
+# is not a finish: a career that counted it would call a team's mid-December
+# fourth place the best season it ever had.
+CURRENT = set(season.get("competitions") or [season.get("season", "")])
+current_tables = {k: standings.pop(k) for k in list(standings) if k in CURRENT}
 
 
 def season_code(s):
@@ -401,7 +406,7 @@ for t in season.get("teams", []):
     t["fixtures"].sort(key=kickoff)
     fx = [{"r": f["round"], "d": f["date"], "t": f["time"], "c": f["venue_code"],
            "o": f["opponent"], "h": f["home"], "s": f.get("score", ""),
-           "of": bool(f.get("official"))}
+           "of": bool(f.get("official")), **({"k": 1} if f.get("forfeit") else {})}
           for f in t["fixtures"]]
     if fx:
         teams.append({"name": t["name"], "sl": t.get("slug", ""),
@@ -599,9 +604,68 @@ if HIST_SRC.exists():
               f"{sum(len(v) for v in files.values())/1e6:.1f} MB", file=sys.stderr)
 
 
+# Who goes up and who goes down, per competition and level, from the Propozice
+# for podzim 2026 (psmf.cz/vyveska/propozice-*). Places, not counts: SVL's top
+# league relegates only 11th, UVL's 9th and 10th of ten. `t` is the number of
+# third-placed teams across the level that also go up, ranked on points, goal
+# difference and goals -- head-to-head cannot compare teams that never met.
+# Check this every season: the table changes with the number of entries.
+ZONES = {
+    "hanspaulska": {1: ([], [11, 12]), 2: ([1], [11, 12]), 3: ([1], [10, 11, 12]),
+                    4: ([1, 2], [10, 11, 12]), 5: ([1, 2], [10, 11, 12]),
+                    6: ([1, 2], [10, 11, 12], 3), 7: ([1, 2, 3], [10, 11, 12]),
+                    8: ([1, 2], [], 8)},
+    "veteranska": {1: ([], [11, 12]), 2: ([1], [11, 12]), 3: ([1], [11, 12]),
+                   4: ([1, 2], [], 2)},
+    "superveteranska": {1: ([], [11]), 2: ([1], [10, 11, 12]), 3: ([1, 2], [])},
+    "ultraveteranska": {1: ([], [9, 10]), 2: ([1], [])},
+}
+
+
+def zone_key(comp):
+    for key in ("superveteranska", "ultraveteranska", "veteranska", "hanspaulska"):
+        if key in (comp or ""):
+            return key
+    return ""
+
+
+# Every group's table as psmf.cz orders it, by the label the teams carry. The
+# browser adds what is still to play from the fixtures it already has.
+name_of = {(t.get("comp"), t["slug"]): t["name"] for t in season.get("teams", [])}
+groups = {}
+for comp, divs in current_tables.items():
+    rules = ZONES.get(zone_key(comp), {})
+    for div, rows in divs.items():
+        if not any(int(r[2]) for r in rows):
+            continue                              # nobody has played yet
+        lvl = int(re.match(r"(\d+)", div).group(1))
+        z = rules.get(lvl, ([], []))
+        g = {"r": [[name_of.get((comp, r[1]), r[1]), int(r[2]), int(r[3]), int(r[4]),
+                    int(r[5]), *map(int, r[6].split(":")), int(r[7])] for r in rows],
+             "up": z[0], "dn": z[1]}
+        if len(z) > 2:
+            g["t3"] = z[2]
+        groups[div_label(comp, div)] = g
+# Where each group's third stands among all the thirds of its level, for the
+# levels that send the best of them up.
+for comp, divs in current_tables.items():
+    rules = ZONES.get(zone_key(comp), {})
+    for lvl, z in rules.items():
+        if len(z) < 3:
+            continue
+        thirds = []
+        for div in divs:
+            g = groups.get(div_label(comp, div))
+            if g and div.startswith(f"{lvl}-") and len(g["r"]) >= 3:
+                r = g["r"][2]
+                thirds.append((r[7], r[5] - r[6], r[5], div_label(comp, div)))
+        thirds.sort(key=lambda x: x[:3], reverse=True)
+        for i, x in enumerate(thirds, 1):
+            groups[x[3]]["t3r"] = [i, len(thirds)]
+
 # Written last: the history pass above hangs a balance on the fixtures that
 # have one, and that has to be in the file the browser fetches.
-TEAMS_FILE = publish("teams", {"teams": teams})
+TEAMS_FILE = publish("teams", {"teams": teams, "groups": groups})
 
 blob = json.dumps({"venues": V}, ensure_ascii=False,
                   separators=(",", ":")).replace("<", "\\u003c")
@@ -901,6 +965,60 @@ dialog#prog::backdrop { background:rgba(0,0,0,.5); }
 .programme a.tlink:hover { color:var(--accent); border-color:currentColor; }
 td a.tlink { color:inherit; text-decoration:none; border-bottom:1px solid var(--rule); }
 td a.tlink:hover { color:var(--accent); border-color:currentColor; }
+/* The group table. Zones are a stripe down the place column and a rule under
+   the last place of each, so the table reads as psmf.cz's does -- with where
+   each side can still finish drawn beside it. */
+.gt table { min-width:760px; }
+.gt td, .gt th { padding:9px 10px; }
+.gt td.pos { font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace; text-align:right;
+  width:40px; border-left:3px solid transparent; color:var(--muted); }
+.gt tr.z-up td.pos { border-left-color:var(--home); }
+.gt tr.z-third td.pos { border-left-color:color-mix(in srgb, var(--home) 45%, transparent); }
+.gt tr.z-down td.pos { border-left-color:var(--away); }
+.gt tr.cut td { border-bottom:2px solid var(--muted); }
+.gt tr.me td { background:color-mix(in srgb, var(--mark) 16%, transparent); }
+.gt tr.me .tn { font-weight:650; }
+.gt .tn { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+.gt .tn .kit { margin:0; }
+.gt td.b { font-weight:700; color:var(--ink); }
+.gt td.b sup { color:var(--away); font-size:10.5px; margin-left:2px; }
+.gt th.track { width:30%; min-width:200px; }
+.rgbar { position:relative; height:20px; }
+.rgbar i { position:absolute; top:0; bottom:0; }
+.zu, .gtleg i.zu { background:color-mix(in srgb, var(--home) 14%, transparent); }
+.zt { background:color-mix(in srgb, var(--home) 7%, transparent); }
+.zd, .gtleg i.zd { background:color-mix(in srgb, var(--away) 14%, transparent); }
+.rgbar .rspan { position:absolute; top:7px; height:6px; margin-left:-3px; padding-right:6px;
+  box-sizing:content-box; border-radius:3px; background:var(--faint); opacity:.6; }
+.rgbar .rspan.up { background:var(--home); opacity:.75; }
+.rgbar .rspan.down { background:var(--away); opacity:.75; }
+.rgbar .rdot { position:absolute; top:4px; width:12px; height:12px; margin-left:-6px;
+  border-radius:50%; background:var(--ink); border:2px solid var(--surface); box-sizing:border-box; }
+.rgbar.me .rspan { background:var(--accent); opacity:.9; }
+.rgax { position:relative; height:12px; margin-top:8px; font:600 10px/12px ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:0; color:var(--faint); }
+.rgax span { position:absolute; transform:translateX(-50%); }
+.gt td.rng { color:var(--muted); font-size:12.5px; text-align:left; }
+.gt td.rng.up { color:var(--home); } .gt td.rng.down { color:var(--away); }
+.togo { display:flex; flex-direction:column; gap:3px; font-size:13.5px; white-space:nowrap; }
+.togo .when { color:var(--faint); font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; margin-right:7px; }
+.togo .at { color:var(--faint); margin-right:3px; }
+.togo .op, .gt .op { color:var(--faint); font-size:12px; margin-left:4px; }
+.gtnote { font-size:13px; color:var(--faint); }
+/* On a phone the bar is the point and the record is on psmf.cz: the three
+   columns of it go, so the bar is on screen without scrolling. */
+@media (max-width:640px) {
+  .gt .hx, .gt .tn .kit { display:none; }
+  .gt table { min-width:0; }
+  .gt td, .gt th { padding:8px 6px; }
+  .gt td.pos { width:30px; }
+  .gt th.track { width:150px; min-width:150px; white-space:normal; line-height:1.3; }
+  .gt .tn { white-space:normal; max-width:150px; }
+  .rgax span.ev { display:none; }
+}
+.gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
+.gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+.gtleg i.zu { background:var(--home); } .gtleg i.zd { background:var(--away); }
 .res { font:600 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
   font-variant-numeric:tabular-nums; padding:2px 6px; border-radius:2px;
   background:var(--sunk); color:var(--muted); white-space:nowrap; }
@@ -1225,6 +1343,169 @@ const seasonName = c => `${SEASON[c[0]]} ${c.slice(1)}`;
 const seasonFrom = c => `${c[0] === 'p' ? 'podzimu' : 'jara'} ${c.slice(1)}`;
 // 1 ligu, 2-4 ligy, 5+ lig -- and "o ligu" rather than "o 1 ligu".
 const leagues = n => n === 1 ? 'o ligu' : `o ${n} ${n < 5 ? 'ligy' : 'lig'}`;
+
+// The group table, above the fixtures: psmf.cz's own table (`D.groups`, the
+// výsledná one, which carries deductions and orders ties by the rules), with
+// what each team still has to play and every place it can still finish.
+function groupRace(rows, left) {
+  // Every way the remaining matches can end -- win, draw or loss, no scores --
+  // and the best and worst place each team reaches in any of them. Teams level
+  // on points are split by the mini-table of their meetings where its points
+  // decide; where only goals could, either order counts as possible.
+  const names = rows.map(r => r[0]);
+  const idx = new Map(names.map((n, i) => [n, i]));
+  const N = names.length;
+  const best = Array(N).fill(N + 1), worst = Array(N).fill(0);
+  const base = rows.map(r => r[7]);
+  const L = left.map(m => [idx.get(m.home), idx.get(m.away)]).filter(m => m[0] != null && m[1] != null);
+  // head-to-head points already banked, pairwise
+  const h2h = Array.from({length: N}, () => Array(N).fill(0));
+  for (const m of left.played) {
+    const a = idx.get(m.home), b = idx.get(m.away);
+    if (a == null || b == null) continue;
+    h2h[a][b] += m.hg > m.ag ? 2 : m.hg === m.ag ? 1 : 0;
+    h2h[b][a] += m.ag > m.hg ? 2 : m.hg === m.ag ? 1 : 0;
+  }
+  const settle = pts => {
+    for (let x = 0; x < N; x++) {
+      const tied = [];
+      let above = 0;
+      for (let y = 0; y < N; y++) {
+        if (pts[y] > pts[x]) above++;
+        else if (pts[y] === pts[x]) tied.push(y);
+      }
+      let lo = above, hi = above;
+      if (tied.length > 1) {
+        const mini = i => tied.reduce((s, j) => s + (j === i ? 0 : h2h[i][j]), 0);
+        const mine = mini(x);
+        for (const y of tied) if (y !== x) {
+          const v = mini(y);
+          if (v > mine) { lo++; hi++; } else if (v === mine) hi++;
+        }
+      }
+      if (lo + 1 < best[x]) best[x] = lo + 1;
+      if (hi + 1 > worst[x]) worst[x] = hi + 1;
+    }
+  };
+  if (L.length <= 11) {
+    const total = 3 ** L.length, pts = base.slice();
+    for (let k = 0; k < total; k++) {
+      let c = k;
+      const undo = [];
+      for (const [a, b] of L) {
+        const o = c % 3; c = (c - o) / 3;
+        if (o === 0) { pts[a] += 2; h2h[a][b] += 2; undo.push([a, b, 2, 0]); }
+        else if (o === 1) { pts[a]++; pts[b]++; h2h[a][b]++; h2h[b][a]++; undo.push([a, b, 1, 1]); }
+        else { pts[b] += 2; h2h[b][a] += 2; undo.push([a, b, 0, 2]); }
+      }
+      settle(pts);
+      for (const [a, b, pa, pb] of undo) { pts[a] -= pa; pts[b] -= pb; h2h[a][b] -= pa; h2h[b][a] -= pb; }
+    }
+  } else {
+    // Too many to walk: the plain bounds, counting every tie against us.
+    const max = names.map((n, i) => base[i] + 2 * L.filter(m => m[0] === i || m[1] === i).length);
+    for (let x = 0; x < N; x++) {
+      best[x] = 1 + base.filter((p, y) => y !== x && p > max[x]).length;
+      worst[x] = 1 + max.filter((p, y) => y !== x && p >= base[x]).length;
+    }
+  }
+  return {best, worst};
+}
+
+function groupBlock(t) {
+  const g = D.groups && D.groups[t.div];
+  if (!g) return '';
+  const N = g.r.length;
+  const members = new Set(g.r.map(r => r[0]));
+  // The matches still to play, and the ones played, once each: every match is
+  // in the blob twice, once from each side.
+  const seen = new Set(), left = [], played = [];
+  for (const x of D.teams) {
+    if (x.div !== t.div || !members.has(x.name)) continue;
+    for (const f of x.fx) {
+      if (!members.has(f.o)) continue;
+      const home = f.h ? x.name : f.o, away = f.h ? f.o : x.name;
+      const key = home + '|' + away + '|' + f.d;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const p = (f.s || '').split(':').map(Number);
+      if (p.length === 2 && !p.some(isNaN)) played.push({home, away, hg: p[0], ag: p[1]});
+      else left.push({home, away, d: f.d, t: f.t, c: f.c});
+    }
+  }
+  // A match with no score whose date has gone is usually one psmf.cz has
+  // already counted -- a forfeit our copy has not caught up with. The table
+  // says how many each side has still to play; a past match stays on the list
+  // only while both sides are short of that.
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const when = m => { const p = (m.d.match(/\d+/g) || []).map(Number);
+    return p.length >= 3 ? new Date(2000 + p[2] % 100, p[1] - 1, p[0]) : today; };
+  const total = new Map(), owed = new Map();
+  for (const x of D.teams) if (x.div === t.div && members.has(x.name))
+    total.set(x.name, x.fx.filter(f => members.has(f.o)).length);
+  g.r.forEach(r => owed.set(r[0], (total.get(r[0]) || 0) - r[1]));
+  const future = left.filter(m => when(m) >= today), past = left.filter(m => when(m) < today);
+  for (const m of future) for (const n of [m.home, m.away]) owed.set(n, owed.get(n) - 1);
+  left.length = 0;
+  left.push(...future);
+  for (const m of past) if (owed.get(m.home) > 0 && owed.get(m.away) > 0) {
+    left.push(m); owed.set(m.home, owed.get(m.home) - 1); owed.set(m.away, owed.get(m.away) - 1);
+  }
+  left.played = played;
+  const race = left.length ? groupRace(g.r, left) : null;
+  const pos = new Map(g.r.map((r, i) => [r[0], i + 1]));
+  const up = new Set(g.up), dn = new Set(g.dn);
+  const lastUp = g.up.length ? Math.max(...g.up) : 0;
+  const firstDn = g.dn.length ? Math.min(...g.dn) : N + 1;
+  const third = g.t3 && N >= 3;
+  const X = p => ((p - 0.5) / N * 100).toFixed(2) + '%';
+  const W = n => (n / N * 100).toFixed(2) + '%';
+  const zones = (lastUp ? `<i class="zu" style="left:0;width:${W(lastUp)}"></i>` : '')
+    + (third ? `<i class="zt" style="left:${W(2)};width:${W(1)}"></i>` : '')
+    + (g.dn.length ? `<i class="zd" style="left:${W(firstDn - 1)};width:${W(N - firstDn + 1)}"></i>` : '');
+  const short = d => (d || '').replace(/\.\d{2}$/, '.');
+  const rows = g.r.map((r, i) => {
+    const [n, z, v, d, l, gf, ga, b] = r;
+    const p = i + 1;
+    const ded = b - (2 * v + d);
+    const cls = [up.has(p) ? 'z-up' : dn.has(p) ? 'z-down' : third && p === 3 ? 'z-third' : '',
+      n === t.name ? 'me' : '', (p === lastUp || p === firstDn - 1 || (third && p === 3)) && p < N ? 'cut' : ''].join(' ');
+    const mine = left.filter(m => m.home === n || m.away === n);
+    const lo = race ? race.best[i] : p, hi = race ? race.worst[i] : p;
+    const fate = hi <= lastUp ? 'up' : lo >= firstDn ? 'down' : '';
+    const rng = lo === hi ? `${lo}.` : `${lo}.–${hi}.`;
+    const tip = fate === 'up' ? 'Postup má jistý' : fate === 'down' ? 'Sestup už neodvrátí'
+      : lo <= lastUp ? 'Ještě může postoupit' : hi >= firstDn ? 'Ještě může sestoupit' : '';
+    const opp = kitByName.get(n.toLowerCase());
+    return `<tr class="${cls}">
+      <td class="pos">${p}.</td>
+      <td><span class="tn">${n === t.name ? esc(n) : teamLink(n)}${opp ? kit(opp.sw, opp.kit) : ''}</span></td>
+      <td class="num hx">${z}</td><td class="num hx">${v}–${d}–${l}</td><td class="num hx">${gf}:${ga}</td>
+      <td class="num b">${b}${ded ? `<sup title="Odečteno ${-ded} b.">&minus;${-ded}</sup>` : ''}</td>
+      ${left.length ? `<td class="track" title="${esc(tip)}"><div class="rgbar${n === t.name ? ' me' : ''}">${zones}
+        <b class="rspan ${fate}" style="left:${X(lo)};width:${W(hi - lo)}"></b><b class="rdot" style="left:${X(p)}"></b></div></td>
+      <td class="num rng ${fate}">${rng}</td>
+      <td>${mine.length ? '<div class="togo">' + mine.map(m => {
+        const o = m.home === n ? m.away : m.home;
+        return `<span><span class="when">${esc(short(m.d))}</span>${m.home === n ? '' : '<span class="at" title="venku">@</span>'}${esc(o)}<span class="op">${pos.get(o)}.</span></span>`;
+      }).join('') + '</div>' : '<span class="op">dohráno</span>'}</td>` : ''}
+    </tr>`;
+  }).join('');
+  const axis = Array.from({length: N}, (_, i) => `<span${i % 2 ? ' class="ev"' : ''} style="left:${X(i + 1)}">${i + 1}</span>`).join('');
+  const t3 = third && g.t3r ? ` Ze 3. míst postupují nejlepší ${g.t3} z ${g.t3r[1]} skupin — třetí této skupiny je teď ${g.t3r[0]}. (body, rozdíl skóre, góly).` : '';
+  const upTxt = g.up.length ? `postupuje ${g.up.length === 1 ? '1.' : '1.–' + lastUp + '.'}${third ? ', 3. možná' : ''}` : 'nejvyšší liga';
+  const dnTxt = g.dn.length ? `sestupuje ${g.dn.length === 1 ? g.dn[0] + '.' : firstDn + '.–' + Math.max(...g.dn) + '.'}` : 'nikdo nesestupuje';
+  return `<hr class="rule">
+    <div class="h2row"><h2>Skupina ${esc(t.div)} &middot; tabulka</h2>
+      <span class="gtnote">${left.length ? `zbývá ${left.length} ${left.length === 1 ? 'zápas' : left.length < 5 ? 'zápasy' : 'zápasů'}` : 'dohráno'}</span></div>
+    <div class="scroll gt"><table>
+      <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num hx">Skóre</th><th class="num">B</th>
+      ${left.length ? `<th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th></th><th>Zbývá</th>` : ''}</tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span>${
+      left.length ? '<span>● dnešní místo, pruh = kam až může dojít podle zbývajících výsledků</span>' : ''}</p>
+    <p class="nt">Tabulka je výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a jsou v ní odečtené body. Počty postupujících a sestupujících jsou z propozic na podzim 2026.${t3}</p>`;
+}
 
 function bioLine(t) {
   const b = t.bio;
@@ -1660,7 +1941,7 @@ function renderTeam(i) {
   // Where the team is on psmf.cz: the source of everything in the table, and
   // the only place a reader can check it or see what we leave out.
   const psmf = t.u ? 'https://www.psmf.cz' + t.u : '';
-  host.innerHTML = `
+  host.innerHTML = `${groupBlock(t)}
     <hr class="rule">
     <div class="h2row">
       <h2>${esc(t.name)}${kit(t.sw, t.kit)} &middot; ${esc(t.div)} &middot; rozpis zápasů</h2>
@@ -1961,6 +2242,7 @@ function loadTeams() {
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       D.teams = data.teams || [];
+      D.groups = data.groups || {};
       indexTeams();
       input.disabled = false;
       input.placeholder = 'Začněte psát název týmu…';

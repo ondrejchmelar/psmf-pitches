@@ -13,6 +13,11 @@ on:
     - cron: "20 4 * * *"      # 06:20 Prague in summer, 05:20 in winter: full pass
     - cron: "20 13 * * *"     # mid-afternoon: only what is still missing
   workflow_dispatch:          # and on demand, from the Actions tab
+    inputs:
+      window:
+        description: "Days back to chase missing scores (a one-off backfill, e.g. 120)"
+        required: false
+        default: ""
 
 concurrency:
   group: refresh
@@ -42,11 +47,20 @@ jobs:
       # hundred pages instead of nine hundred.
       - name: Fetch results
         run: |
-          if [ "${{ github.event.schedule }}" = "20 13 * * *" ]; then
+          if [ -n "${{ github.event.inputs.window }}" ]; then
+            python scrape_season.py --results --missing-only --window "${{ github.event.inputs.window }}" --pause 0.4
+          elif [ "${{ github.event.schedule }}" = "20 13 * * *" ]; then
             python scrape_season.py --results --missing-only --pause 0.4
           else
             python scrape_season.py --results --pause 0.4
           fi
+
+      # Every group's table, as psmf.cz itself orders it: the výsledná one,
+      # which carries deductions and settles ties by head-to-head. One request
+      # a group, ~80 in all.
+      - name: Fetch group tables
+        continue-on-error: true     # a stale table is better than no results
+        run: python scrape_tables.py --current --pause 0.4
 
       - name: Rebuild the page
         run: python build_page.py --no-images
@@ -55,7 +69,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/season.json docs/
+          git add data/season.json data/tables/ docs/
           if git diff --cached --quiet; then
             echo "no new results"
             exit 0
