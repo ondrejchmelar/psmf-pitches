@@ -325,7 +325,7 @@ def line(slug, comp):
         for row in standings.get(season, {}).get(div, []):
             if row[1] == slug and int(row[2]) > 0:
                 rec = [season_code(season), div, row[0],
-                       len(standings[season][div])] + row[2:]
+                       len(standings[season][div])] + row[2:8]
         out.append(rec)
     return out
 
@@ -2449,7 +2449,12 @@ input.addEventListener('keydown', e => {
 input.addEventListener('focus', () => { if (input.value.trim()) openList(input.value); });
 input.addEventListener('blur', () => setTimeout(closeList, 120));
 
+// Links carry psmf.cz's own slug (?team=zde-je-misto). They carried the picker
+// label, "Zde je místo ... (7-G)", until December 2026, and those links must keep
+// opening, so the label and then the bare name are still accepted.
 const lookup = v => {
+  const s = D.teams.findIndex(t => t.sl === v);
+  if (s >= 0) return s;
   const f = fold(v);
   const i = keys.indexOf(f);
   if (i >= 0) return i;
@@ -2468,7 +2473,7 @@ const lookup = v => {
 function setParam(t, push) {
   try {
     const u = new URL(location.href);
-    if (t) u.searchParams.set('team', label(t)); else { u.searchParams.delete('team'); u.searchParams.delete('tab'); }
+    if (t) u.searchParams.set('team', t.sl); else { u.searchParams.delete('team'); u.searchParams.delete('tab'); }
     if (u.href === location.href) return;
     if (push) history.pushState(null, '', u); else history.replaceState(null, '', u);
   } catch (e) { /* file:// and the like */ }
@@ -2529,7 +2534,7 @@ function loadTeams() {
       if (who) who.textContent = `${D.teams.length} týmů · odkaz na vybraný tým lze sdílet`;
       let start = null;
       try { start = lookup(new URLSearchParams(location.search).get('team') || ''); } catch (e) { }
-      if (start !== null) { input.value = label(D.teams[start]); renderTeam(start); }
+      if (start !== null) { input.value = label(D.teams[start]); renderTeam(start); setParam(D.teams[start], false); }
       showClear();
     })
     .catch(err => {
