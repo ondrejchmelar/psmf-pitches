@@ -316,7 +316,9 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .gt tr.me .tn { font-weight:650; }
 .gt .tn { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
 .gt .tn .kit { margin:0; }
-.gt td.b { font-weight:700; color:var(--ink); }
+.gt td.b { font-weight:700; font-size:17px; color:var(--ink); }
+/* Points decide the table, the score only breaks ties: smaller and quieter. */
+.gt td.sk { font-size:12.5px; color:var(--muted); }
 .gt td.b sup { color:var(--away); font-size:10.5px; margin-left:2px; }
 .gt td.out { white-space:nowrap; }
 .st { display:inline-block; font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -897,8 +899,8 @@ function groupBlock(t) {
     return `<tr class="${cls}">
       <td class="pos">${p}.</td>
       <td><span class="tn">${n === t.name ? esc(n) : teamLink(n)}${opp ? kit(opp.sw, opp.kit) : ''}</span></td>
-      <td class="num hx">${z}</td><td class="num hx">${v}–${d}–${l}</td><td class="num">${gf}:${ga}</td>
-      <td class="num b">${b}${ded ? `<sup title="Odečteno ${-ded} b.">&minus;${-ded}</sup>` : ''}</td>
+      <td class="num hx">${z}</td><td class="num hx">${v}–${d}–${l}</td><td class="num b">${b}${ded ? `<sup title="Odečteno ${-ded} b.">&minus;${-ded}</sup>` : ''}</td>
+      <td class="num sk">${gf}:${ga}</td>
       <td class="out">${st ? `<span class="st ${st}">${TAGS[st]}</span>` : '<span class="st">—</span>'}${
         left.length ? `<span class="rng" title="Kde ještě může skončit">${rng}</span>` : ''}</td>
     </tr>`;
@@ -940,7 +942,7 @@ function groupBlock(t) {
       <tbody>${raceRows}</tbody></table></div>${legend}
     <p class="nt">Každý pruh je to, kam až tým může dojít, když se zkusí všechny výsledky zbývajících zápasů (výhra, remíza, prohra); tečka je dnešní místo. Kde by o pořadí rozhodovalo skóre, počítá se s oběma možnostmi.${t3}</p>`;
   return {race: raceHtml, table: `<div class="scroll gt"><table>
-      <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num">Skóre</th><th class="num">B</th>
+      <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num">B</th><th class="num sk">Skóre</th>
       <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     ${legend}
