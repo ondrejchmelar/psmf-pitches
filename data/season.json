@@ -1803,7 +1803,7 @@
      "opponent": "Vokra VV",
      "home": false,
      "score": "8:5",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -4506,6 +4506,16 @@
    "name": "Atlético Strašnice",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "P2",
+     "opponent": "Real Hagrid CF",
+     "home": false,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:45",
@@ -4604,16 +4614,6 @@
      "home": true,
      "score": "1:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "P2",
-     "opponent": "Real Hagrid CF",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "červená, modrá"
@@ -5706,6 +5706,16 @@
    "name": "Baletní kroužek SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "PODV2",
+     "opponent": "PFC Kodymka SUP A",
+     "home": false,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "17:00",
@@ -5802,16 +5812,6 @@
      "venue_code": "BECH",
      "opponent": "SuperNova L.F.C.",
      "home": true,
-     "score": "",
-     "official": false
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "PODV2",
-     "opponent": "PFC Kodymka SUP A",
-     "home": false,
      "score": "",
      "official": false
     }
@@ -7616,6 +7616,16 @@
    "name": "Bílá pohroma",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "PODV2",
+     "opponent": "VaPeTo Sporting",
+     "home": false,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:30",
@@ -7714,16 +7724,6 @@
      "home": true,
      "score": "0:9",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "PODV2",
-     "opponent": "VaPeTo Sporting",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílá, černá"
@@ -7735,6 +7735,16 @@
    "comp": "2026-superveteranska-liga-podzim",
    "name": "Bílý lev CF SUP",
    "fixtures": [
+    {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "CESMI",
+     "opponent": "Dřevosprint SC SUP",
+     "home": false,
+     "score": "",
+     "official": false
+    },
     {
      "round": 10,
      "date": "Čt 19.11.26",
@@ -7834,16 +7844,6 @@
      "home": true,
      "score": "2:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "CESMI",
-     "opponent": "Dřevosprint SC SUP",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "červeno-černá, bílá"
@@ -8216,6 +8216,16 @@
    "name": "Black Ballet",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "MOTO4",
+     "opponent": "Na zdraví p.Macháčka",
+     "home": false,
+     "score": "4:8",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:45",
@@ -8314,16 +8324,6 @@
      "home": true,
      "score": "7:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "MOTO4",
-     "opponent": "Na zdraví p.Macháčka",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černá"
@@ -9536,6 +9536,16 @@
    "name": "Bombeři FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "MOTO1",
+     "opponent": "GFC",
+     "home": true,
+     "score": "2:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:45",
@@ -9634,16 +9644,6 @@
      "home": false,
      "score": "0:7",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "MOTO1",
-     "opponent": "GFC",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černo-bílá, modrá"
@@ -11336,6 +11336,16 @@
    "name": "Bröndby codein IF",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "TEMPO",
+     "opponent": "KKTNC On Tour",
+     "home": false,
+     "score": "5:9",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 26.11.26",
      "time": "20:30",
@@ -11434,16 +11444,6 @@
      "home": true,
      "score": "5:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "TEMPO",
-     "opponent": "KKTNC On Tour",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modro-bílá, oranžová"
@@ -12156,6 +12156,16 @@
    "name": "Bum bar SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "ZAK",
+     "opponent": "Tycho de Brahe SUP",
+     "home": true,
+     "score": "4:1",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "17:45",
@@ -12254,16 +12264,6 @@
      "home": true,
      "score": "3:0",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "ZAK",
-     "opponent": "Tycho de Brahe SUP",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "oranžovo-černá, růžová"
@@ -12275,6 +12275,16 @@
    "comp": "2026-hanspaulska-liga-podzim",
    "name": "Buzhora FC",
    "fixtures": [
+    {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "CESMI",
+     "opponent": "Strašný kouře FC",
+     "home": true,
+     "score": "2:6",
+     "official": false
+    },
     {
      "round": 10,
      "date": "Čt 19.11.26",
@@ -12374,16 +12384,6 @@
      "home": true,
      "score": "8:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "CESMI",
-     "opponent": "Strašný kouře FC",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "tmavě modrá, žlutá"
@@ -13356,6 +13356,16 @@
    "name": "Cassa Ricci",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "DEKAN",
+     "opponent": "Tutto bene A",
+     "home": true,
+     "score": "3:9",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Po 16.11.26",
      "time": "18:15",
@@ -13454,16 +13464,6 @@
      "home": true,
      "score": "1:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "DEKAN",
-     "opponent": "Tutto bene A",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černá, bílá"
@@ -13483,7 +13483,7 @@
      "opponent": "Prastará dáma",
      "home": false,
      "score": "1:3",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -15403,7 +15403,7 @@
      "opponent": "Sokol Ostředek",
      "home": true,
      "score": "4:11",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -15636,6 +15636,16 @@
    "name": "Chmelsea FC B",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "MOTO1",
+     "opponent": "England Praha",
+     "home": false,
+     "score": "0:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Po 16.11.26",
      "time": "18:15",
@@ -15733,16 +15743,6 @@
      "opponent": "Lazareth",
      "home": true,
      "score": "6:0",
-     "official": false
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "MOTO1",
-     "opponent": "England Praha",
-     "home": false,
-     "score": "",
      "official": false
     }
    ],
@@ -15996,6 +15996,16 @@
    "name": "Cinda Fernet UVL",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "ZAK",
+     "opponent": "Starci na chmelu ULT",
+     "home": false,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:15",
@@ -16084,16 +16094,6 @@
      "home": true,
      "score": "1:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "ZAK",
-     "opponent": "Starci na chmelu ULT",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modro-bílá, žlutá"
@@ -16466,6 +16466,16 @@
    "name": "Colombia",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "P3",
+     "opponent": "GoGo 1.NC",
+     "home": false,
+     "score": "6:4",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Út 17.11.26",
      "time": "20:30",
@@ -16564,16 +16574,6 @@
      "home": true,
      "score": "6:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "P3",
-     "opponent": "GoGo 1.NC",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "tmavě modrá, žlutá"
@@ -16826,6 +16826,16 @@
    "name": "Crossed sausages FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "TEMPO",
+     "opponent": "Rum Zahořany HT",
+     "home": true,
+     "score": "6:2",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "18:30",
@@ -16924,16 +16934,6 @@
      "home": false,
      "score": "1:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "TEMPO",
-     "opponent": "Rum Zahořany HT",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černá, bílá"
@@ -18596,6 +18596,16 @@
    "name": "Demoliční četa",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:15",
+     "venue_code": "METE1",
+     "opponent": "Milenium Praha FC",
+     "home": true,
+     "score": "3:7",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -18694,16 +18704,6 @@
      "home": false,
      "score": "5:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:15",
-     "venue_code": "METE1",
-     "opponent": "Milenium Praha FC",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černá"
@@ -18823,7 +18823,7 @@
      "opponent": "Torpédo Hulín VET",
      "home": true,
      "score": "4:3",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -20836,6 +20836,16 @@
    "name": "Dnipro FK",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:00",
+     "venue_code": "ZABEH",
+     "opponent": "Hertha ZMZ SUP",
+     "home": true,
+     "score": "2:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -20934,16 +20944,6 @@
      "home": false,
      "score": "3:0",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:00",
-     "venue_code": "ZABEH",
-     "opponent": "Hertha ZMZ SUP",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "zelená, modrá"
@@ -21546,6 +21546,16 @@
    "name": "Dřevosprint SC SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "CESMI",
+     "opponent": "Bílý lev CF SUP",
+     "home": true,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -21644,16 +21654,6 @@
      "home": false,
      "score": "4:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "CESMI",
-     "opponent": "Bílý lev CF SUP",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "oranžová, zeleno-černá"
@@ -24646,6 +24646,16 @@
    "name": "Endoprotéza UVL",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "P3",
+     "opponent": "Ladronka U70",
+     "home": false,
+     "score": "1:1",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "18:15",
@@ -24734,16 +24744,6 @@
      "home": true,
      "score": "6:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "P3",
-     "opponent": "Ladronka U70",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "zelená, vínová"
@@ -24755,6 +24755,16 @@
    "comp": "2026-hanspaulska-liga-podzim",
    "name": "England Praha",
    "fixtures": [
+    {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "MOTO1",
+     "opponent": "Chmelsea FC B",
+     "home": true,
+     "score": "0:3",
+     "official": false
+    },
     {
      "round": 10,
      "date": "Čt 19.11.26",
@@ -24854,16 +24864,6 @@
      "home": false,
      "score": "1:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "MOTO1",
-     "opponent": "Chmelsea FC B",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "červeno-černá, černá"
@@ -26776,6 +26776,16 @@
    "name": "F.C.K.",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "P2",
+     "opponent": "Real Oranjes",
+     "home": true,
+     "score": "0:4",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Út 17.11.26",
      "time": "20:30",
@@ -26874,16 +26884,6 @@
      "home": true,
      "score": "5:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "P2",
-     "opponent": "Real Oranjes",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "červená, modrá"
@@ -30016,6 +30016,16 @@
    "name": "GFC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "MOTO1",
+     "opponent": "Bombeři FC",
+     "home": false,
+     "score": "2:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "18:00",
@@ -30114,16 +30124,6 @@
      "home": true,
      "score": "3:5",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "MOTO1",
-     "opponent": "Bombeři FC",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "oranžová, černá"
@@ -31086,6 +31086,16 @@
    "name": "GoGo 1.NC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "P3",
+     "opponent": "Colombia",
+     "home": true,
+     "score": "6:4",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:30",
@@ -31184,16 +31194,6 @@
      "home": false,
      "score": "5:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "P3",
-     "opponent": "Colombia",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černo-bílá"
@@ -31446,6 +31446,16 @@
    "name": "Gold La Plate",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "18:15",
+     "venue_code": "ARIT",
+     "opponent": "Hell´s Older Boys",
+     "home": false,
+     "score": "0:6",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "17:00",
@@ -31544,16 +31554,6 @@
      "home": true,
      "score": "1:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "18:15",
-     "venue_code": "ARIT",
-     "opponent": "Hell´s Older Boys",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "zlatá"
@@ -34556,6 +34556,16 @@
    "name": "Hell´s Older Boys",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "18:15",
+     "venue_code": "ARIT",
+     "opponent": "Gold La Plate",
+     "home": true,
+     "score": "0:6",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:45",
@@ -34654,16 +34664,6 @@
      "home": false,
      "score": "1:7",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "18:15",
-     "venue_code": "ARIT",
-     "opponent": "Gold La Plate",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "oranžová, černá"
@@ -34916,6 +34916,16 @@
    "name": "Hertha ZMZ SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:00",
+     "venue_code": "ZABEH",
+     "opponent": "Dnipro FK",
+     "home": false,
+     "score": "2:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "17:45",
@@ -35014,16 +35024,6 @@
      "home": true,
      "score": "4:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:00",
-     "venue_code": "ZABEH",
-     "opponent": "Dnipro FK",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modro-černá, zelená"
@@ -35876,6 +35876,16 @@
    "name": "Hojivý typy",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "MOTO4",
+     "opponent": "Majitelé",
+     "home": false,
+     "score": "0:6",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:15",
@@ -35974,16 +35984,6 @@
      "home": true,
      "score": "2:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "MOTO4",
-     "opponent": "Majitelé",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílá, oranžová"
@@ -37083,7 +37083,7 @@
      "opponent": "Klokan club SUP B",
      "home": true,
      "score": "3:8",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -37196,6 +37196,16 @@
    "name": "Houbařův Ráj",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:15",
+     "venue_code": "ZABEH",
+     "opponent": "Měcholupská střeva",
+     "home": true,
+     "score": "2:2",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:30",
@@ -37294,16 +37304,6 @@
      "home": false,
      "score": "6:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:15",
-     "venue_code": "ZABEH",
-     "opponent": "Měcholupská střeva",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "oranžová, černá"
@@ -39316,6 +39316,16 @@
    "name": "Inter Letná",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "HOSTI",
+     "opponent": "Patespool",
+     "home": true,
+     "score": "0:6",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 26.11.26",
      "time": "20:30",
@@ -39414,16 +39424,6 @@
      "home": false,
      "score": "3:8",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "HOSTI",
-     "opponent": "Patespool",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modro-černá, červeno-černá"
@@ -42676,6 +42676,16 @@
    "name": "KáGéčko B",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "HOSTI",
+     "opponent": "Kunratický vlci",
+     "home": false,
+     "score": "9:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -42774,16 +42784,6 @@
      "home": true,
      "score": "3:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "HOSTI",
-     "opponent": "Kunratický vlci",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modro-bílá"
@@ -43036,6 +43036,16 @@
    "name": "Kapr tým 86 B",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "BECH",
+     "opponent": "Koně FC",
+     "home": false,
+     "score": "2:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:30",
@@ -43134,16 +43144,6 @@
      "home": true,
      "score": "0:7",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "BECH",
-     "opponent": "Koně FC",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modro-žlutá"
@@ -43746,6 +43746,16 @@
    "name": "Kelímci 3.FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "P1",
+     "opponent": "Zbytečná Libeň",
+     "home": true,
+     "score": "5:2",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:30",
@@ -43844,16 +43854,6 @@
      "home": true,
      "score": "1:7",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "P1",
-     "opponent": "Zbytečná Libeň",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "rudá, tmavě modrá"
@@ -44706,6 +44706,16 @@
    "name": "KKTNC On Tour",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "TEMPO",
+     "opponent": "Bröndby codein IF",
+     "home": true,
+     "score": "5:9",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:15",
@@ -44804,16 +44814,6 @@
      "home": false,
      "score": "12:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "TEMPO",
-     "opponent": "Bröndby codein IF",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílá, černá"
@@ -45643,7 +45643,7 @@
      "opponent": "Houbaři",
      "home": false,
      "score": "3:8",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -47156,6 +47156,16 @@
    "name": "Koně FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "BECH",
+     "opponent": "Kapr tým 86 B",
+     "home": true,
+     "score": "2:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "18:00",
@@ -47254,16 +47264,6 @@
      "home": false,
      "score": "1:7",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "BECH",
-     "opponent": "Kapr tým 86 B",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílá"
@@ -49046,6 +49046,16 @@
    "name": "Kunratický vlci",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "HOSTI",
+     "opponent": "KáGéčko B",
+     "home": true,
+     "score": "9:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -49144,16 +49154,6 @@
      "home": false,
      "score": "7:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "HOSTI",
-     "opponent": "KáGéčko B",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černo-červená, žlutá"
@@ -49766,6 +49766,16 @@
    "name": "Ladronka U70",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "P3",
+     "opponent": "Endoprotéza UVL",
+     "home": true,
+     "score": "1:1",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:15",
@@ -49854,16 +49864,6 @@
      "home": false,
      "score": "5:0",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "P3",
-     "opponent": "Endoprotéza UVL",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modrá, žlutá"
@@ -50356,6 +50356,16 @@
    "name": "Lazareth",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "PODV1",
+     "opponent": "PéEsŽé",
+     "home": true,
+     "score": "5:15",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:15",
@@ -50453,16 +50463,6 @@
      "opponent": "Chmelsea FC B",
      "home": false,
      "score": "6:0",
-     "official": false
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "PODV1",
-     "opponent": "PéEsŽé",
-     "home": true,
-     "score": "",
      "official": false
     }
    ],
@@ -51076,6 +51076,16 @@
    "name": "Lekfa UVL",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:15",
+     "venue_code": "METE2",
+     "opponent": "Stará Garda Ultras",
+     "home": true,
+     "score": "1:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:15",
@@ -51164,16 +51174,6 @@
      "home": false,
      "score": "1:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:15",
-     "venue_code": "METE2",
-     "opponent": "Stará Garda Ultras",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "žlutá, tmavě modrá"
@@ -52486,6 +52486,16 @@
    "name": "Lomíci",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "18:15",
+     "venue_code": "ZAK",
+     "opponent": "Sokol Vysočany SUP",
+     "home": false,
+     "score": "0:9",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -52584,16 +52594,6 @@
      "home": false,
      "score": "0:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "18:15",
-     "venue_code": "ZAK",
-     "opponent": "Sokol Vysočany SUP",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílo-modrá, žlutá"
@@ -53926,6 +53926,16 @@
    "name": "Majitelé",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "MOTO4",
+     "opponent": "Hojivý typy",
+     "home": true,
+     "score": "0:6",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:15",
@@ -54024,16 +54034,6 @@
      "home": false,
      "score": "2:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "MOTO4",
-     "opponent": "Hojivý typy",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílá, červená"
@@ -55586,6 +55586,16 @@
    "name": "Měcholupská střeva",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:15",
+     "venue_code": "ZABEH",
+     "opponent": "Houbařův Ráj",
+     "home": false,
+     "score": "2:2",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:30",
@@ -55684,16 +55694,6 @@
      "home": true,
      "score": "3:8",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:15",
-     "venue_code": "ZABEH",
-     "opponent": "Houbařův Ráj",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "fialová, bílá"
@@ -55705,6 +55705,16 @@
    "comp": "2026-hanspaulska-liga-podzim",
    "name": "Měcholupští",
    "fixtures": [
+    {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:00",
+     "venue_code": "METE2",
+     "opponent": "Protector 1320 FC",
+     "home": true,
+     "score": "3:0",
+     "official": false
+    },
     {
      "round": 10,
      "date": "Čt 19.11.26",
@@ -55804,16 +55814,6 @@
      "home": false,
      "score": "2:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:00",
-     "venue_code": "METE2",
-     "opponent": "Protector 1320 FC",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "zelená"
@@ -57273,7 +57273,7 @@
      "opponent": "Palouček AC",
      "home": false,
      "score": "1:4",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -57866,6 +57866,16 @@
    "name": "Milenium Praha FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:15",
+     "venue_code": "METE1",
+     "opponent": "Demoliční četa",
+     "home": false,
+     "score": "3:7",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "18:30",
@@ -57964,16 +57974,6 @@
      "home": true,
      "score": "7:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:15",
-     "venue_code": "METE1",
-     "opponent": "Demoliční četa",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "oranžová"
@@ -60506,6 +60506,16 @@
    "name": "Na zdraví p.Macháčka",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "MOTO4",
+     "opponent": "Black Ballet",
+     "home": true,
+     "score": "4:8",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -60604,16 +60614,6 @@
      "home": false,
      "score": "3:5",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "MOTO4",
-     "opponent": "Black Ballet",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "červená, modrá"
@@ -61106,6 +61106,16 @@
    "name": "Nejistý Felix UVL",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "DEKAN",
+     "opponent": "Traktor Humus UVL A",
+     "home": true,
+     "score": "3:0",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:00",
@@ -61194,16 +61204,6 @@
      "home": false,
      "score": "1:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "DEKAN",
-     "opponent": "Traktor Humus UVL A",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílá"
@@ -63116,6 +63116,16 @@
    "name": "Old boys IFC SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:00",
+     "venue_code": "METE1",
+     "opponent": "Sen ČM PG supervet",
+     "home": true,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "17:00",
@@ -63214,16 +63224,6 @@
      "home": false,
      "score": "2:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:00",
-     "venue_code": "METE1",
-     "opponent": "Sen ČM PG supervet",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černá, žlutá"
@@ -63596,6 +63596,16 @@
    "name": "One Team, One Dream",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "ARIT",
+     "opponent": "Pivní pohoda AC",
+     "home": false,
+     "score": "2:4",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -63694,16 +63704,6 @@
      "home": true,
      "score": "2:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "ARIT",
-     "opponent": "Pivní pohoda AC",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílá"
@@ -64563,7 +64563,7 @@
      "opponent": "Metráčci",
      "home": true,
      "score": "1:4",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -66476,6 +66476,16 @@
    "name": "Patespool",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "HOSTI",
+     "opponent": "Inter Letná",
+     "home": false,
+     "score": "0:6",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:30",
@@ -66574,16 +66584,6 @@
      "home": true,
      "score": "12:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "HOSTI",
-     "opponent": "Inter Letná",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "zlatá"
@@ -66716,6 +66716,16 @@
    "name": "PéEsŽé",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "PODV1",
+     "opponent": "Lazareth",
+     "home": false,
+     "score": "5:15",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:15",
@@ -66814,16 +66824,6 @@
      "home": true,
      "score": "2:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "PODV1",
-     "opponent": "Lazareth",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černá, bílá"
@@ -68276,6 +68276,16 @@
    "name": "PFC Kodymka SUP A",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "PODV2",
+     "opponent": "Baletní kroužek SUP",
+     "home": true,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "18:15",
@@ -68374,16 +68384,6 @@
      "home": false,
      "score": "4:5",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "PODV2",
-     "opponent": "Baletní kroužek SUP",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "tyrkysová, modrá"
@@ -69356,6 +69356,16 @@
    "name": "Pivní pohoda AC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "ARIT",
+     "opponent": "One Team, One Dream",
+     "home": true,
+     "score": "2:4",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:30",
@@ -69454,16 +69464,6 @@
      "home": false,
      "score": "7:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "ARIT",
-     "opponent": "One Team, One Dream",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "žlutá, černá"
@@ -70296,6 +70296,16 @@
    "name": "Podolka FC UVL",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "MALES",
+     "opponent": "Trops 1.SK UVL",
+     "home": true,
+     "score": "1:2",
+     "official": false
+    },
+    {
      "round": 9,
      "date": "Čt 12.11.26",
      "time": "20:30",
@@ -70384,16 +70394,6 @@
      "home": false,
      "score": "1:5",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "MALES",
-     "opponent": "Trops 1.SK UVL",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "zelená"
@@ -73533,7 +73533,7 @@
      "opponent": "Catchers SC",
      "home": true,
      "score": "1:3",
-     "official": false
+     "official": true
     },
     {
      "round": 8,
@@ -76246,6 +76246,16 @@
    "name": "Protector 1320 FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:00",
+     "venue_code": "METE2",
+     "opponent": "Měcholupští",
+     "home": false,
+     "score": "3:0",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:15",
@@ -76344,16 +76354,6 @@
      "home": true,
      "score": "3:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:00",
-     "venue_code": "METE2",
-     "opponent": "Měcholupští",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "červeno-černá, světle modrá"
@@ -76365,6 +76365,16 @@
    "comp": "2026-hanspaulska-liga-podzim",
    "name": "Prtzalona C.F.",
    "fixtures": [
+    {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "PODV1",
+     "opponent": "Real TIDE XXL",
+     "home": true,
+     "score": "",
+     "official": false
+    },
     {
      "round": 10,
      "date": "Čt 19.11.26",
@@ -76464,16 +76474,6 @@
      "home": false,
      "score": "3:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "PODV1",
-     "opponent": "Real TIDE XXL",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "červená, šedá"
@@ -78036,6 +78036,16 @@
    "name": "Real Hagrid CF",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "P2",
+     "opponent": "Atlético Strašnice",
+     "home": true,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:30",
@@ -78134,16 +78144,6 @@
      "home": false,
      "score": "8:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "P2",
-     "opponent": "Atlético Strašnice",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "růžovo-modrá, bílá"
@@ -78396,6 +78396,16 @@
    "name": "Real Oranjes",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "P2",
+     "opponent": "F.C.K.",
+     "home": false,
+     "score": "0:4",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Út 17.11.26",
      "time": "20:30",
@@ -78494,16 +78504,6 @@
      "home": false,
      "score": "3:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "P2",
-     "opponent": "F.C.K.",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "oranžová, modrá"
@@ -78876,6 +78876,16 @@
    "name": "Real TIDE XXL",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "PODV1",
+     "opponent": "Prtzalona C.F.",
+     "home": false,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -78974,16 +78984,6 @@
      "home": true,
      "score": "5:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "PODV1",
-     "opponent": "Prtzalona C.F.",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "červeno-černá, bílá"
@@ -80786,6 +80786,16 @@
    "name": "Rum Zahořany HT",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "TEMPO",
+     "opponent": "Crossed sausages FC",
+     "home": false,
+     "score": "6:2",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:30",
@@ -80884,16 +80894,6 @@
      "home": true,
      "score": "5:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "TEMPO",
-     "opponent": "Crossed sausages FC",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "žlutá, černo-vínová"
@@ -84496,6 +84496,16 @@
    "name": "Sen ČM PG supervet",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:00",
+     "venue_code": "METE1",
+     "opponent": "Old boys IFC SUP",
+     "home": false,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -84594,16 +84604,6 @@
      "home": true,
      "score": "4:5",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:00",
-     "venue_code": "METE1",
-     "opponent": "Old boys IFC SUP",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "světle modrá"
@@ -84736,6 +84736,16 @@
    "name": "Senioři Praha B",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "ARIT",
+     "opponent": "Slovan S. Bohemia",
+     "home": false,
+     "score": "8:1",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:15",
@@ -84834,16 +84844,6 @@
      "home": true,
      "score": "2:12",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "ARIT",
-     "opponent": "Slovan S. Bohemia",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "zeleno-bílá"
@@ -85936,6 +85936,16 @@
    "name": "Slamník I.USP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "MALES",
+     "opponent": "Slavoj Dětská obrna TJ",
+     "home": false,
+     "score": "5:4",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:15",
@@ -86034,16 +86044,6 @@
      "home": true,
      "score": "3:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "MALES",
-     "opponent": "Slavoj Dětská obrna TJ",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílá, modrá"
@@ -86176,6 +86176,16 @@
    "name": "Slavoj Dětská obrna TJ",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:15",
+     "venue_code": "MALES",
+     "opponent": "Slamník I.USP",
+     "home": true,
+     "score": "5:4",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Út 17.11.26",
      "time": "20:30",
@@ -86274,16 +86284,6 @@
      "home": false,
      "score": "5:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:15",
-     "venue_code": "MALES",
-     "opponent": "Slamník I.USP",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "fialová"
@@ -87016,6 +87016,16 @@
    "name": "Slovan S. Bohemia",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "ARIT",
+     "opponent": "Senioři Praha B",
+     "home": true,
+     "score": "8:1",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Út 17.11.26",
      "time": "18:00",
@@ -87114,16 +87124,6 @@
      "home": false,
      "score": "3:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "ARIT",
-     "opponent": "Senioři Praha B",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "tmavě fialová"
@@ -87863,7 +87863,7 @@
      "opponent": "Chlastačka FC",
      "home": false,
      "score": "4:11",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -88336,6 +88336,16 @@
    "name": "Sokol Vysočany SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "18:15",
+     "venue_code": "ZAK",
+     "opponent": "Lomíci",
+     "home": true,
+     "score": "0:9",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "17:00",
@@ -88434,16 +88444,6 @@
      "home": true,
      "score": "1:7",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "18:15",
-     "venue_code": "ZAK",
-     "opponent": "Lomíci",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "žlutá, modrá"
@@ -89513,7 +89513,7 @@
      "opponent": "Tlakové galoše",
      "home": true,
      "score": "0:5",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -90566,6 +90566,16 @@
    "name": "Stará Garda SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "P1",
+     "opponent": "Veget FC SUP",
+     "home": true,
+     "score": "2:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -90664,16 +90674,6 @@
      "home": false,
      "score": "2:5",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "P1",
-     "opponent": "Veget FC SUP",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černo-bílá"
@@ -90685,6 +90685,16 @@
    "comp": "2026-ultraveteranska-liga-podzim",
    "name": "Stará Garda Ultras",
    "fixtures": [
+    {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:15",
+     "venue_code": "METE2",
+     "opponent": "Lekfa UVL",
+     "home": false,
+     "score": "1:3",
+     "official": false
+    },
     {
      "round": 10,
      "date": "Čt 19.11.26",
@@ -90774,16 +90784,6 @@
      "home": true,
      "score": "1:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:15",
-     "venue_code": "METE2",
-     "opponent": "Lekfa UVL",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černo-bílá"
@@ -90916,6 +90916,16 @@
    "name": "Starci na chmelu ULT",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "ZAK",
+     "opponent": "Cinda Fernet UVL",
+     "home": true,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "18:15",
@@ -91004,16 +91014,6 @@
      "home": false,
      "score": "6:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "ZAK",
-     "opponent": "Cinda Fernet UVL",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modrá"
@@ -91266,6 +91266,16 @@
    "name": "STG Milovice SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "BECH",
+     "opponent": "SuperNova L.F.C.",
+     "home": false,
+     "score": "0:7",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "18:15",
@@ -91364,16 +91374,6 @@
      "home": true,
      "score": "0:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "BECH",
-     "opponent": "SuperNova L.F.C.",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modrá, bílá"
@@ -92226,6 +92226,16 @@
    "name": "Strašný kouře FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "CESMI",
+     "opponent": "Buzhora FC",
+     "home": false,
+     "score": "2:6",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:15",
@@ -92324,16 +92334,6 @@
      "home": false,
      "score": "5:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "CESMI",
-     "opponent": "Buzhora FC",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černá, bílá"
@@ -93066,6 +93066,16 @@
    "name": "SuperNova L.F.C.",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "BECH",
+     "opponent": "STG Milovice SUP",
+     "home": true,
+     "score": "0:7",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -93162,16 +93172,6 @@
      "venue_code": "BECH",
      "opponent": "Baletní kroužek SUP",
      "home": false,
-     "score": "",
-     "official": false
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "BECH",
-     "opponent": "STG Milovice SUP",
-     "home": true,
      "score": "",
      "official": false
     }
@@ -95213,7 +95213,7 @@
      "opponent": "Vaniovychi FK",
      "home": false,
      "score": "1:1",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -95326,6 +95326,16 @@
    "name": "Terasy KFC SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "18:00",
+     "venue_code": "MALES",
+     "opponent": "Typos Seniors",
+     "home": false,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -95424,16 +95434,6 @@
      "home": true,
      "score": "0:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "18:00",
-     "venue_code": "MALES",
-     "opponent": "Typos Seniors",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modro-bílá"
@@ -96173,7 +96173,7 @@
      "opponent": "Special Ones",
      "home": false,
      "score": "0:5",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -96753,7 +96753,7 @@
      "opponent": "Démoni VET",
      "home": false,
      "score": "4:3",
-     "official": false
+     "official": true
     },
     {
      "round": 9,
@@ -96986,6 +96986,16 @@
    "name": "Torzo AFZ",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "18:15",
+     "venue_code": "HOSTI",
+     "opponent": "Zachovalí SUP",
+     "home": true,
+     "score": "1:1",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -97084,16 +97094,6 @@
      "home": false,
      "score": "0:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "18:15",
-     "venue_code": "HOSTI",
-     "opponent": "Zachovalí SUP",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílá"
@@ -97446,6 +97446,16 @@
    "name": "Traktor Humus UVL A",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "DEKAN",
+     "opponent": "Nejistý Felix UVL",
+     "home": false,
+     "score": "3:0",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:15",
@@ -97534,16 +97544,6 @@
      "home": true,
      "score": "1:5",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "DEKAN",
-     "opponent": "Nejistý Felix UVL",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modro-bílá"
@@ -98256,6 +98256,16 @@
    "name": "Trops 1.SK UVL",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "MALES",
+     "opponent": "Podolka FC UVL",
+     "home": false,
+     "score": "1:2",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:00",
@@ -98344,16 +98354,6 @@
      "home": true,
      "score": "7:0",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "MALES",
-     "opponent": "Podolka FC UVL",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modrá"
@@ -99176,6 +99176,16 @@
    "name": "Tutto bene A",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "DEKAN",
+     "opponent": "Cassa Ricci",
+     "home": false,
+     "score": "3:9",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Út 17.11.26",
      "time": "18:00",
@@ -99274,16 +99284,6 @@
      "home": false,
      "score": "2:12",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "DEKAN",
-     "opponent": "Cassa Ricci",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "žlutá, černá"
@@ -99536,6 +99536,16 @@
    "name": "Tycho de Brahe SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "ZAK",
+     "opponent": "Bum bar SUP",
+     "home": false,
+     "score": "4:1",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -99634,16 +99644,6 @@
      "home": false,
      "score": "0:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "ZAK",
-     "opponent": "Bum bar SUP",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "bílá, modrá"
@@ -100116,6 +100116,16 @@
    "name": "Typos Seniors",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "18:00",
+     "venue_code": "MALES",
+     "opponent": "Terasy KFC SUP",
+     "home": true,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "18:15",
@@ -100214,16 +100224,6 @@
      "home": false,
      "score": "5:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "18:00",
-     "venue_code": "MALES",
-     "opponent": "Terasy KFC SUP",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "červená, bílá"
@@ -103413,7 +103413,7 @@
      "opponent": "Team Bambus",
      "home": true,
      "score": "1:1",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -103526,6 +103526,16 @@
    "name": "VaPeTo Sporting",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:30",
+     "venue_code": "PODV2",
+     "opponent": "Bílá pohroma",
+     "home": true,
+     "score": "",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:15",
@@ -103624,16 +103634,6 @@
      "home": false,
      "score": "2:2",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:30",
-     "venue_code": "PODV2",
-     "opponent": "Bílá pohroma",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "vínová"
@@ -104006,6 +104006,16 @@
    "name": "Veget FC SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "19:30",
+     "venue_code": "P1",
+     "opponent": "Stará Garda SUP",
+     "home": false,
+     "score": "2:3",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -104104,16 +104114,6 @@
      "home": true,
      "score": "0:3",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "19:30",
-     "venue_code": "P1",
-     "opponent": "Stará Garda SUP",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modro-bílá, bílá"
@@ -106053,7 +106053,7 @@
      "opponent": "A.G.Č.V.",
      "home": true,
      "score": "8:5",
-     "official": false
+     "official": true
     },
     {
      "round": 10,
@@ -106766,6 +106766,16 @@
    "name": "VSK MFF UK Praha SUP B",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "18:15",
+     "venue_code": "DEKAN",
+     "opponent": "Zelená liška TJ SUP A",
+     "home": true,
+     "score": "6:0",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "19:30",
@@ -106864,16 +106874,6 @@
      "home": false,
      "score": "1:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "18:15",
-     "venue_code": "DEKAN",
-     "opponent": "Zelená liška TJ SUP A",
-     "home": true,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "žlutá, červená"
@@ -109166,6 +109166,16 @@
    "name": "Zachovalí SUP",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "18:15",
+     "venue_code": "HOSTI",
+     "opponent": "Torzo AFZ",
+     "home": false,
+     "score": "1:1",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "18:15",
@@ -109264,16 +109274,6 @@
      "home": true,
      "score": "2:5",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "18:15",
-     "venue_code": "HOSTI",
-     "opponent": "Torzo AFZ",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "modrá"
@@ -109746,6 +109746,16 @@
    "name": "Zbytečná Libeň",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "20:45",
+     "venue_code": "P1",
+     "opponent": "Kelímci 3.FC",
+     "home": false,
+     "score": "5:2",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:15",
@@ -109844,16 +109854,6 @@
      "home": false,
      "score": "0:9",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "20:45",
-     "venue_code": "P1",
-     "opponent": "Kelímci 3.FC",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "černá, zlatá"
@@ -109986,6 +109986,16 @@
    "name": "Zelená liška TJ SUP A",
    "fixtures": [
     {
+     "round": 11,
+     "date": "Čt 3.12.26",
+     "time": "18:15",
+     "venue_code": "DEKAN",
+     "opponent": "VSK MFF UK Praha SUP B",
+     "home": false,
+     "score": "6:0",
+     "official": false
+    },
+    {
      "round": 10,
      "date": "Čt 19.11.26",
      "time": "20:45",
@@ -110084,16 +110094,6 @@
      "home": true,
      "score": "5:1",
      "official": true
-    },
-    {
-     "round": 11,
-     "date": "Čt 3.12.26",
-     "time": "18:15",
-     "venue_code": "DEKAN",
-     "opponent": "VSK MFF UK Praha SUP B",
-     "home": false,
-     "score": "",
-     "official": false
     }
    ],
    "colours": "zelená, bílá"
