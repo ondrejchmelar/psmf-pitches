@@ -331,6 +331,24 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .st.dn { background:color-mix(in srgb, var(--away) 20%, transparent); color:var(--away); }
 .gt .rng { font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted);
   margin-left:8px; }
+.gt th.track { width:34%; min-width:220px; }
+.rgbar { position:relative; height:20px; }
+.rgbar i { position:absolute; top:0; bottom:0; }
+.rgbar i.zu { background:color-mix(in srgb, var(--home) 14%, transparent); }
+.rgbar i.zt { background:color-mix(in srgb, var(--home) 7%, transparent); }
+.rgbar i.zd { background:color-mix(in srgb, var(--away) 14%, transparent); }
+.rgbar .rspan { position:absolute; top:7px; height:6px; margin-left:-3px; padding-right:6px;
+  box-sizing:content-box; border-radius:3px; background:var(--faint); opacity:.6; }
+.rgbar .rspan.up { background:var(--home); opacity:.75; }
+.rgbar .rspan.dn { background:var(--away); opacity:.75; }
+.rgbar .rdot { position:absolute; top:4px; width:12px; height:12px; margin-left:-6px;
+  border-radius:50%; background:var(--ink); border:2px solid var(--surface); box-sizing:border-box; }
+.rgbar.me .rspan { background:var(--accent); opacity:.9; }
+.rgax { position:relative; height:12px; margin-top:8px; font:600 10px/12px ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:0; color:var(--faint); }
+.rgax span { position:absolute; transform:translateX(-50%); }
+.gt td.rg { white-space:nowrap; }
+.gt td.rg.up .rng { color:var(--home); } .gt td.rg.dn .rng { color:var(--away); }
 .togo { display:flex; flex-direction:column; gap:3px; font-size:13.5px; white-space:nowrap; }
 .togo .when { color:var(--faint); font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; margin-right:7px; }
 .togo .at { color:var(--faint); margin-right:3px; }
@@ -343,6 +361,8 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
   .gt td, .gt th { padding:8px 6px; }
   .gt td.pos { width:30px; }
   .gt .tn { white-space:normal; }
+  .gt th.track { width:150px; min-width:150px; white-space:normal; line-height:1.3; }
+  .rgax span.ev { display:none; }
 }
 .gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
 .gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }

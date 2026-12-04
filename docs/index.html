@@ -328,6 +328,24 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .st.dn { background:color-mix(in srgb, var(--away) 20%, transparent); color:var(--away); }
 .gt .rng { font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted);
   margin-left:8px; }
+.gt th.track { width:34%; min-width:220px; }
+.rgbar { position:relative; height:20px; }
+.rgbar i { position:absolute; top:0; bottom:0; }
+.rgbar i.zu { background:color-mix(in srgb, var(--home) 14%, transparent); }
+.rgbar i.zt { background:color-mix(in srgb, var(--home) 7%, transparent); }
+.rgbar i.zd { background:color-mix(in srgb, var(--away) 14%, transparent); }
+.rgbar .rspan { position:absolute; top:7px; height:6px; margin-left:-3px; padding-right:6px;
+  box-sizing:content-box; border-radius:3px; background:var(--faint); opacity:.6; }
+.rgbar .rspan.up { background:var(--home); opacity:.75; }
+.rgbar .rspan.dn { background:var(--away); opacity:.75; }
+.rgbar .rdot { position:absolute; top:4px; width:12px; height:12px; margin-left:-6px;
+  border-radius:50%; background:var(--ink); border:2px solid var(--surface); box-sizing:border-box; }
+.rgbar.me .rspan { background:var(--accent); opacity:.9; }
+.rgax { position:relative; height:12px; margin-top:8px; font:600 10px/12px ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:0; color:var(--faint); }
+.rgax span { position:absolute; transform:translateX(-50%); }
+.gt td.rg { white-space:nowrap; }
+.gt td.rg.up .rng { color:var(--home); } .gt td.rg.dn .rng { color:var(--away); }
 .togo { display:flex; flex-direction:column; gap:3px; font-size:13.5px; white-space:nowrap; }
 .togo .when { color:var(--faint); font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; margin-right:7px; }
 .togo .at { color:var(--faint); margin-right:3px; }
@@ -340,6 +358,8 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
   .gt td, .gt th { padding:8px 6px; }
   .gt td.pos { width:30px; }
   .gt .tn { white-space:normal; }
+  .gt th.track { width:150px; min-width:150px; white-space:normal; line-height:1.3; }
+  .rgax span.ev { display:none; }
 }
 .gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
 .gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
@@ -807,7 +827,7 @@ function groupRace(rows, left) {
 
 function groupBlock(t) {
   const g = D.groups && D.groups[t.div];
-  if (!g) return '';
+  if (!g) return null;
   const N = g.r.length;
   const members = new Set(g.r.map(r => r[0]));
   // The matches still to play, and the ones played, once each: every match is
@@ -883,16 +903,45 @@ function groupBlock(t) {
       }).join('') + '</div>' : '<span class="op">dohráno</span>'}</td>` : ''}
     </tr>`;
   }).join('');
+  // Možná umístění: the same teams, each drawn as every place it can still
+  // finish -- a bar from best to worst over the zones, a dot where it is now.
+  const X = q => ((q - 0.5) / N * 100).toFixed(2) + '%';
+  const W = n => (n / N * 100).toFixed(2) + '%';
+  const zones = (lastUp ? `<i class="zu" style="left:0;width:${W(lastUp)}"></i>` : '')
+    + (third ? `<i class="zt" style="left:${W(2)};width:${W(1)}"></i>` : '')
+    + (g.dn.length ? `<i class="zd" style="left:${W(firstDn - 1)};width:${W(N - firstDn + 1)}"></i>` : '');
+  const raceRows = !left.length ? '' : g.r.map((r, i) => {
+    const n = r[0], p = i + 1;
+    const lo = race.best[i], hi = race.worst[i];
+    const fate = hi <= lastUp ? 'up' : lo >= firstDn ? 'dn' : '';
+    const cls = [up.has(p) ? 'z-up' : dn.has(p) ? 'z-down' : third && p === 3 ? 'z-third' : '',
+      n === t.name ? 'me' : '', (p === lastUp || p === firstDn - 1 || (third && p === 3)) && p < N ? 'cut' : ''].join(' ');
+    const mine = left.filter(m => m.home === n || m.away === n);
+    return `<tr class="${cls}"><td class="pos">${p}.</td>
+      <td><span class="tn">${n === t.name ? esc(n) : teamLink(n)}</span></td>
+      <td class="num b">${r[7]}</td>
+      <td><div class="rgbar${n === t.name ? ' me' : ''}">${zones}
+        <b class="rspan ${fate}" style="left:${X(lo)};width:${W(hi - lo)}"></b><b class="rdot" style="left:${X(p)}"></b></div></td>
+      <td class="rg ${fate}"><span class="rng">${lo === hi ? lo + '.' : lo + '.–' + hi + '.'}</span></td>
+      <td class="hx">${mine.map(m => esc(m.home === n ? m.away : m.home)).join(', ')}</td></tr>`;
+  }).join('');
+  const axis = Array.from({length: N}, (_, i) => `<span${i % 2 ? ' class="ev"' : ''} style="left:${X(i + 1)}">${i + 1}</span>`).join('');
   const t3 = third && g.t3r ? ` Ze 3. míst postupují nejlepší ${g.t3} z ${g.t3r[1]} skupin — třetí této skupiny je teď ${g.t3r[0]}. (body, rozdíl skóre, góly).` : '';
   const upTxt = g.up.length ? `postupuje ${g.up.length === 1 ? '1.' : '1.–' + lastUp + '.'}${third ? ', 3. možná' : ''}` : 'nejvyšší liga';
   const dnTxt = g.dn.length ? `sestupuje ${g.dn.length === 1 ? g.dn[0] + '.' : firstDn + '.–' + Math.max(...g.dn) + '.'}` : 'nikdo nesestupuje';
   const togo = left.length ? `zbývá ${left.length} ${left.length === 1 ? 'zápas' : left.length < 5 ? 'zápasy' : 'zápasů'}` : 'dohráno';
-  return `<div class="scroll gt"><table>
+  const legend = `<p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(t.div)}, ${togo}</span></p>`;
+  const raceHtml = !left.length ? '' : `<div class="scroll gt"><table>
+      <thead><tr><th></th><th>Tým</th><th class="num">B</th>
+      <th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th></th><th class="hx">Zbývá</th></tr></thead>
+      <tbody>${raceRows}</tbody></table></div>${legend}
+    <p class="nt">Každý pruh je to, kam až tým může dojít, když se zkusí všechny výsledky zbývajících zápasů (výhra, remíza, prohra); tečka je dnešní místo. Kde by o pořadí rozhodovalo skóre, počítá se s oběma možnostmi.${t3}</p>`;
+  return {race: raceHtml, table: `<div class="scroll gt"><table>
       <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num hx">Skóre</th><th class="num">B</th>
       <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th>${left.length ? '<th>Zbývá</th>' : ''}</tr></thead>
       <tbody>${rows}</tbody></table></div>
-    <p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(t.div)}, ${togo}</span></p>
-    <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů; rozmezí vedle něj je, kde tým ještě může skončit.${t3}</p>`;
+    ${legend}
+    <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů; rozmezí vedle něj je, kde tým ještě může skončit.${t3}</p>`};
 }
 
 function bioLine(t) {
@@ -1329,21 +1378,27 @@ function renderTeam(i) {
   // Where the team is on psmf.cz: the source of everything in the table, and
   // the only place a reader can check it or see what we leave out.
   const psmf = t.u ? 'https://www.psmf.cz' + t.u : '';
-  const table = groupBlock(t);
+  const gb = groupBlock(t);
+  const table = gb && gb.table, raceView = gb && gb.race;
   let tab = 'r';
-  try { tab = new URLSearchParams(location.search).get('tab') === 'tabulka' && table ? 't' : 'r'; } catch (e) { }
+  try {
+    const q = new URLSearchParams(location.search).get('tab');
+    tab = q === 'tabulka' && table ? 't' : q === 'umisteni' && raceView ? 'u' : 'r';
+  } catch (e) { }
   host.innerHTML = `
     <hr class="rule">
     <div class="h2row">
       <h2>${esc(t.name)}${kit(t.sw, t.kit)} &middot; ${esc(t.div)}${table ? '' : ' &middot; rozpis zápasů'}</h2>
       ${table ? `<div class="tabs" role="tablist">
         <button type="button" role="tab" data-tab="r" aria-selected="${tab === 'r'}">Rozpis</button>
-        <button type="button" role="tab" data-tab="t" aria-selected="${tab === 't'}">Tabulka</button></div>` : ''}
+        <button type="button" role="tab" data-tab="t" aria-selected="${tab === 't'}">Tabulka</button>${
+        raceView ? `<button type="button" role="tab" data-tab="u" aria-selected="${tab === 'u'}">Možná umístění</button>` : ''}</div>` : ''}
       <div class="btns">${psmf ? `<a class="ics" href="${esc(psmf)}" target="_blank" rel="noopener">Tým na psmf.cz ↗</a>` : ''}
       <button type="button" class="ics" id="ics">Stáhnout do kalendáře (.ics)</button></div>
     </div>
     ${bioLine(t)}
     ${table ? `<div class="tabpane" data-pane="t"${tab === 't' ? '' : ' hidden'}>${table}</div>` : ''}
+    ${raceView ? `<div class="tabpane" data-pane="u"${tab === 'u' ? '' : ' hidden'}>${raceView}</div>` : ''}
     <div class="tabpane" data-pane="r"${tab === 'r' ? '' : ' hidden'}>
     <div class="scroll"><table>
       <thead><tr><th>K</th><th>Datum</th>
@@ -1380,7 +1435,8 @@ function renderTeam(i) {
     host.querySelectorAll('.tabpane').forEach(x => { x.hidden = x.dataset.pane !== k; });
     try {
       const u = new URL(location.href);
-      if (k === 't') u.searchParams.set('tab', 'tabulka'); else u.searchParams.delete('tab');
+      if (k === 'r') u.searchParams.delete('tab');
+      else u.searchParams.set('tab', k === 't' ? 'tabulka' : 'umisteni');
       history.replaceState(null, '', u);
     } catch (e) { }
   }));

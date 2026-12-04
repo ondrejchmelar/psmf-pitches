@@ -136,8 +136,8 @@ stamp is a hash of `out/measurements.json`, not its mtime: a fresh CI checkout
 would otherwise stamp every photo with today and expire every reader's cache
 nightly for nothing.
 
-Every team's group table sits behind a Rozpis | Tabulka tab pair in the team's
-heading (`?tab=tabulka`, replaced rather than pushed, so Back still means the
+Every team's group table sits behind tabs in the team's heading — Rozpis |
+Tabulka | Možná umístění (`?tab=tabulka`, `?tab=umisteni`, replaced rather than pushed, so Back still means the
 previous team), from psmf.cz's **výsledná**
 table rather than the průběžná one or our own count: it carries point
 deductions (27 sides had some by December, Pražská eS on −2), and it already
@@ -154,7 +154,9 @@ VL send their best thirds up across groups, ranked without head-to-head).
 
 Its Výhled column says what each side is still playing for — postup jistý,
 hraje o postup, hraje o záchranu, sestupuje — with the places it can still
-finish beside it, and Zbývá lists its remaining matches. The range comes from every
+finish beside it, and Zbývá lists its remaining matches. Možná umístění draws
+the same range as a bar over the zones, a dot where each side is now — what
+English football calls the permutations. The range comes from every
 win/draw/loss combination of the matches left (up to 3^11, else plain point
 bounds), ties split by mini-table points where those decide and left open where
 only goals could. A past match with no score is dropped once the table says both
