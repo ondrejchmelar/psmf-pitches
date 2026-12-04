@@ -165,10 +165,27 @@ scroll. The popover class is `.nx`: `.more` is taken by the programme button. Th
 win/draw/loss combination of the matches left (up to 3^11, else plain point
 bounds), ties split by mini-table points where those decide and left open where
 goals not yet scored could. Ties follow the whole of SŘ čl. 10 (`tieCmp`):
-mini-table points, its goal difference and goals, then overall goal difference
-— with an unplayed win counted as +1 or better and a loss as −1 or worse, so a
-tie stays open only where those goals could still break it. That narrowed
-Zavináč in 7-G from 8.–12. to 8.–11.
+mini-table points; with four or more level, the meeting of the two still level;
+the mini-table's goal difference and goals; then the season's goal difference
+and goals; past that a play-off or the lot, which reads as open. Goals still to
+come are known only by their sign, so each step compares the *range* of (y − x)
+— a 1:0 between the two counts +1 to one and −1 to the other, a draw adds the
+same to both — and a step that can only say "above or level" hands over to the
+next, which settles it only if it points the same way. That narrowed Zavináč
+in 7-G from 8.–12. to 8.–11.
+
+**`tests/race.test.mjs` is what says this is right** (`node --test
+tests/race.test.mjs`, ~1 min, also run by `.github/workflows/tests.yml` on any
+change to build_page.py). It lifts `tieCmp`, `tieBase`, `groupRace` and
+`whatIfScen` out of build_page.py as shipped and checks them against an oracle
+that knows nothing of ranges: it plays out real scorelines (1:0, 9:0, 9:8, 40:0,
+0:0, 6:6, 40:40 …), builds the final table by the rules as written, and records
+where everyone finishes. The engine must never be narrower than that (sound),
+and on 7-G as of 4 December it must be exactly that (tight), for all 12 teams
+and all 729 patterns; the cells of our own grid are asserted by hand too. 150
+random small groups with low scores, so ties pile up, are checked for soundness
+and stay within ~50 loose ranges. One reading is ours: in a mini-table of four,
+three still level is not spelled out by the rule; the oracle skips those.
 
 With two rounds or fewer left, a "Co když…" grid sits above the table for the
 picked team, when it can still reach a zone: its own next result down the side,

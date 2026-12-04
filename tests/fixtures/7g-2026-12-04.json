@@ -1,0 +1,530 @@
+{
+ "div": "7-G",
+ "asof": "2026-12-04",
+ "rows": [
+  [
+   "Mestek 97 FC",
+   10,
+   8,
+   1,
+   1,
+   49,
+   21,
+   17
+  ],
+  [
+   "Intertoto",
+   10,
+   7,
+   2,
+   1,
+   41,
+   13,
+   16
+  ],
+  [
+   "Dromedarians Praha",
+   10,
+   5,
+   3,
+   2,
+   32,
+   22,
+   13
+  ],
+  [
+   "1.FP Praha",
+   10,
+   6,
+   0,
+   4,
+   31,
+   32,
+   12
+  ],
+  [
+   "Kluci z Vršovic",
+   10,
+   5,
+   1,
+   4,
+   41,
+   36,
+   11
+  ],
+  [
+   "Bandidoz",
+   10,
+   4,
+   3,
+   3,
+   39,
+   29,
+   11
+  ],
+  [
+   "Orange Predators B",
+   10,
+   4,
+   2,
+   4,
+   36,
+   34,
+   10
+  ],
+  [
+   "Tohle není hokej?",
+   10,
+   3,
+   2,
+   5,
+   29,
+   31,
+   8
+  ],
+  [
+   "Zde je místo ...",
+   10,
+   2,
+   3,
+   5,
+   28,
+   42,
+   7
+  ],
+  [
+   "Zavináč FC",
+   10,
+   2,
+   2,
+   6,
+   25,
+   38,
+   6
+  ],
+  [
+   "Gremio",
+   10,
+   2,
+   1,
+   7,
+   20,
+   52,
+   5
+  ],
+  [
+   "Nulová šance",
+   10,
+   2,
+   0,
+   8,
+   28,
+   49,
+   4
+  ]
+ ],
+ "up": [
+  1,
+  2,
+  3
+ ],
+ "dn": [
+  10,
+  11,
+  12
+ ],
+ "played": [
+  {
+   "home": "Orange Predators B",
+   "away": "1.FP Praha",
+   "hg": 7,
+   "ag": 2
+  },
+  {
+   "home": "1.FP Praha",
+   "away": "Nulová šance",
+   "hg": 8,
+   "ag": 2
+  },
+  {
+   "home": "Tohle není hokej?",
+   "away": "1.FP Praha",
+   "hg": 3,
+   "ag": 4
+  },
+  {
+   "home": "1.FP Praha",
+   "away": "Zavináč FC",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "1.FP Praha",
+   "away": "Mestek 97 FC",
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "home": "Intertoto",
+   "away": "1.FP Praha",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "1.FP Praha",
+   "away": "Zde je místo ...",
+   "hg": 3,
+   "ag": 4
+  },
+  {
+   "home": "1.FP Praha",
+   "away": "Bandidoz",
+   "hg": 3,
+   "ag": 9
+  },
+  {
+   "home": "Dromedarians Praha",
+   "away": "1.FP Praha",
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "home": "1.FP Praha",
+   "away": "Gremio",
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "home": "Zavináč FC",
+   "away": "Bandidoz",
+   "hg": 0,
+   "ag": 6
+  },
+  {
+   "home": "Bandidoz",
+   "away": "Kluci z Vršovic",
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "home": "Nulová šance",
+   "away": "Bandidoz",
+   "hg": 2,
+   "ag": 4
+  },
+  {
+   "home": "Bandidoz",
+   "away": "Tohle není hokej?",
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "home": "Bandidoz",
+   "away": "Orange Predators B",
+   "hg": 5,
+   "ag": 3
+  },
+  {
+   "home": "Mestek 97 FC",
+   "away": "Bandidoz",
+   "hg": 6,
+   "ag": 3
+  },
+  {
+   "home": "Bandidoz",
+   "away": "Intertoto",
+   "hg": 4,
+   "ag": 4
+  },
+  {
+   "home": "Bandidoz",
+   "away": "Zde je místo ...",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Bandidoz",
+   "away": "Dromedarians Praha",
+   "hg": 4,
+   "ag": 4
+  },
+  {
+   "home": "Tohle není hokej?",
+   "away": "Dromedarians Praha",
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "home": "Dromedarians Praha",
+   "away": "Gremio",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Kluci z Vršovic",
+   "away": "Dromedarians Praha",
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "home": "Dromedarians Praha",
+   "away": "Nulová šance",
+   "hg": 6,
+   "ag": 0
+  },
+  {
+   "home": "Dromedarians Praha",
+   "away": "Zavináč FC",
+   "hg": 5,
+   "ag": 1
+  },
+  {
+   "home": "Orange Predators B",
+   "away": "Dromedarians Praha",
+   "hg": 4,
+   "ag": 6
+  },
+  {
+   "home": "Dromedarians Praha",
+   "away": "Mestek 97 FC",
+   "hg": 2,
+   "ag": 5
+  },
+  {
+   "home": "Intertoto",
+   "away": "Dromedarians Praha",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Nulová šance",
+   "away": "Gremio",
+   "hg": 7,
+   "ag": 1
+  },
+  {
+   "home": "Zde je místo ...",
+   "away": "Gremio",
+   "hg": 5,
+   "ag": 3
+  },
+  {
+   "home": "Gremio",
+   "away": "Kluci z Vršovic",
+   "hg": 0,
+   "ag": 6
+  },
+  {
+   "home": "Gremio",
+   "away": "Tohle není hokej?",
+   "hg": 5,
+   "ag": 4
+  },
+  {
+   "home": "Zavináč FC",
+   "away": "Gremio",
+   "hg": 3,
+   "ag": 4
+  },
+  {
+   "home": "Gremio",
+   "away": "Orange Predators B",
+   "hg": 1,
+   "ag": 5
+  },
+  {
+   "home": "Mestek 97 FC",
+   "away": "Gremio",
+   "hg": 7,
+   "ag": 1
+  },
+  {
+   "home": "Gremio",
+   "away": "Intertoto",
+   "hg": 0,
+   "ag": 9
+  },
+  {
+   "home": "Intertoto",
+   "away": "Tohle není hokej?",
+   "hg": 6,
+   "ag": 0
+  },
+  {
+   "home": "Zavináč FC",
+   "away": "Intertoto",
+   "hg": 0,
+   "ag": 5
+  },
+  {
+   "home": "Intertoto",
+   "away": "Orange Predators B",
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "home": "Mestek 97 FC",
+   "away": "Intertoto",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "home": "Intertoto",
+   "away": "Zde je místo ...",
+   "hg": 7,
+   "ag": 2
+  },
+  {
+   "home": "Intertoto",
+   "away": "Kluci z Vršovic",
+   "hg": 4,
+   "ag": 2
+  },
+  {
+   "home": "Zde je místo ...",
+   "away": "Kluci z Vršovic",
+   "hg": 2,
+   "ag": 9
+  },
+  {
+   "home": "Kluci z Vršovic",
+   "away": "Nulová šance",
+   "hg": 6,
+   "ag": 4
+  },
+  {
+   "home": "Tohle není hokej?",
+   "away": "Kluci z Vršovic",
+   "hg": 8,
+   "ag": 2
+  },
+  {
+   "home": "Kluci z Vršovic",
+   "away": "Zavináč FC",
+   "hg": 6,
+   "ag": 4
+  },
+  {
+   "home": "Orange Predators B",
+   "away": "Kluci z Vršovic",
+   "hg": 5,
+   "ag": 5
+  },
+  {
+   "home": "Kluci z Vršovic",
+   "away": "Mestek 97 FC",
+   "hg": 3,
+   "ag": 6
+  },
+  {
+   "home": "Mestek 97 FC",
+   "away": "Zavináč FC",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Orange Predators B",
+   "away": "Mestek 97 FC",
+   "hg": 4,
+   "ag": 8
+  },
+  {
+   "home": "Mestek 97 FC",
+   "away": "Zde je místo ...",
+   "hg": 4,
+   "ag": 2
+  },
+  {
+   "home": "Mestek 97 FC",
+   "away": "Nulová šance",
+   "hg": 5,
+   "ag": 0
+  },
+  {
+   "home": "Zde je místo ...",
+   "away": "Nulová šance",
+   "hg": 4,
+   "ag": 6
+  },
+  {
+   "home": "Nulová šance",
+   "away": "Tohle není hokej?",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "home": "Zavináč FC",
+   "away": "Nulová šance",
+   "hg": 8,
+   "ag": 3
+  },
+  {
+   "home": "Nulová šance",
+   "away": "Orange Predators B",
+   "hg": 2,
+   "ag": 4
+  },
+  {
+   "home": "Orange Predators B",
+   "away": "Zde je místo ...",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Orange Predators B",
+   "away": "Tohle není hokej?",
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "Zde je místo ...",
+   "away": "Tohle není hokej?",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "Tohle není hokej?",
+   "away": "Zavináč FC",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "home": "Zde je místo ...",
+   "away": "Zavináč FC",
+   "hg": 3,
+   "ag": 3
+  }
+ ],
+ "left": [
+  {
+   "home": "Kluci z Vršovic",
+   "away": "1.FP Praha",
+   "d": "Čt 10.12.26"
+  },
+  {
+   "home": "Gremio",
+   "away": "Bandidoz",
+   "d": "Čt 10.12.26"
+  },
+  {
+   "home": "Dromedarians Praha",
+   "away": "Zde je místo ...",
+   "d": "Čt 10.12.26"
+  },
+  {
+   "home": "Nulová šance",
+   "away": "Intertoto",
+   "d": "Čt 10.12.26"
+  },
+  {
+   "home": "Tohle není hokej?",
+   "away": "Mestek 97 FC",
+   "d": "Čt 10.12.26"
+  },
+  {
+   "home": "Zavináč FC",
+   "away": "Orange Predators B",
+   "d": "Čt 10.12.26"
+  }
+ ]
+}
