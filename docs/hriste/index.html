@@ -373,6 +373,27 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
   .gt th.track { width:150px; min-width:150px; white-space:normal; line-height:1.3; }
   .rgax span.ev { display:none; }
 }
+/* Co když: the last rounds as a grid -- our next result down the side, the
+   match that matters most to us across the top. */
+.wi { background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:14px 16px; margin:0 0 16px; font-size:14px; }
+.wih { margin:0 0 10px; font-weight:650; } .wih .op { font-weight:400; margin-left:6px; }
+.wik { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; }
+.wik.V { color:var(--home); } .wik.R { color:var(--muted); } .wik.P { color:var(--away); }
+.wo { font-weight:650; } .wo.up { color:var(--home); } .wo.dn { color:var(--away); } .wo.mid { color:var(--ink); } .wo.goals, .wo.mix { color:var(--muted); }
+.wig table { width:100%; min-width:0; border-collapse:collapse; }
+.wig th, .wig td { white-space:normal; padding:8px 10px; text-align:center; border:1px solid var(--rule); font-size:13px; }
+.wig thead th { font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.wig thead .op { text-transform:none; letter-spacing:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:12.5px; }
+.wig tbody th { text-align:left; width:22%; }
+.wc b { display:block; } .wc span { font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); }
+.wc.up { background:color-mix(in srgb, var(--home) 16%, transparent); color:var(--home); }
+.wc.t3 { background:color-mix(in srgb, var(--home) 7%, transparent); color:var(--home); }
+.wo.t3 { color:var(--home); }
+.wc.dn { background:color-mix(in srgb, var(--away) 16%, transparent); color:var(--away); }
+.wc.mix, .wc.goals { color:var(--muted); background:repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--away) 10%, transparent) 6px 12px); }
+.wifoot { list-style:none; margin:10px 0 0; padding:0; font-size:13px; color:var(--muted); } .wifoot li { margin:4px 0; }
+.wifoot b { color:var(--ink); font-weight:600; }
+@media (max-width:640px) { .wi { padding:12px; } .wig th, .wig td { padding:7px 4px; font-size:12.5px; } .wig .hx { display:none; } .wig tbody th { width:auto; } }
 .gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
 .gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
 .gtleg i.zu { background:var(--home); } .gtleg i.zd { background:var(--away); }

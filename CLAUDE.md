@@ -164,7 +164,20 @@ Možná umístění, until it was merged in; on a phone they are past the sidewa
 scroll. The popover class is `.nx`: `.more` is taken by the programme button. The range comes from every
 win/draw/loss combination of the matches left (up to 3^11, else plain point
 bounds), ties split by mini-table points where those decide and left open where
-only goals could. A past match with no score is dropped once the table says both
+goals not yet scored could. Ties follow the whole of SŘ čl. 10 (`tieCmp`):
+mini-table points, its goal difference and goals, then overall goal difference
+— with an unplayed win counted as +1 or better and a loss as −1 or worse, so a
+tie stays open only where those goals could still break it. That narrowed
+Zavináč in 7-G from 8.–12. to 8.–11.
+
+With two rounds or fewer left, a "Co když…" grid sits above the table for the
+picked team, when it can still reach a zone: its own next result down the side,
+across the top the one other match that settles most of what is open, each
+cell the outcome and places. Where a third match still decides, the cell says
+"záleží" and a footnote names that match. It walks every combination (3^12 at
+most, ~150 ms) for the picked team only. A third in the 6th/8th HL or 4th VL is
+its own zone, "možná postup", since it may go up across groups. A side with
+nothing at stake gets no grid. A past match with no score is dropped once the table says both
 sides have played their count — that is a forfeit our copy has not caught.
 
 Forfeits are written "6:0 k." on a team page, and until December the score

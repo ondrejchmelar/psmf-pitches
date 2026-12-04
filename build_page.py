@@ -1034,6 +1034,27 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
   .gt th.track { width:150px; min-width:150px; white-space:normal; line-height:1.3; }
   .rgax span.ev { display:none; }
 }
+/* Co když: the last rounds as a grid -- our next result down the side, the
+   match that matters most to us across the top. */
+.wi { background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:14px 16px; margin:0 0 16px; font-size:14px; }
+.wih { margin:0 0 10px; font-weight:650; } .wih .op { font-weight:400; margin-left:6px; }
+.wik { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; }
+.wik.V { color:var(--home); } .wik.R { color:var(--muted); } .wik.P { color:var(--away); }
+.wo { font-weight:650; } .wo.up { color:var(--home); } .wo.dn { color:var(--away); } .wo.mid { color:var(--ink); } .wo.goals, .wo.mix { color:var(--muted); }
+.wig table { width:100%; min-width:0; border-collapse:collapse; }
+.wig th, .wig td { white-space:normal; padding:8px 10px; text-align:center; border:1px solid var(--rule); font-size:13px; }
+.wig thead th { font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.wig thead .op { text-transform:none; letter-spacing:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:12.5px; }
+.wig tbody th { text-align:left; width:22%; }
+.wc b { display:block; } .wc span { font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); }
+.wc.up { background:color-mix(in srgb, var(--home) 16%, transparent); color:var(--home); }
+.wc.t3 { background:color-mix(in srgb, var(--home) 7%, transparent); color:var(--home); }
+.wo.t3 { color:var(--home); }
+.wc.dn { background:color-mix(in srgb, var(--away) 16%, transparent); color:var(--away); }
+.wc.mix, .wc.goals { color:var(--muted); background:repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--away) 10%, transparent) 6px 12px); }
+.wifoot { list-style:none; margin:10px 0 0; padding:0; font-size:13px; color:var(--muted); } .wifoot li { margin:4px 0; }
+.wifoot b { color:var(--ink); font-weight:600; }
+@media (max-width:640px) { .wi { padding:12px; } .wig th, .wig td { padding:7px 4px; font-size:12.5px; } .wig .hx { display:none; } .wig tbody th { width:auto; } }
 .gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
 .gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
 .gtleg i.zu { background:var(--home); } .gtleg i.zd { background:var(--away); }
@@ -1389,15 +1410,9 @@ function groupRace(rows, left) {
   const best = Array(N).fill(N + 1), worst = Array(N).fill(0);
   const base = rows.map(r => r[7]);
   const L = left.map(m => [idx.get(m.home), idx.get(m.away)]).filter(m => m[0] != null && m[1] != null);
-  // head-to-head points already banked, pairwise
-  const h2h = Array.from({length: N}, () => Array(N).fill(0));
-  for (const m of left.played) {
-    const a = idx.get(m.home), b = idx.get(m.away);
-    if (a == null || b == null) continue;
-    h2h[a][b] += m.hg > m.ag ? 2 : m.hg === m.ag ? 1 : 0;
-    h2h[b][a] += m.ag > m.hg ? 2 : m.hg === m.ag ? 1 : 0;
-  }
-  const settle = pts => {
+  // head-to-head points and goals already banked, pairwise
+  const T = tieBase(rows, left.played, L), h2h = T.h2h;
+  const settle = (pts, os) => {
     for (let x = 0; x < N; x++) {
       const tied = [];
       let above = 0;
@@ -1406,30 +1421,26 @@ function groupRace(rows, left) {
         else if (pts[y] === pts[x]) tied.push(y);
       }
       let lo = above, hi = above;
-      if (tied.length > 1) {
-        const mini = i => tied.reduce((s, j) => s + (j === i ? 0 : h2h[i][j]), 0);
-        const mine = mini(x);
-        for (const y of tied) if (y !== x) {
-          const v = mini(y);
-          if (v > mine) { lo++; hi++; } else if (v === mine) hi++;
-        }
+      if (tied.length > 1) for (const y of tied) if (y !== x) {
+        const v = tieCmp(T, tied, x, y, os);
+        if (v === 1) { lo++; hi++; } else if (v === 0.5) hi++;
       }
       if (lo + 1 < best[x]) best[x] = lo + 1;
       if (hi + 1 > worst[x]) worst[x] = hi + 1;
     }
   };
   if (L.length <= 11) {
-    const total = 3 ** L.length, pts = base.slice();
+    const total = 3 ** L.length, pts = base.slice(), os = Array(L.length).fill(0);
     for (let k = 0; k < total; k++) {
       let c = k;
       const undo = [];
-      for (const [a, b] of L) {
-        const o = c % 3; c = (c - o) / 3;
+      for (let j = 0; j < L.length; j++) {
+        const [a, b] = L[j], o = c % 3; c = (c - o) / 3; os[j] = o;
         if (o === 0) { pts[a] += 2; h2h[a][b] += 2; undo.push([a, b, 2, 0]); }
         else if (o === 1) { pts[a]++; pts[b]++; h2h[a][b]++; h2h[b][a]++; undo.push([a, b, 1, 1]); }
         else { pts[b] += 2; h2h[b][a] += 2; undo.push([a, b, 0, 2]); }
       }
-      settle(pts);
+      settle(pts, os);
       for (const [a, b, pa, pb] of undo) { pts[a] -= pa; pts[b] -= pb; h2h[a][b] -= pa; h2h[b][a] -= pb; }
     }
   } else {
@@ -1441,6 +1452,172 @@ function groupRace(rows, left) {
     }
   }
   return {best, worst};
+}
+
+// The order of teams level on points, by SŘ čl. 10: the mini-table's points,
+// its goal difference and goals, then the overall goal difference. A match
+// still to play has no goals yet, so a win is +1 or better, a draw nothing, a
+// loss -1 or worse; and where two of the level sides still meet each other the
+// mini-table cannot be read past its points. Returns 1 when y finishes above
+// x, 0 when below, 0.5 when only goals not yet scored can say.
+function tieCmp(T, tied, x, y, os) {
+  const {h2h, gl, gd, L, pairLeft} = T;
+  const sum = (i, f) => tied.reduce((s, j) => s + (j === i ? 0 : f(i, j)), 0);
+  const a = sum(y, (i, j) => h2h[i][j]), b = sum(x, (i, j) => h2h[i][j]);
+  if (a !== b) return a > b ? 1 : 0;
+  if (tied.some(i => tied.some(j => i !== j && pairLeft.has(i * 64 + j)))) return 0.5;
+  const md = i => sum(i, (p, q) => gl[p][q] - gl[q][p]), mf = i => sum(i, (p, q) => gl[p][q]);
+  if (md(y) !== md(x)) return md(y) > md(x) ? 1 : 0;
+  if (mf(y) !== mf(x)) return mf(y) > mf(x) ? 1 : 0;
+  const span = i => { let lo = gd[i], hi = gd[i];
+    L.forEach(([p, q], j) => { if (p !== i && q !== i) return; const o = os[j];
+      if (o === 1) return; if ((p === i) === (o === 0)) { lo += 1; hi = Infinity; } else { lo = -Infinity; hi -= 1; } });
+    return [lo, hi]; };
+  const [ya, yb] = span(y), [xa, xb] = span(x);
+  return ya > xb ? 1 : xa > yb ? 0 : 0.5;
+}
+function tieBase(rows, played, L) {
+  const N = rows.length, idx = new Map(rows.map((r, i) => [r[0], i]));
+  const h2h = Array.from({length: N}, () => Array(N).fill(0));
+  const gl = Array.from({length: N}, () => Array(N).fill(0));
+  for (const m of played) {
+    const a = idx.get(m.home), b = idx.get(m.away);
+    if (a == null || b == null) continue;
+    h2h[a][b] += m.hg > m.ag ? 2 : m.hg === m.ag ? 1 : 0;
+    h2h[b][a] += m.ag > m.hg ? 2 : m.hg === m.ag ? 1 : 0;
+    gl[a][b] += m.hg; gl[b][a] += m.ag;
+  }
+  const pairLeft = new Set(L.flatMap(([a, b]) => [a * 64 + b, b * 64 + a]));
+  return {idx, h2h, gl, gd: rows.map(r => r[5] - r[6]), L, pairLeft};
+}
+
+// Co když: the last rounds, from the picked team's side. Every way the matches
+// left can end, where the team finishes in each, laid out as a grid -- its own
+// next result down the side, the one other match that matters most across the
+// top -- with a footnote wherever a third match still decides.
+function whatIfScen(rows, left, me) {
+  const N = rows.length;
+  const pre = tieBase(rows, left.played, []);
+  const L = left.map(m => [pre.idx.get(m.home), pre.idx.get(m.away)]);
+  const T = tieBase(rows, left.played, L);
+  const x = T.idx.get(me), pts = rows.map(r => r[7]);
+  const total = 3 ** L.length, os = Array(L.length).fill(0);
+  const lo = new Uint8Array(total), hi = new Uint8Array(total);
+  for (let k = 0; k < total; k++) {
+    let c = k;
+    for (let j = 0; j < L.length; j++) {
+      const [a, b] = L[j], o = c % 3; c = (c - o) / 3; os[j] = o;
+      const pa = o === 0 ? 2 : o === 1 ? 1 : 0;
+      pts[a] += pa; pts[b] += 2 - pa; T.h2h[a][b] += pa; T.h2h[b][a] += 2 - pa;
+    }
+    let above = 0; const tied = [];
+    for (let y = 0; y < N; y++) { if (pts[y] > pts[x]) above++; else if (pts[y] === pts[x]) tied.push(y); }
+    let l = above, h = above;
+    if (tied.length > 1) for (const y of tied) if (y !== x) {
+      const v = tieCmp(T, tied, x, y, os); if (v === 1) { l++; h++; } else if (v === 0.5) h++;
+    }
+    lo[k] = l + 1; hi[k] = h + 1;
+    for (let j = 0; j < L.length; j++) {
+      const [a, b] = L[j], pa = os[j] === 0 ? 2 : os[j] === 1 ? 1 : 0;
+      pts[a] -= pa; pts[b] -= 2 - pa; T.h2h[a][b] -= pa; T.h2h[b][a] -= 2 - pa;
+    }
+  }
+  const res = (k, j) => Math.floor(k / 3 ** j) % 3;  // 0 home win, 1 draw, 2 away win
+  return {lo, hi, total, res};
+}
+
+function whatIf(t, g, left, pos) {
+  const N = g.r.length, me = t.name;
+  const lastUp = g.up.length ? Math.max(...g.up) : 0;
+  const firstDn = g.dn.length ? Math.min(...g.dn) : N + 1;
+  // Only near the end: two rounds or fewer, and 3^12 at most to walk.
+  const per = new Map();
+  for (const m of left) for (const n of [m.home, m.away]) per.set(n, (per.get(n) || 0) + 1);
+  if (!left.length || left.length > 12 || Math.max(...per.values()) > 2 || !per.has(me)) return '';
+  const S = whatIfScen(g.r, left, me);
+  const all = Array.from({length: S.total}, (_, k) => k);
+  let b0 = N, w0 = 1;
+  for (const k of all) { b0 = Math.min(b0, S.lo[k]); w0 = Math.max(w0, S.hi[k]); }
+  const race = b0 <= lastUp || (g.t3 && b0 <= 3) ? 'up' : w0 >= firstDn ? 'dn' : '';
+  if (!race || b0 === w0) return '';  // nothing at stake, or nothing left to decide
+  // A third may still go up across groups, so it is a zone of its own.
+  const third = g.t3 && N >= 3;
+  const zone = p => p <= lastUp ? 'up' : third && p === 3 ? 't3' : p >= firstDn ? 'dn' : 'mid';
+  const fate = k => { const z = zone(S.lo[k]);
+    for (let p = S.lo[k] + 1; p <= S.hi[k]; p++) if (zone(p) !== z) return 'goals';
+    return z; };
+  const NAME = {up: 'postup', t3: 'možná postup', dn: 'sestup', mid: race === 'up' ? 'bez postupu' : 'záchrana', goals: 'rozhodne skóre'};
+  const summ = ks => {
+    let a = N, b = 1; const f = new Set();
+    for (const k of ks) { a = Math.min(a, S.lo[k]); b = Math.max(b, S.hi[k]); f.add(fate(k)); }
+    return {a, b, f, key: [...f].sort().join('+') + a + '-' + b};
+  };
+  const rng = s => s.a === s.b ? `${s.a}.` : `${s.a}.–${s.b}.`;
+  const cls = s => s.f.size === 1 ? [...s.f][0] : 'mix';
+  const label = s => s.f.size === 1 ? NAME[[...s.f][0]] : 'záleží';
+  // A match is said from the side of whichever team stands nearer us.
+  const subj = j => { const m = left[j], p = pos.get(me);
+    return Math.abs(pos.get(m.home) - p) <= Math.abs(pos.get(m.away) - p) ? 'h' : 'a'; };
+  const phrase = (j, os) => {
+    const m = left[j], s = subj(j), who = s === 'h' ? m.home : m.away, opp = s === 'h' ? m.away : m.home;
+    const v = {'0': 'vyhraje', '1': 'remizuje', '2': 'prohraje', '01': 'neprohraje', '12': 'nevyhraje',
+      '02': 'nehraje nerozhodně'}[os.map(o => s === 'h' ? o : 2 - o).sort().join('')];
+    return `<b>${esc(who)}</b> ${v} <span class="op">s ${esc(opp)}</span>`;
+  };
+  // The match whose result settles the most of what is still open.
+  const split = (ks, used) => {
+    let bj = -1, bs = -1;
+    for (let j = 0; j < left.length; j++) {
+      if (used.includes(j)) continue;
+      const parts = [0, 1, 2].map(o => summ(ks.filter(k => S.res(k, j) === o)));
+      const distinct = new Set(parts.map(p => p.key)).size;
+      const score = distinct > 1 ? parts.filter(p => p.f.size === 1).length * 10 + distinct : -1;
+      if (score > bs) { bs = score; bj = j; }
+    }
+    return bj;
+  };
+  const branches = (ks, j) => {
+    const br = new Map();
+    for (const o of [0, 1, 2]) {
+      const sub = ks.filter(k => S.res(k, j) === o), s = summ(sub);
+      if (!br.has(s.key)) br.set(s.key, {os: [], s});
+      br.get(s.key).os.push(o);
+    }
+    return [...br.values()];
+  };
+  const myJ = left.map((m, j) => j).filter(j => left[j].home === me || left[j].away === me);
+  const mj = myJ[0], mm = left[mj], opp = mm.home === me ? mm.away : mm.home;
+  const mine = o => all.filter(k => S.res(k, mj) === (mm.home === me ? o : 2 - o));
+  const R = [['V', 'Výhra', 0], ['R', 'Remíza', 1], ['P', 'Prohra', 2]];
+  const head = `<p class="wih">Co když… <span class="op">${esc(me)} ${mm.home === me ? 'doma' : 'venku'} s ${esc(opp)} (${pos.get(opp)}.)${
+    myJ.length > 1 ? ', pak ještě jeden zápas' : ''}</span></p>`;
+  const j = split(all, [mj]);
+  const notes = [];
+  const cell = ks => {
+    const s = summ(ks);
+    let note = '';
+    if (s.f.size > 1) {
+      const k2 = split(ks, [mj, j]);
+      if (k2 >= 0) { notes.push(branches(ks, k2).map(b => `${phrase(k2, b.os)} → <span class="wo ${cls(b.s)}">${label(b.s)}</span> ${rng(b.s)}`).join('; '));
+        note = `<sup>${notes.length}</sup>`; }
+    }
+    return `<td class="wc ${cls(s)}"><b>${label(s)}${note}</b><span>${rng(s)}</span></td>`;
+  };
+  let grid;
+  if (j < 0) {  // no other match moves us: one row, our result alone
+    grid = `<table><thead><tr>${R.map(([c, w]) => `<th><span class="wik ${c}">${w}</span></th>`).join('')}</tr></thead>
+      <tbody><tr>${R.map(([, , o]) => cell(mine(o))).join('')}</tr></tbody></table>`;
+  } else {
+    const s = subj(j), m = left[j], who = s === 'h' ? m.home : m.away;
+    const toO = c => s === 'h' ? c : 2 - c;
+    const body = R.map(([c, w, o]) => `<tr><th><span class="wik ${c}">${w}</span></th>${
+      [0, 1, 2].map(cc => cell(mine(o).filter(k => S.res(k, j) === toO(cc)))).join('')}</tr>`).join('');
+    grid = `<table><thead><tr><th></th><th colspan="3">${esc(who)} <span class="op">s ${esc(s === 'h' ? m.away : m.home)}</span></th></tr>
+      <tr><th><span class="hx">${esc(me)}</span></th><th>vyhraje</th><th>remizuje</th><th>prohraje</th></tr></thead>
+      <tbody>${body}</tbody></table>`;
+  }
+  return `<div class="wi">${head}<div class="wig">${grid}</div>${notes.length
+    ? `<ol class="wifoot">${notes.map((n, i) => `<li><sup>${i + 1}</sup> ${n}</li>`).join('')}</ol>` : ''}</div>`;
 }
 
 function groupBlock(t) {
@@ -1485,6 +1662,7 @@ function groupBlock(t) {
   left.played = played;
   const race = left.length ? groupRace(g.r, left) : null;
   const pos = new Map(g.r.map((r, i) => [r[0], i + 1]));
+  const wi = whatIf(t, g, left, pos);
   const up = new Set(g.up), dn = new Set(g.dn);
   const lastUp = g.up.length ? Math.max(...g.up) : 0;
   const firstDn = g.dn.length ? Math.min(...g.dn) : N + 1;
@@ -1536,12 +1714,12 @@ function groupBlock(t) {
   const dnTxt = g.dn.length ? `sestupuje ${g.dn.length === 1 ? g.dn[0] + '.' : firstDn + '.–' + Math.max(...g.dn) + '.'}` : 'nikdo nesestupuje';
   const togo = left.length ? `zbývá ${left.length} ${left.length === 1 ? 'zápas' : left.length < 5 ? 'zápasy' : 'zápasů'}` : 'dohráno';
   const legend = `<p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(t.div)}, ${togo}</span></p>`;
-  return {table: `<div class="scroll gt"><table>
+  return {table: `${wi}<div class="scroll gt"><table>
       <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num">B</th><th class="num sk">Skóre</th>
       <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th>${left.length ? `<th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th>Zbývá</th>` : ''}</tr></thead>
       <tbody>${rows}</tbody></table></div>
     ${legend}
-    <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů (výhra, remíza, prohra): rozmezí a pruh ukazují, kde tým ještě může skončit, tečka je dnešní místo. Kde by o pořadí rozhodovalo skóre, počítá se s oběma možnostmi.${t3}</p>`};
+    <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů (výhra, remíza, prohra): rozmezí a pruh ukazují, kde tým ještě může skončit, tečka je dnešní místo. Při rovnosti bodů rozhoduje minitabulka a pak rozdíl skóre; kde by rozhodovaly ještě nevstřelené góly, počítá se s oběma možnostmi.${t3}</p>`};
 }
 
 function bioLine(t) {

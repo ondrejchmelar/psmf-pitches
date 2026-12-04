@@ -370,6 +370,27 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
   .gt th.track { width:150px; min-width:150px; white-space:normal; line-height:1.3; }
   .rgax span.ev { display:none; }
 }
+/* Co když: the last rounds as a grid -- our next result down the side, the
+   match that matters most to us across the top. */
+.wi { background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:14px 16px; margin:0 0 16px; font-size:14px; }
+.wih { margin:0 0 10px; font-weight:650; } .wih .op { font-weight:400; margin-left:6px; }
+.wik { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; }
+.wik.V { color:var(--home); } .wik.R { color:var(--muted); } .wik.P { color:var(--away); }
+.wo { font-weight:650; } .wo.up { color:var(--home); } .wo.dn { color:var(--away); } .wo.mid { color:var(--ink); } .wo.goals, .wo.mix { color:var(--muted); }
+.wig table { width:100%; min-width:0; border-collapse:collapse; }
+.wig th, .wig td { white-space:normal; padding:8px 10px; text-align:center; border:1px solid var(--rule); font-size:13px; }
+.wig thead th { font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.wig thead .op { text-transform:none; letter-spacing:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:12.5px; }
+.wig tbody th { text-align:left; width:22%; }
+.wc b { display:block; } .wc span { font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); }
+.wc.up { background:color-mix(in srgb, var(--home) 16%, transparent); color:var(--home); }
+.wc.t3 { background:color-mix(in srgb, var(--home) 7%, transparent); color:var(--home); }
+.wo.t3 { color:var(--home); }
+.wc.dn { background:color-mix(in srgb, var(--away) 16%, transparent); color:var(--away); }
+.wc.mix, .wc.goals { color:var(--muted); background:repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--away) 10%, transparent) 6px 12px); }
+.wifoot { list-style:none; margin:10px 0 0; padding:0; font-size:13px; color:var(--muted); } .wifoot li { margin:4px 0; }
+.wifoot b { color:var(--ink); font-weight:600; }
+@media (max-width:640px) { .wi { padding:12px; } .wig th, .wig td { padding:7px 4px; font-size:12.5px; } .wig .hx { display:none; } .wig tbody th { width:auto; } }
 .gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
 .gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
 .gtleg i.zu { background:var(--home); } .gtleg i.zd { background:var(--away); }
@@ -494,7 +515,7 @@ v&nbsp;podkladech.</p>
 </div>
 
 <script type="application/json" id="psmf-data">{"venues":{"ARIT":{"code":"ARIT","venue":"Aritma","l":55,"w":24,"area":1320,"exact":"54.9 x 23.92","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.09788,"lon":14.337529,"addr":"Nad Lávkou 672/5, Praha 6","note":"Middle of three pitches at Aritma; the PSMF GPS point lands on it. The ROI stops in the gap before the full-size pitch to its east.","img":"img/ARIT.823f9083.jpg","fp":null},"BECH":{"code":"BECH","venue":"Běchovice 2","l":44,"w":24,"area":1056,"exact":"43.9 x 23.91","kind":"whole_pitch","capture":"2025","boots":"bez lisovek","bootsClass":"no","bootsText":"Obuv: povoleny kopačky AG, kopačky turfy, gumotextilní nebo sálové, \"lisovky\" zakázány!","lat":50.075448,"lon":14.598036,"addr":"Na Korunce 580, Praha 9","note":"Single artificial pitch beside the clay tennis courts.","img":"img/BECH.d6415786.jpg","fp":[50,51]},"CESMI":{"code":"CESMI","venue":"Čechie Smíchov","l":45,"w":22,"area":990,"exact":"44.8 x 21.91","kind":"whole_pitch","capture":"2025","boots":"bez lisovek","bootsClass":"no","bootsText":"Obuv: povoleny kopačky AG, kopačky turfy, gumotextilní nebo sálové, \"lisovky“ zakázány!","lat":50.074826,"lon":14.365401,"addr":"Smrčinská 3346/5, Praha 5","note":"Single artificial pitch north of the natural-grass field. East edge nudged in: the automatic fit ran past the touchline onto the surround.","img":"img/CESMI.74f72355.jpg","fp":[43,50]},"CZU":{"code":"CZU","venue":"Sportcentrum ČZU","l":44,"w":24,"area":1056,"exact":"44.28 x 24.38","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.129712,"lon":14.378538,"addr":"Kamýcká 1275, Praha 6","note":"Single artificial pitch at the CZU sport centre; found on defaults, all four edges on the paint.","img":"img/CZU.f45505b6.jpg","fp":[55,50]},"DEKAN":{"code":"DEKAN","venue":"Děkanka","l":40,"w":23,"area":920,"exact":"40.39 x 23.11","kind":"whole_pitch","capture":"2025","boots":"jen turfy","bootsClass":"turf","bootsText":"Obuv: povoleny kopačky turfy, gumotextilní nebo sálové, \"lisovky“ i kopačky AG zakázány!","lat":50.053066,"lon":14.42984,"addr":"Děkanská vinice I 987/5, Praha 4","note":"Single artificial pitch at SK Nusle. The west edge ran 3.5 m past the goal line onto a carpet line; the real goal lines are confirmed by the halfway line at their midpoint and penalty areas 5.7 m inside each.","img":"img/DEKAN.7de07b01.jpg","fp":[55,50]},"HANSP":{"code":"HANSP","venue":"Hanspaulka","l":44,"w":21,"area":924,"exact":"44.26 x 21.31","kind":"whole_pitch","capture":"2024 leaf-off","boots":"bez lisovek","bootsClass":"no","bootsText":"Obuv: povoleny kopačky AG, kopačky turfy, gumotextilní nebo sálové, \"lisovky“ zakázány!","lat":50.105273,"lon":14.377884,"addr":"Na Hanspaulce 166/2, Praha 6","note":"Single artificial pitch among the tennis courts. Pinned to the 2024 leaf-off capture: in summer flights a tree shadow swallows the east end. The search band starts 1 m inside the carpet because the bright teal kerb sits exactly where the touchline search would otherwise land.","img":"img/HANSP.e6b36a96.jpg","fp":[43,50]},"HOSTI":{"code":"HOSTI","venue":"SK Hostivař","l":44,"w":29,"area":1276,"exact":"43.85 x 28.98","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.052564,"lon":14.520818,"addr":"Švehlova 1362/36, Praha 10","note":"Two nested rectangles here, and the pitch is the inner one: the fit had taken the outer line on one axis and the inner on the other, so it was too big on all four sides. The south touchline is the awkward one. Three candidates sit within 4 m of each other -- the carpet edge (bright), a line 2.78 m inside it (3x), and the paint at 4.08 m, worn down to 1.2x background. It is the last of those, confirmed from the ground; the brighter two are the carpet and an older marking, and no automatic score will prefer the right one here.","img":"img/HOSTI.cd8c8506.jpg","fp":[56,50]},"HRAB1":{"code":"HRAB1","venue":"Hrabákova","l":45,"w":24,"area":1080,"exact":"44.89 x 23.8","kind":"section_1_of_3","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.029824,"lon":14.481772,"addr":"Hrabákova 2001/21, Praha 4","note":"Pitch 1 of 3 marked across the stadium field at Hrabakova, goals on the parent's touchlines. The parent's own markings (goal lines 6.4/95.7, penalty areas 22.4/79.6, halfway 51.0) are brighter than the cross-pitch lines and chroma sees the latter not at all, so the edges are measured, as at Prazacka. PSMF numbers from the restaurant ('c. 1 prvni zprava'), which the imagery cannot place; taken as running from the north. All three measure within a metre of each other, so the order costs little either way.","img":"img/HRAB1.e05aa26f.jpg","fp":[50,0]},"HRAB2":{"code":"HRAB2","venue":"Hrabákova","l":45,"w":25,"area":1125,"exact":"44.89 x 24.9","kind":"section_2_of_3","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.029579,"lon":14.481843,"addr":"Hrabákova 2001/21, Praha 4","note":"Pitch 2 of 3 at Hrabakova, the middle one. See the HRAB1 note.","img":"img/HRAB2.fed24c9c.jpg","fp":[50,48]},"HRAB3":{"code":"HRAB3","venue":"Hrabákova","l":45,"w":24,"area":1080,"exact":"44.89 x 23.8","kind":"section_3_of_3","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.029334,"lon":14.481913,"addr":"Hrabákova 2001/21, Praha 4","note":"Pitch 3 of 3 at Hrabakova. See the HRAB1 note on the numbering.","img":"img/HRAB3.d24510cd.jpg","fp":[50,100]},"KORAB":{"code":"KORAB","venue":"SC Koráb","l":46,"w":25,"area":1150,"exact":"45.58 x 24.99","kind":"whole_pitch","capture":"2025","boots":"bez lisovek","bootsClass":"no","bootsText":"Obuv: povoleny kopačky AG, kopačky turfy, gumotextilní nebo sálové, \"lisovky\" zakázány!","lat":50.113225,"lon":14.46595,"addr":"Krejčího 2261/2a, Praha 8","note":"Single artificial pitch. The paint sits 2.5 m inside the carpet on the west side and 4.3 m in on the east, and the carpet edge outshines it, so the search starts inside the turf as at Hanspaulka. The halfway line at 25.26 m confirms the goal lines at 2.56 and 47.96.","img":"img/KORAB.58bc84cb.jpg","fp":[50,49]},"LITVI":{"code":"LITVI","venue":"Litvínovská","l":44,"w":22,"area":968,"exact":"43.63 x 21.89","kind":"whole_pitch","capture":"2025","boots":"bez lisovek","bootsClass":"no","bootsText":"Obuv: povoleny kopačky turfy, gumotextilní nebo sálové, \"lisovky“ zakázány!","lat":50.12024,"lon":14.4876,"addr":"Litvínovská 500/5, Praha 9","note":"Single artificial pitch at Sportcentrum Prosek; found on defaults.","img":"img/LITVI.2f916f68.jpg","fp":[50,50]},"MALES":{"code":"MALES","venue":"AFK Malešice","l":44,"w":22,"area":968,"exact":"43.86 x 21.91","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.08527,"lon":14.514805,"addr":"Heldova 555/1, Praha 10","note":"Single artificial pitch. The north edge fitted the carpet edge, 5.7 m beyond the goal line, and the west edge another carpet line 2.95 m out; both nudged onto the paint. Confirmed by the halfway line at 27.47 m, the exact midpoint of the goal lines, and penalty areas 5.9 m inside each.","img":"img/MALES.90ba6f24.jpg","fp":[50,66]},"METE1":{"code":"METE1","venue":"Meteor 8","l":40,"w":28,"area":1120,"exact":"40.2 x 27.87","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.109419,"lon":14.469691,"addr":"U Meteoru 29/3, Praha 8","note":"Pitch 1 of 2 marked across the UMT field inside the running track, the western of the two and so the one nearer the kabiny (PSMF: 'c. 1 blize kabinam', which are past the main grass pitch to the west; confirmed by longitude). Each is 40.2 x 29 m -- the goal lines are the parent's touchlines, 40.2 m apart, which falls outside the 42-50 m the goal-line search accepts, so the rectangle is the measured one. The parent's own markings (goal lines 4.2/96.8, penalty areas 20.6/80.7, halfway 50.6) are far brighter than these.","img":"img/METE1.438f4e09.jpg","fp":[3,50]},"METE2":{"code":"METE2","venue":"Meteor 8","l":40,"w":28,"area":1120,"exact":"40.23 x 27.92","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.109457,"lon":14.470359,"addr":"U Meteoru 29/3, Praha 8","note":"Pitch 2 of 2 at Meteor, the eastern one, nearer Zenklova street. See the METE1 note. The search band is tightened here because the fit otherwise walked 3.3 m onto a marking inside the goal line.","img":"img/METE2.014198cf.jpg","fp":[100,50]},"MIKU1":{"code":"MIKU1","venue":"Mikulova","l":44,"w":24,"area":1056,"exact":"43.89 x 23.9","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.030012,"lon":14.510843,"addr":"Mikulova 1594/4, Praha 4","note":"Pitch 1 of 4 at Mikulova: the east column, north row. Four pitches are marked in two columns and two rows on one full-size field, which `sections` cannot express, and their paint is far fainter than the parent's, so the rectangle is the measured one. Each runs to the parent's own goal line (5.95 and 107.75) rather than stopping at its goal area -- reading those two as the goal lines is what had them 5.9 m short at the outer end. Goal areas at 11.85, 43.95, 69.85 and 101.85 sit 5.9 m inside each end and confirm it. The pairing of numbers to quadrants is PSMF's, from the kabiny, and was corrected by hand.","img":"img/MIKU1.fe7a7e06.jpg","fp":[50,0]},"MIKU2":{"code":"MIKU2","venue":"Mikulova","l":44,"w":24,"area":1056,"exact":"43.88 x 23.91","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.02996,"lon":14.510384,"addr":"Mikulova 1594/4, Praha 4","note":"Pitch 2 of 4 at Mikulova: the west column, north row. Four pitches are marked in two columns and two rows on one full-size field, which `sections` cannot express, and their paint is far fainter than the parent's, so the rectangle is the measured one. Each runs to the parent's own goal line (5.95 and 107.75) rather than stopping at its goal area -- reading those two as the goal lines is what had them 5.9 m short at the outer end. Goal areas at 11.85, 43.95, 69.85 and 101.85 sit 5.9 m inside each end and confirm it. The pairing of numbers to quadrants is PSMF's, from the kabiny, and was corrected by hand.","img":"img/MIKU2.b72462f5.jpg","fp":[50,0]},"MIKU3":{"code":"MIKU3","venue":"Mikulova","l":44,"w":24,"area":1056,"exact":"43.91 x 23.9","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.029499,"lon":14.510981,"addr":"Mikulova 1594/4, Praha 4","note":"Pitch 3 of 4 at Mikulova: the east column, south row. Four pitches are marked in two columns and two rows on one full-size field, which `sections` cannot express, and their paint is far fainter than the parent's, so the rectangle is the measured one. Each runs to the parent's own goal line (5.95 and 107.75) rather than stopping at its goal area -- reading those two as the goal lines is what had them 5.9 m short at the outer end. Goal areas at 11.85, 43.95, 69.85 and 101.85 sit 5.9 m inside each end and confirm it. The pairing of numbers to quadrants is PSMF's, from the kabiny, and was corrected by hand.","img":"img/MIKU3.b86e7752.jpg","fp":[50,100]},"MIKU4":{"code":"MIKU4","venue":"Mikulova","l":44,"w":24,"area":1056,"exact":"43.9 x 23.92","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.029447,"lon":14.510522,"addr":"Mikulova 1594/4, Praha 4","note":"Pitch 4 of 4 at Mikulova: the west column, south row. Four pitches are marked in two columns and two rows on one full-size field, which `sections` cannot express, and their paint is far fainter than the parent's, so the rectangle is the measured one. Each runs to the parent's own goal line (5.95 and 107.75) rather than stopping at its goal area -- reading those two as the goal lines is what had them 5.9 m short at the outer end. Goal areas at 11.85, 43.95, 69.85 and 101.85 sit 5.9 m inside each end and confirm it. The pairing of numbers to quadrants is PSMF's, from the kabiny, and was corrected by hand.","img":"img/MIKU4.a7d6c70d.jpg","fp":[50,100]},"MOTO1":{"code":"MOTO1","venue":"Motorlet","l":50,"w":31,"area":1550,"exact":"49.8 x 30.83","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.051424,"lon":14.361776,"addr":"Butovická 592/35, Praha 5","note":"Pitch 1 at Motorlet, the one behind the club's office building (PSMF: 'c. 1 je vpravo za administrativni budovou'); found on defaults. MOTO4 is the small pitch beyond the UMT field.","img":"img/MOTO1.cae3f104.jpg","fp":[49,50]},"MOTO4":{"code":"MOTO4","venue":"Motorlet","l":50,"w":31,"area":1550,"exact":"49.62 x 30.79","kind":"whole_pitch","capture":"2024 leaf-off","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.050293,"lon":14.360081,"addr":"Butovická 592/35, Praha 5","note":"Pitch 4 = the small pitch beside the big UMT field (PSMF: 'c. 4 je za fotbalovym hristem s UMT'). Leaf-off capture gives the cleanest touchlines here.","img":"img/MOTO4.9a4688f8.jpg","fp":[50,50]},"P1":{"code":"P1","venue":"Pražačka","l":45,"w":24,"area":1080,"exact":"45.27 x 23.95","kind":"section_1_of_3","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.093081,"lon":14.475182,"addr":"Za Žižkovskou vozovnou 2716/19, Praha 3","note":"Pitch 1 of 3 at Prazacka: the eastern third, nearest the kabiny (PSMF: 'c. 1 nejblize kabinam'). Which end that is cannot be read off the imagery -- confirmed by hand, hence first_end E. Same parent and same measured edges as P2. We have no fixture here; measured so the number is ready if we are drawn on it.","img":"img/P1.ffdb7aff.jpg","fp":[100,50]},"P2":{"code":"P2","venue":"Pražačka","l":45,"w":24,"area":1080,"exact":"45.27 x 23.9","kind":"section_2_of_3","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.092926,"lon":14.474843,"addr":"Za Žižkovskou vozovnou 2716/19, Praha 3","note":"Pitch 2 of 3 marked across the stadium infield (PSMF: 'c. 1 nejblize kabinam', which is the east end). The three are 24 m wide with 5.7 m between them, all sharing goal lines 45.3 m apart. They cannot be fitted -- the parent's own goal, penalty and halfway lines are twice as bright as the cross-pitch ones -- so section_edges_m carries the positions read off the orthophoto instead of a fit plus a compensating nudge. Middle third, so unaffected by which end the numbering starts from.","img":"img/P2.486aac2d.jpg","fp":[75,50]},"P3":{"code":"P3","venue":"Pražačka","l":45,"w":24,"area":1080,"exact":"45.27 x 24.0","kind":"section_3_of_3","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.092771,"lon":14.474506,"addr":"Za Žižkovskou vozovnou 2716/19, Praha 3","note":"Pitch 3 of 3 at Prazacka, the western third and so the one furthest from the kabiny. See the P1 note on which end is which.","img":"img/P3.bd3ec55f.jpg","fp":[0,50]},"PLAM":{"code":"PLAM","venue":"Plamínkové","l":45,"w":24,"area":1080,"exact":"44.88 x 24.12","kind":"section_1_of_2","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.053067,"lon":14.435159,"addr":"Plamínkové 1593/2, Praha 4","note":"One carpet with two pitches stacked across it, each 44.9 x 23.9 m with a 6.1 m gap; PSMF gives the ground a single code and the two measure the same. Section 1 is the northern. The division lines are white here, invisible to the chroma fit, so the edges are the measured ones.","img":"img/PLAM.b13a14ea.jpg","fp":[50,0]},"PODV1":{"code":"PODV1","venue":"Podvinný mlýn","l":46,"w":22,"area":1012,"exact":"45.87 x 21.95","kind":"section_1_of_2","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.109342,"lon":14.491987,"addr":"Kovanecká, Praha 9","note":"Pitch 1 of 2 at Podvinny mlyn: two pitches side by side on one carpet, each 22 m wide, with goal lines 45.8 m apart. Their side lines are ORANGE, not white -- they barely lift luminance and are lost in chroma, but stand out in b* (yellow). The white lines further out are the carpet's own, which is what the fit first took. PSMF numbers from the toilet cabins ('c.1 blize bunkam'), which the imagery cannot place; both measure the same.","img":"img/PODV1.9e66ae67.jpg","fp":[50,100]},"PODV2":{"code":"PODV2","venue":"Podvinný mlýn","l":46,"w":22,"area":1012,"exact":"45.89 x 21.9","kind":"section_2_of_2","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.109571,"lon":14.491991,"addr":"Kovanecká, Praha 9","note":"Pitch 2 of 2 at Podvinny mlyn. See the PODV1 note: the side lines are orange, not the white ones further out.","img":"img/PODV2.ba9a2498.jpg","fp":[50,0]},"PRKOP":{"code":"PRKOP","venue":"Přední Kopanina","l":43,"w":23,"area":989,"exact":"43.48 x 22.68","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.114951,"lon":14.295543,"addr":"Ke Goniu 123, Praha 6","note":"Single artificial pitch at FC Predni Kopanina; found on defaults.","img":"img/PRKOP.17073e32.jpg","fp":[52,50]},"SANC1":{"code":"SANC1","venue":"SC Měcholupy","l":45,"w":24,"area":1080,"exact":"45.18 x 24.07","kind":"whole_pitch","capture":"2025","boots":"jen turfy","bootsClass":"turf","bootsText":"Obuv: povoleny kopačky turfy, gumotextilní nebo sálové, \"lisovky\" i kopačky AG zakázány!","lat":50.038704,"lon":14.548819,"addr":"Turínská 1483/3, Praha 10","note":"Left of the two adjacent pitches; north edge nudged in off a stray marking.","img":"img/SANC1.f03b7570.jpg","fp":[50,53]},"SANC2":{"code":"SANC2","venue":"SC Měcholupy","l":45,"w":25,"area":1125,"exact":"45.1 x 25.16","kind":"whole_pitch","capture":"2025","boots":"jen turfy","bootsClass":"turf","bootsText":"Obuv: povoleny kopačky turfy, gumotextilní nebo sálové, \"lisovky\" i kopačky AG zakázány!","lat":50.038831,"lon":14.549214,"addr":"Turínská 1483/3, Praha 10","note":"Right of the two adjacent pitches; west and north edges nudged in off the surround.","img":"img/SANC2.3e4cdf95.jpg","fp":[50,51]},"SCBEC":{"code":"SCBEC","venue":"SC Běchovice","l":40,"w":22,"area":880,"exact":"39.85 x 21.81","kind":"whole_pitch","capture":"2025","boots":"bez lisovek","bootsClass":"no","bootsText":"Obuv: povoleny kopačky turfy, gumotextilní nebo sálové, \"lisovky\" zakázány!","lat":50.079699,"lon":14.620106,"addr":"Richtrova 536, Praha 9","note":"The pitch sits inside a small running track; without an ROI the blob search wandered off to a roof 50 m north-east. The north edge then fitted the carpet edge 10 m beyond the goal line: the real pair is 10.13 and 50.03, confirmed by the halfway line at 30.03 and penalty areas 5.9 m inside each.","img":"img/SCBEC.ad6bc013.jpg","fp":[91,50]},"SLIVE":{"code":"SLIVE","venue":"AFK Slivenec","l":50,"w":29,"area":1450,"exact":"49.81 x 28.66","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.021305,"lon":14.356461,"addr":"U Sportoviště 54/5, Praha 5","note":"Single artificial pitch at AFK Slivenec. The north edge fitted 3 m beyond the goal line; the pair that works is confirmed by the halfway line at their midpoint.","img":"img/SLIVE.8fdab746.jpg","fp":[50,49]},"STER1":{"code":"STER1","venue":"Štěrboholy","l":48,"w":24,"area":1152,"exact":"48.08 x 24.07","kind":"section_1_of_3","capture":"2024 leaf-off","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.070761,"lon":14.553346,"addr":"U Školy 430, Praha 10","note":"Pitch 1 of 3 at Sterboholy -- the third nearest the hall, which is the west end and is visible in the imagery, so unlike Prazacka the numbering here is not ambiguous. No fixture of ours this season. The gap fit finds its side lines unaided; only the goal-line nudges are its own.","img":"img/STER1.215a0fc4.jpg","fp":[0,50]},"STER2":{"code":"STER2","venue":"Štěrboholy","l":48,"w":24,"area":1152,"exact":"48.14 x 23.75","kind":"section_2_of_3","capture":"2024 leaf-off","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.070859,"lon":14.553701,"addr":"U Školy 430, Praha 10","note":"Pitch 2 of 3 marked across the big UMT field (PSMF: 'c. 1 je nejblize hale'). Side lines are faint blue, but the north goal line coincides with the white marking, so that edge is aligned to the white line rather than the blue. The three pitches do not touch: ~3.8 m of spare turf sits between them, so each has its own pair of blue side lines and section_gap_m lets the fit find them.","img":"img/STER2.37b757a0.jpg","fp":[45,50]},"STER3":{"code":"STER3","venue":"Štěrboholy","l":48,"w":24,"area":1152,"exact":"48.2 x 23.79","kind":"section_3_of_3","capture":"2024 leaf-off","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.070958,"lon":14.554055,"addr":"U Školy 430, Praha 10","note":"Pitch 3 of 3 on the same parent field as STER2, easternmost. North edge aligned to the white line as for STER2; south edge trimmed 0.4 m onto its own marking. Same ~3.8 m gap to its neighbour, hence section_gap_m.","img":"img/STER3.dd0f81b0.jpg","fp":[100,50]},"STOD":{"code":"STOD","venue":"Sokol Stodůlky","l":46,"w":26,"area":1196,"exact":"45.53 x 26.23","kind":"whole_pitch","capture":"2025","boots":"jen turfy","bootsClass":"turf","bootsText":"Obuv: povoleny kopačky turfy, gumotextilní nebo sálové, \"lisovky\" i kopačky AG zakázány!","lat":50.051191,"lon":14.310978,"addr":"Kovářova 545, Praha 5","note":"The carpet runs 30 m east past the pitch and the pitch's own halfway line cuts the turf blob in two, so the detector sees a fragment -- the western half, goal line to halfway -- rather than a pitch. That fragment does give the angle and the width; the rectangle here extends it east by its own length to the far goal line, and the fit then settles it onto the paint.","img":"img/STOD.75649efa.jpg","fp":[51,50]},"TEMPO":{"code":"TEMPO","venue":"FC Tempo","l":43,"w":26,"area":1118,"exact":"43.19 x 25.95","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.020775,"lon":14.432648,"addr":"Ve Lhotce 1045/3, Praha 4","note":"Single artificial pitch at FC Tempo. The north edge sat 0.9 m outside its line, on a fainter marking; the real one reads 10x. The corners are under leaf cover, so go by the line rather than the turf edge.","img":"img/TEMPO.a0268da8.jpg","fp":[51,50]},"ZABEH":{"code":"ZABEH","venue":"Záběhlice","l":44,"w":23,"area":1012,"exact":"44.0 x 22.93","kind":"whole_pitch","capture":"2025","boots":"jen turfy","bootsClass":"turf","bootsText":"Obuv: povoleny kopačky turfy, gumotextilní nebo sálové, „lisovky“ i kopačky AG zakázány!","lat":50.053804,"lon":14.486978,"addr":"Záběhlická 82/3, Praha 10","note":"Single artificial pitch at the Ovcin centre; found on defaults.","img":"img/ZABEH.143cfaeb.jpg","fp":[49,50]},"ZAK":{"code":"ZAK","venue":"Zákostelní","l":45,"w":30,"area":1350,"exact":"44.69 x 29.88","kind":"whole_pitch","capture":"2025","boots":"lisovky OK","bootsClass":"lisovky","bootsText":"Obuv: kopačky povoleny i s lisovanými kolíky.","lat":50.109063,"lon":14.505691,"addr":"Novoškolská 696/2, Praha 9","note":"Single artificial pitch at TJ Sokol Vysocany; found on defaults.","img":"img/ZAK.cef09870.jpg","fp":[51,50]}}}</script>
-<script>const TEAMS_URL = "data/teams.d6e2871b.json";
+<script>const TEAMS_URL = "data/teams.d35781fe.json";
 const HIST_DIR = "data/h-1bc97927";
 const NOW_SEASON = "p2026";</script>
 <script>
@@ -782,15 +803,9 @@ function groupRace(rows, left) {
   const best = Array(N).fill(N + 1), worst = Array(N).fill(0);
   const base = rows.map(r => r[7]);
   const L = left.map(m => [idx.get(m.home), idx.get(m.away)]).filter(m => m[0] != null && m[1] != null);
-  // head-to-head points already banked, pairwise
-  const h2h = Array.from({length: N}, () => Array(N).fill(0));
-  for (const m of left.played) {
-    const a = idx.get(m.home), b = idx.get(m.away);
-    if (a == null || b == null) continue;
-    h2h[a][b] += m.hg > m.ag ? 2 : m.hg === m.ag ? 1 : 0;
-    h2h[b][a] += m.ag > m.hg ? 2 : m.hg === m.ag ? 1 : 0;
-  }
-  const settle = pts => {
+  // head-to-head points and goals already banked, pairwise
+  const T = tieBase(rows, left.played, L), h2h = T.h2h;
+  const settle = (pts, os) => {
     for (let x = 0; x < N; x++) {
       const tied = [];
       let above = 0;
@@ -799,30 +814,26 @@ function groupRace(rows, left) {
         else if (pts[y] === pts[x]) tied.push(y);
       }
       let lo = above, hi = above;
-      if (tied.length > 1) {
-        const mini = i => tied.reduce((s, j) => s + (j === i ? 0 : h2h[i][j]), 0);
-        const mine = mini(x);
-        for (const y of tied) if (y !== x) {
-          const v = mini(y);
-          if (v > mine) { lo++; hi++; } else if (v === mine) hi++;
-        }
+      if (tied.length > 1) for (const y of tied) if (y !== x) {
+        const v = tieCmp(T, tied, x, y, os);
+        if (v === 1) { lo++; hi++; } else if (v === 0.5) hi++;
       }
       if (lo + 1 < best[x]) best[x] = lo + 1;
       if (hi + 1 > worst[x]) worst[x] = hi + 1;
     }
   };
   if (L.length <= 11) {
-    const total = 3 ** L.length, pts = base.slice();
+    const total = 3 ** L.length, pts = base.slice(), os = Array(L.length).fill(0);
     for (let k = 0; k < total; k++) {
       let c = k;
       const undo = [];
-      for (const [a, b] of L) {
-        const o = c % 3; c = (c - o) / 3;
+      for (let j = 0; j < L.length; j++) {
+        const [a, b] = L[j], o = c % 3; c = (c - o) / 3; os[j] = o;
         if (o === 0) { pts[a] += 2; h2h[a][b] += 2; undo.push([a, b, 2, 0]); }
         else if (o === 1) { pts[a]++; pts[b]++; h2h[a][b]++; h2h[b][a]++; undo.push([a, b, 1, 1]); }
         else { pts[b] += 2; h2h[b][a] += 2; undo.push([a, b, 0, 2]); }
       }
-      settle(pts);
+      settle(pts, os);
       for (const [a, b, pa, pb] of undo) { pts[a] -= pa; pts[b] -= pb; h2h[a][b] -= pa; h2h[b][a] -= pb; }
     }
   } else {
@@ -834,6 +845,172 @@ function groupRace(rows, left) {
     }
   }
   return {best, worst};
+}
+
+// The order of teams level on points, by SŘ čl. 10: the mini-table's points,
+// its goal difference and goals, then the overall goal difference. A match
+// still to play has no goals yet, so a win is +1 or better, a draw nothing, a
+// loss -1 or worse; and where two of the level sides still meet each other the
+// mini-table cannot be read past its points. Returns 1 when y finishes above
+// x, 0 when below, 0.5 when only goals not yet scored can say.
+function tieCmp(T, tied, x, y, os) {
+  const {h2h, gl, gd, L, pairLeft} = T;
+  const sum = (i, f) => tied.reduce((s, j) => s + (j === i ? 0 : f(i, j)), 0);
+  const a = sum(y, (i, j) => h2h[i][j]), b = sum(x, (i, j) => h2h[i][j]);
+  if (a !== b) return a > b ? 1 : 0;
+  if (tied.some(i => tied.some(j => i !== j && pairLeft.has(i * 64 + j)))) return 0.5;
+  const md = i => sum(i, (p, q) => gl[p][q] - gl[q][p]), mf = i => sum(i, (p, q) => gl[p][q]);
+  if (md(y) !== md(x)) return md(y) > md(x) ? 1 : 0;
+  if (mf(y) !== mf(x)) return mf(y) > mf(x) ? 1 : 0;
+  const span = i => { let lo = gd[i], hi = gd[i];
+    L.forEach(([p, q], j) => { if (p !== i && q !== i) return; const o = os[j];
+      if (o === 1) return; if ((p === i) === (o === 0)) { lo += 1; hi = Infinity; } else { lo = -Infinity; hi -= 1; } });
+    return [lo, hi]; };
+  const [ya, yb] = span(y), [xa, xb] = span(x);
+  return ya > xb ? 1 : xa > yb ? 0 : 0.5;
+}
+function tieBase(rows, played, L) {
+  const N = rows.length, idx = new Map(rows.map((r, i) => [r[0], i]));
+  const h2h = Array.from({length: N}, () => Array(N).fill(0));
+  const gl = Array.from({length: N}, () => Array(N).fill(0));
+  for (const m of played) {
+    const a = idx.get(m.home), b = idx.get(m.away);
+    if (a == null || b == null) continue;
+    h2h[a][b] += m.hg > m.ag ? 2 : m.hg === m.ag ? 1 : 0;
+    h2h[b][a] += m.ag > m.hg ? 2 : m.hg === m.ag ? 1 : 0;
+    gl[a][b] += m.hg; gl[b][a] += m.ag;
+  }
+  const pairLeft = new Set(L.flatMap(([a, b]) => [a * 64 + b, b * 64 + a]));
+  return {idx, h2h, gl, gd: rows.map(r => r[5] - r[6]), L, pairLeft};
+}
+
+// Co když: the last rounds, from the picked team's side. Every way the matches
+// left can end, where the team finishes in each, laid out as a grid -- its own
+// next result down the side, the one other match that matters most across the
+// top -- with a footnote wherever a third match still decides.
+function whatIfScen(rows, left, me) {
+  const N = rows.length;
+  const pre = tieBase(rows, left.played, []);
+  const L = left.map(m => [pre.idx.get(m.home), pre.idx.get(m.away)]);
+  const T = tieBase(rows, left.played, L);
+  const x = T.idx.get(me), pts = rows.map(r => r[7]);
+  const total = 3 ** L.length, os = Array(L.length).fill(0);
+  const lo = new Uint8Array(total), hi = new Uint8Array(total);
+  for (let k = 0; k < total; k++) {
+    let c = k;
+    for (let j = 0; j < L.length; j++) {
+      const [a, b] = L[j], o = c % 3; c = (c - o) / 3; os[j] = o;
+      const pa = o === 0 ? 2 : o === 1 ? 1 : 0;
+      pts[a] += pa; pts[b] += 2 - pa; T.h2h[a][b] += pa; T.h2h[b][a] += 2 - pa;
+    }
+    let above = 0; const tied = [];
+    for (let y = 0; y < N; y++) { if (pts[y] > pts[x]) above++; else if (pts[y] === pts[x]) tied.push(y); }
+    let l = above, h = above;
+    if (tied.length > 1) for (const y of tied) if (y !== x) {
+      const v = tieCmp(T, tied, x, y, os); if (v === 1) { l++; h++; } else if (v === 0.5) h++;
+    }
+    lo[k] = l + 1; hi[k] = h + 1;
+    for (let j = 0; j < L.length; j++) {
+      const [a, b] = L[j], pa = os[j] === 0 ? 2 : os[j] === 1 ? 1 : 0;
+      pts[a] -= pa; pts[b] -= 2 - pa; T.h2h[a][b] -= pa; T.h2h[b][a] -= 2 - pa;
+    }
+  }
+  const res = (k, j) => Math.floor(k / 3 ** j) % 3;  // 0 home win, 1 draw, 2 away win
+  return {lo, hi, total, res};
+}
+
+function whatIf(t, g, left, pos) {
+  const N = g.r.length, me = t.name;
+  const lastUp = g.up.length ? Math.max(...g.up) : 0;
+  const firstDn = g.dn.length ? Math.min(...g.dn) : N + 1;
+  // Only near the end: two rounds or fewer, and 3^12 at most to walk.
+  const per = new Map();
+  for (const m of left) for (const n of [m.home, m.away]) per.set(n, (per.get(n) || 0) + 1);
+  if (!left.length || left.length > 12 || Math.max(...per.values()) > 2 || !per.has(me)) return '';
+  const S = whatIfScen(g.r, left, me);
+  const all = Array.from({length: S.total}, (_, k) => k);
+  let b0 = N, w0 = 1;
+  for (const k of all) { b0 = Math.min(b0, S.lo[k]); w0 = Math.max(w0, S.hi[k]); }
+  const race = b0 <= lastUp || (g.t3 && b0 <= 3) ? 'up' : w0 >= firstDn ? 'dn' : '';
+  if (!race || b0 === w0) return '';  // nothing at stake, or nothing left to decide
+  // A third may still go up across groups, so it is a zone of its own.
+  const third = g.t3 && N >= 3;
+  const zone = p => p <= lastUp ? 'up' : third && p === 3 ? 't3' : p >= firstDn ? 'dn' : 'mid';
+  const fate = k => { const z = zone(S.lo[k]);
+    for (let p = S.lo[k] + 1; p <= S.hi[k]; p++) if (zone(p) !== z) return 'goals';
+    return z; };
+  const NAME = {up: 'postup', t3: 'možná postup', dn: 'sestup', mid: race === 'up' ? 'bez postupu' : 'záchrana', goals: 'rozhodne skóre'};
+  const summ = ks => {
+    let a = N, b = 1; const f = new Set();
+    for (const k of ks) { a = Math.min(a, S.lo[k]); b = Math.max(b, S.hi[k]); f.add(fate(k)); }
+    return {a, b, f, key: [...f].sort().join('+') + a + '-' + b};
+  };
+  const rng = s => s.a === s.b ? `${s.a}.` : `${s.a}.–${s.b}.`;
+  const cls = s => s.f.size === 1 ? [...s.f][0] : 'mix';
+  const label = s => s.f.size === 1 ? NAME[[...s.f][0]] : 'záleží';
+  // A match is said from the side of whichever team stands nearer us.
+  const subj = j => { const m = left[j], p = pos.get(me);
+    return Math.abs(pos.get(m.home) - p) <= Math.abs(pos.get(m.away) - p) ? 'h' : 'a'; };
+  const phrase = (j, os) => {
+    const m = left[j], s = subj(j), who = s === 'h' ? m.home : m.away, opp = s === 'h' ? m.away : m.home;
+    const v = {'0': 'vyhraje', '1': 'remizuje', '2': 'prohraje', '01': 'neprohraje', '12': 'nevyhraje',
+      '02': 'nehraje nerozhodně'}[os.map(o => s === 'h' ? o : 2 - o).sort().join('')];
+    return `<b>${esc(who)}</b> ${v} <span class="op">s ${esc(opp)}</span>`;
+  };
+  // The match whose result settles the most of what is still open.
+  const split = (ks, used) => {
+    let bj = -1, bs = -1;
+    for (let j = 0; j < left.length; j++) {
+      if (used.includes(j)) continue;
+      const parts = [0, 1, 2].map(o => summ(ks.filter(k => S.res(k, j) === o)));
+      const distinct = new Set(parts.map(p => p.key)).size;
+      const score = distinct > 1 ? parts.filter(p => p.f.size === 1).length * 10 + distinct : -1;
+      if (score > bs) { bs = score; bj = j; }
+    }
+    return bj;
+  };
+  const branches = (ks, j) => {
+    const br = new Map();
+    for (const o of [0, 1, 2]) {
+      const sub = ks.filter(k => S.res(k, j) === o), s = summ(sub);
+      if (!br.has(s.key)) br.set(s.key, {os: [], s});
+      br.get(s.key).os.push(o);
+    }
+    return [...br.values()];
+  };
+  const myJ = left.map((m, j) => j).filter(j => left[j].home === me || left[j].away === me);
+  const mj = myJ[0], mm = left[mj], opp = mm.home === me ? mm.away : mm.home;
+  const mine = o => all.filter(k => S.res(k, mj) === (mm.home === me ? o : 2 - o));
+  const R = [['V', 'Výhra', 0], ['R', 'Remíza', 1], ['P', 'Prohra', 2]];
+  const head = `<p class="wih">Co když… <span class="op">${esc(me)} ${mm.home === me ? 'doma' : 'venku'} s ${esc(opp)} (${pos.get(opp)}.)${
+    myJ.length > 1 ? ', pak ještě jeden zápas' : ''}</span></p>`;
+  const j = split(all, [mj]);
+  const notes = [];
+  const cell = ks => {
+    const s = summ(ks);
+    let note = '';
+    if (s.f.size > 1) {
+      const k2 = split(ks, [mj, j]);
+      if (k2 >= 0) { notes.push(branches(ks, k2).map(b => `${phrase(k2, b.os)} → <span class="wo ${cls(b.s)}">${label(b.s)}</span> ${rng(b.s)}`).join('; '));
+        note = `<sup>${notes.length}</sup>`; }
+    }
+    return `<td class="wc ${cls(s)}"><b>${label(s)}${note}</b><span>${rng(s)}</span></td>`;
+  };
+  let grid;
+  if (j < 0) {  // no other match moves us: one row, our result alone
+    grid = `<table><thead><tr>${R.map(([c, w]) => `<th><span class="wik ${c}">${w}</span></th>`).join('')}</tr></thead>
+      <tbody><tr>${R.map(([, , o]) => cell(mine(o))).join('')}</tr></tbody></table>`;
+  } else {
+    const s = subj(j), m = left[j], who = s === 'h' ? m.home : m.away;
+    const toO = c => s === 'h' ? c : 2 - c;
+    const body = R.map(([c, w, o]) => `<tr><th><span class="wik ${c}">${w}</span></th>${
+      [0, 1, 2].map(cc => cell(mine(o).filter(k => S.res(k, j) === toO(cc)))).join('')}</tr>`).join('');
+    grid = `<table><thead><tr><th></th><th colspan="3">${esc(who)} <span class="op">s ${esc(s === 'h' ? m.away : m.home)}</span></th></tr>
+      <tr><th><span class="hx">${esc(me)}</span></th><th>vyhraje</th><th>remizuje</th><th>prohraje</th></tr></thead>
+      <tbody>${body}</tbody></table>`;
+  }
+  return `<div class="wi">${head}<div class="wig">${grid}</div>${notes.length
+    ? `<ol class="wifoot">${notes.map((n, i) => `<li><sup>${i + 1}</sup> ${n}</li>`).join('')}</ol>` : ''}</div>`;
 }
 
 function groupBlock(t) {
@@ -878,6 +1055,7 @@ function groupBlock(t) {
   left.played = played;
   const race = left.length ? groupRace(g.r, left) : null;
   const pos = new Map(g.r.map((r, i) => [r[0], i + 1]));
+  const wi = whatIf(t, g, left, pos);
   const up = new Set(g.up), dn = new Set(g.dn);
   const lastUp = g.up.length ? Math.max(...g.up) : 0;
   const firstDn = g.dn.length ? Math.min(...g.dn) : N + 1;
@@ -929,12 +1107,12 @@ function groupBlock(t) {
   const dnTxt = g.dn.length ? `sestupuje ${g.dn.length === 1 ? g.dn[0] + '.' : firstDn + '.–' + Math.max(...g.dn) + '.'}` : 'nikdo nesestupuje';
   const togo = left.length ? `zbývá ${left.length} ${left.length === 1 ? 'zápas' : left.length < 5 ? 'zápasy' : 'zápasů'}` : 'dohráno';
   const legend = `<p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(t.div)}, ${togo}</span></p>`;
-  return {table: `<div class="scroll gt"><table>
+  return {table: `${wi}<div class="scroll gt"><table>
       <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num">B</th><th class="num sk">Skóre</th>
       <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th>${left.length ? `<th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th>Zbývá</th>` : ''}</tr></thead>
       <tbody>${rows}</tbody></table></div>
     ${legend}
-    <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů (výhra, remíza, prohra): rozmezí a pruh ukazují, kde tým ještě může skončit, tečka je dnešní místo. Kde by o pořadí rozhodovalo skóre, počítá se s oběma možnostmi.${t3}</p>`};
+    <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů (výhra, remíza, prohra): rozmezí a pruh ukazují, kde tým ještě může skončit, tečka je dnešní místo. Při rovnosti bodů rozhoduje minitabulka a pak rozdíl skóre; kde by rozhodovaly ještě nevstřelené góly, počítá se s oběma možnostmi.${t3}</p>`};
 }
 
 function bioLine(t) {
