@@ -143,8 +143,14 @@ def parse_fixtures(html: str) -> tuple[str, list]:
         # A played match ends the row with its score, home:away. Taken from the
         # end rather than by pattern: "1:10" is indistinguishable from a kick-off
         # time, and the time always comes first in the row.
-        score = cells[-1].strip() if cells and re.fullmatch(
-            r"\d{1,2}:\d{1,2}", cells[-1].strip()) else ""
+        # A forfeit is written "6:0 k." -- the score the rules award (SŘ čl. 43),
+        # then the mark. Read strictly as a score, every forfeit in the league
+        # came out as a match never played: ~400 of them by December, and the
+        # group tables built from these rows were short by that much.
+        last = re.fullmatch(r"(\d{1,2}:\d{1,2})(\s*k\.?)?",
+                            cells[-1].strip()) if cells else None
+        score = last.group(1) if last else ""
+        forfeit = bool(last and last.group(2))
         # psmf.cz shows a score twice: first the provisional one a player phones
         # in, greyed out, then the referee's official result, which is not always
         # the same number. The site marks the official one `is-result` and greys
@@ -171,6 +177,7 @@ def parse_fixtures(html: str) -> tuple[str, list]:
             "home": bool(opp_names) and slug(opp_names[0]) == tkey,
             "score": score,
             "official": official,
+            "forfeit": forfeit,
             "raw_cells": cells,
         })
     return team, fixtures

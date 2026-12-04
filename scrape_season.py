@@ -146,7 +146,7 @@ def refresh_results(pause: float, today=None, window=RESULT_WINDOW,
         before = {k: f.get("score", "") for k, f in prior.items()}
         t["fixtures"] = [{k: f[k] for k in
                           ("round", "date", "time", "venue_code", "opponent",
-                           "home", "score", "official")} for f in fixtures]
+                           "home", "score", "official", "forfeit")} for f in fixtures]
         for f in t["fixtures"]:
             key = (f["date"], f["venue_code"], f["opponent"])
             was = before.get(key, "")
@@ -231,7 +231,7 @@ def main():
         teams.append({**t, "name": name,
                       "fixtures": [{k: f[k] for k in
                                     ("round", "date", "time", "venue_code",
-                                     "opponent", "home", "score", "official")}
+                                     "opponent", "home", "score", "official", "forfeit")}
                                    for f in fixtures]})
         if i % 25 == 0 or i == len(items):
             print(f"  [{i}/{len(items)}] {name}: {len(fixtures)} fixtures", file=sys.stderr)
