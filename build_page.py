@@ -965,10 +965,10 @@ dialog#prog::backdrop { background:rgba(0,0,0,.5); }
 .programme a.tlink:hover { color:var(--accent); border-color:currentColor; }
 td a.tlink { color:inherit; text-decoration:none; border-bottom:1px solid var(--rule); }
 td a.tlink:hover { color:var(--accent); border-color:currentColor; }
-/* The group table. Zones are a stripe down the place column and a rule under
-   the last place of each, so the table reads as psmf.cz's does -- with where
-   each side can still finish drawn beside it. */
-.gt table { min-width:760px; }
+/* The group table, behind the Tabulka tab. Zones are a stripe down the place
+   column and a rule under the last place of each, so it reads as psmf.cz's
+   does; Výhled says what each side is still playing for. */
+.gt table { min-width:720px; }
 .gt td, .gt th { padding:9px 10px; }
 .gt td.pos { font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace; text-align:right;
   width:40px; border-left:3px solid transparent; color:var(--muted); }
@@ -982,43 +982,43 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .gt .tn .kit { margin:0; }
 .gt td.b { font-weight:700; color:var(--ink); }
 .gt td.b sup { color:var(--away); font-size:10.5px; margin-left:2px; }
-.gt th.track { width:30%; min-width:200px; }
-.rgbar { position:relative; height:20px; }
-.rgbar i { position:absolute; top:0; bottom:0; }
-.zu, .gtleg i.zu { background:color-mix(in srgb, var(--home) 14%, transparent); }
-.zt { background:color-mix(in srgb, var(--home) 7%, transparent); }
-.zd, .gtleg i.zd { background:color-mix(in srgb, var(--away) 14%, transparent); }
-.rgbar .rspan { position:absolute; top:7px; height:6px; margin-left:-3px; padding-right:6px;
-  box-sizing:content-box; border-radius:3px; background:var(--faint); opacity:.6; }
-.rgbar .rspan.up { background:var(--home); opacity:.75; }
-.rgbar .rspan.down { background:var(--away); opacity:.75; }
-.rgbar .rdot { position:absolute; top:4px; width:12px; height:12px; margin-left:-6px;
-  border-radius:50%; background:var(--ink); border:2px solid var(--surface); box-sizing:border-box; }
-.rgbar.me .rspan { background:var(--accent); opacity:.9; }
-.rgax { position:relative; height:12px; margin-top:8px; font:600 10px/12px ui-monospace,SFMono-Regular,Menlo,monospace;
-  letter-spacing:0; color:var(--faint); }
-.rgax span { position:absolute; transform:translateX(-50%); }
-.gt td.rng { color:var(--muted); font-size:12.5px; text-align:left; }
-.gt td.rng.up { color:var(--home); } .gt td.rng.down { color:var(--away); }
+.gt td.out { white-space:nowrap; }
+.st { display:inline-block; font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.06em; text-transform:uppercase; padding:4px 6px; border-radius:2px;
+  white-space:nowrap; color:var(--faint); }
+.st.up, .st.upd { background:color-mix(in srgb, var(--home) 20%, transparent); color:var(--home); }
+.st.upr, .st.t3 { box-shadow:inset 0 0 0 1px var(--home); color:var(--home); }
+.st.dnr { box-shadow:inset 0 0 0 1px var(--away); color:var(--away); }
+.st.dn { background:color-mix(in srgb, var(--away) 20%, transparent); color:var(--away); }
+.gt .rng { font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted);
+  margin-left:8px; }
 .togo { display:flex; flex-direction:column; gap:3px; font-size:13.5px; white-space:nowrap; }
 .togo .when { color:var(--faint); font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; margin-right:7px; }
 .togo .at { color:var(--faint); margin-right:3px; }
 .togo .op, .gt .op { color:var(--faint); font-size:12px; margin-left:4px; }
-.gtnote { font-size:13px; color:var(--faint); }
-/* On a phone the bar is the point and the record is on psmf.cz: the three
-   columns of it go, so the bar is on screen without scrolling. */
+/* On a phone the record is psmf.cz's to show: its three columns go, so the
+   outlook is on screen and only the remaining matches scroll. */
 @media (max-width:640px) {
   .gt .hx, .gt .tn .kit { display:none; }
   .gt table { min-width:0; }
   .gt td, .gt th { padding:8px 6px; }
   .gt td.pos { width:30px; }
-  .gt th.track { width:150px; min-width:150px; white-space:normal; line-height:1.3; }
-  .gt .tn { white-space:normal; max-width:150px; }
-  .rgax span.ev { display:none; }
+  .gt .tn { white-space:normal; }
 }
 .gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
 .gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
 .gtleg i.zu { background:var(--home); } .gtleg i.zd { background:var(--away); }
+/* Rozpis | Tabulka. The fixtures stay the first thing a team opens on; the
+   table is one tap away and the choice rides in the URL (?tab=tabulka). */
+.tabs { display:inline-flex; border:1px solid var(--rule); border-radius:3px; overflow:hidden;
+  background:var(--surface); flex:none; }
+.tabs button { font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em;
+  text-transform:uppercase; padding:8px 12px; border:0; border-left:1px solid var(--rule);
+  background:none; color:var(--muted); cursor:pointer; }
+.tabs button:first-child { border-left:0; }
+.tabs button:hover { color:var(--ink); }
+.tabs button[aria-selected="true"] { background:var(--ink); color:var(--ground); }
+.tabpane[hidden] { display:none; }
 .res { font:600 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
   font-variant-numeric:tabular-nums; padding:2px 6px; border-radius:2px;
   background:var(--sunk); color:var(--muted); white-space:nowrap; }
@@ -1458,12 +1458,9 @@ function groupBlock(t) {
   const lastUp = g.up.length ? Math.max(...g.up) : 0;
   const firstDn = g.dn.length ? Math.min(...g.dn) : N + 1;
   const third = g.t3 && N >= 3;
-  const X = p => ((p - 0.5) / N * 100).toFixed(2) + '%';
-  const W = n => (n / N * 100).toFixed(2) + '%';
-  const zones = (lastUp ? `<i class="zu" style="left:0;width:${W(lastUp)}"></i>` : '')
-    + (third ? `<i class="zt" style="left:${W(2)};width:${W(1)}"></i>` : '')
-    + (g.dn.length ? `<i class="zd" style="left:${W(firstDn - 1)};width:${W(N - firstDn + 1)}"></i>` : '');
   const short = d => (d || '').replace(/\.\d{2}$/, '.');
+  const TAGS = {up: 'postup jistý', upr: 'hraje o postup', dnr: 'hraje o záchranu', dn: 'sestupuje',
+    t3: 'možná postoupí', upd: 'postupuje'};
   const rows = g.r.map((r, i) => {
     const [n, z, v, d, l, gf, ga, b] = r;
     const p = i + 1;
@@ -1472,39 +1469,37 @@ function groupBlock(t) {
       n === t.name ? 'me' : '', (p === lastUp || p === firstDn - 1 || (third && p === 3)) && p < N ? 'cut' : ''].join(' ');
     const mine = left.filter(m => m.home === n || m.away === n);
     const lo = race ? race.best[i] : p, hi = race ? race.worst[i] : p;
-    const fate = hi <= lastUp ? 'up' : lo >= firstDn ? 'down' : '';
+    // Where it stands: sure of going up, sure of going down, or still playing
+    // for one of them. A third that may go up across groups is never "sure".
+    const st = !left.length
+      ? (up.has(p) ? 'upd' : dn.has(p) ? 'dn' : third && p === 3 ? 't3' : '')
+      : hi <= lastUp ? 'up' : lo >= firstDn ? 'dn'
+      : lo <= lastUp || (third && lo <= 3) ? 'upr' : hi >= firstDn ? 'dnr' : '';
     const rng = lo === hi ? `${lo}.` : `${lo}.–${hi}.`;
-    const tip = fate === 'up' ? 'Postup má jistý' : fate === 'down' ? 'Sestup už neodvrátí'
-      : lo <= lastUp ? 'Ještě může postoupit' : hi >= firstDn ? 'Ještě může sestoupit' : '';
     const opp = kitByName.get(n.toLowerCase());
     return `<tr class="${cls}">
       <td class="pos">${p}.</td>
       <td><span class="tn">${n === t.name ? esc(n) : teamLink(n)}${opp ? kit(opp.sw, opp.kit) : ''}</span></td>
       <td class="num hx">${z}</td><td class="num hx">${v}–${d}–${l}</td><td class="num hx">${gf}:${ga}</td>
       <td class="num b">${b}${ded ? `<sup title="Odečteno ${-ded} b.">&minus;${-ded}</sup>` : ''}</td>
-      ${left.length ? `<td class="track" title="${esc(tip)}"><div class="rgbar${n === t.name ? ' me' : ''}">${zones}
-        <b class="rspan ${fate}" style="left:${X(lo)};width:${W(hi - lo)}"></b><b class="rdot" style="left:${X(p)}"></b></div></td>
-      <td class="num rng ${fate}">${rng}</td>
-      <td>${mine.length ? '<div class="togo">' + mine.map(m => {
+      <td class="out">${st ? `<span class="st ${st}">${TAGS[st]}</span>` : '<span class="st">—</span>'}${
+        left.length ? `<span class="rng" title="Kde ještě může skončit">${rng}</span>` : ''}</td>
+      ${left.length ? `<td>${mine.length ? '<div class="togo">' + mine.map(m => {
         const o = m.home === n ? m.away : m.home;
         return `<span><span class="when">${esc(short(m.d))}</span>${m.home === n ? '' : '<span class="at" title="venku">@</span>'}${esc(o)}<span class="op">${pos.get(o)}.</span></span>`;
       }).join('') + '</div>' : '<span class="op">dohráno</span>'}</td>` : ''}
     </tr>`;
   }).join('');
-  const axis = Array.from({length: N}, (_, i) => `<span${i % 2 ? ' class="ev"' : ''} style="left:${X(i + 1)}">${i + 1}</span>`).join('');
   const t3 = third && g.t3r ? ` Ze 3. míst postupují nejlepší ${g.t3} z ${g.t3r[1]} skupin — třetí této skupiny je teď ${g.t3r[0]}. (body, rozdíl skóre, góly).` : '';
   const upTxt = g.up.length ? `postupuje ${g.up.length === 1 ? '1.' : '1.–' + lastUp + '.'}${third ? ', 3. možná' : ''}` : 'nejvyšší liga';
   const dnTxt = g.dn.length ? `sestupuje ${g.dn.length === 1 ? g.dn[0] + '.' : firstDn + '.–' + Math.max(...g.dn) + '.'}` : 'nikdo nesestupuje';
-  return `<hr class="rule">
-    <div class="h2row"><h2>Skupina ${esc(t.div)} &middot; tabulka</h2>
-      <span class="gtnote">${left.length ? `zbývá ${left.length} ${left.length === 1 ? 'zápas' : left.length < 5 ? 'zápasy' : 'zápasů'}` : 'dohráno'}</span></div>
-    <div class="scroll gt"><table>
+  const togo = left.length ? `zbývá ${left.length} ${left.length === 1 ? 'zápas' : left.length < 5 ? 'zápasy' : 'zápasů'}` : 'dohráno';
+  return `<div class="scroll gt"><table>
       <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num hx">Skóre</th><th class="num">B</th>
-      ${left.length ? `<th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th></th><th>Zbývá</th>` : ''}</tr></thead>
+      <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th>${left.length ? '<th>Zbývá</th>' : ''}</tr></thead>
       <tbody>${rows}</tbody></table></div>
-    <p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span>${
-      left.length ? '<span>● dnešní místo, pruh = kam až může dojít podle zbývajících výsledků</span>' : ''}</p>
-    <p class="nt">Tabulka je výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a jsou v ní odečtené body. Počty postupujících a sestupujících jsou z propozic na podzim 2026.${t3}</p>`;
+    <p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(t.div)}, ${togo}</span></p>
+    <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů; rozmezí vedle něj je, kde tým ještě může skončit.${t3}</p>`;
 }
 
 function bioLine(t) {
@@ -1941,14 +1936,22 @@ function renderTeam(i) {
   // Where the team is on psmf.cz: the source of everything in the table, and
   // the only place a reader can check it or see what we leave out.
   const psmf = t.u ? 'https://www.psmf.cz' + t.u : '';
-  host.innerHTML = `${groupBlock(t)}
+  const table = groupBlock(t);
+  let tab = 'r';
+  try { tab = new URLSearchParams(location.search).get('tab') === 'tabulka' && table ? 't' : 'r'; } catch (e) { }
+  host.innerHTML = `
     <hr class="rule">
     <div class="h2row">
-      <h2>${esc(t.name)}${kit(t.sw, t.kit)} &middot; ${esc(t.div)} &middot; rozpis zápasů</h2>
+      <h2>${esc(t.name)}${kit(t.sw, t.kit)} &middot; ${esc(t.div)}${table ? '' : ' &middot; rozpis zápasů'}</h2>
+      ${table ? `<div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="r" aria-selected="${tab === 'r'}">Rozpis</button>
+        <button type="button" role="tab" data-tab="t" aria-selected="${tab === 't'}">Tabulka</button></div>` : ''}
       <div class="btns">${psmf ? `<a class="ics" href="${esc(psmf)}" target="_blank" rel="noopener">Tým na psmf.cz ↗</a>` : ''}
       <button type="button" class="ics" id="ics">Stáhnout do kalendáře (.ics)</button></div>
     </div>
     ${bioLine(t)}
+    ${table ? `<div class="tabpane" data-pane="t"${tab === 't' ? '' : ' hidden'}>${table}</div>` : ''}
+    <div class="tabpane" data-pane="r"${tab === 'r' ? '' : ' hidden'}>
     <div class="scroll"><table>
       <thead><tr><th>K</th><th>Datum</th>
       <th title="Góly vybraného týmu první, ať se hraje doma nebo venku">Výsledek</th>
@@ -1958,6 +1961,7 @@ function renderTeam(i) {
     ${met ? `<p class="nt">S ${met} z nich se tento tým už potkal — číslo u jména je vzájemná bilance z minulých sezon, po kliknutí se rozbalí výsledky a co k nim napsal rozhodčí.</p>` : ''}
     ${warnings ? `<p class="nt">${warnings}&times; se barvy dresů kryjí se soupeřem a hrajeme venku — jdeme do trik.</p>` : ''}
     ${missing ? `<p class="nt">${missing}&times; se hraje na hřišti bez měření — hala, nebo kód, který adresář PSMF nevede.</p>` : ''}
+    </div>
     <div id="past"></div>
     <hr class="rule">
     <div class="stats">
@@ -1975,6 +1979,18 @@ function renderTeam(i) {
     <div class="grid">${cards || '<p class="empty">Pro tento tým nejsou změřená hřiště.</p>'}</div>`;
   const btn = document.getElementById('ics');
   if (btn) btn.addEventListener('click', () => downloadIcs(t));
+  // A tab is a view of the same team, not a new place: it replaces the URL
+  // rather than pushing, so Back still goes to the previous team.
+  host.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.tab;
+    host.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    host.querySelectorAll('.tabpane').forEach(x => { x.hidden = x.dataset.pane !== k; });
+    try {
+      const u = new URL(location.href);
+      if (k === 't') u.searchParams.set('tab', 'tabulka'); else u.searchParams.delete('tab');
+      history.replaceState(null, '', u);
+    } catch (e) { }
+  }));
 
   // The career line and the squad live in the same fetched file, so they are
   // drawn together, after the fixtures are already on screen.
@@ -2188,7 +2204,7 @@ const lookup = v => {
 function setParam(t, push) {
   try {
     const u = new URL(location.href);
-    if (t) u.searchParams.set('team', label(t)); else u.searchParams.delete('team');
+    if (t) u.searchParams.set('team', label(t)); else { u.searchParams.delete('team'); u.searchParams.delete('tab'); }
     if (u.href === location.href) return;
     if (push) history.pushState(null, '', u); else history.replaceState(null, '', u);
   } catch (e) { /* file:// and the like */ }
