@@ -60,7 +60,7 @@ def digest(data):
 # checkout is every committed file at once, so the sort kept an arbitrary one
 # (the same stale pair for days) and deleted the file readers actually held.
 _live = (OUT / "index.html").read_text("utf-8") if (OUT / "index.html").exists() else ""
-LIVE_NAMES = set(re.findall(r"data/((?:teams\.[0-9a-f]{8}\.json)|h-[0-9a-f]{8})", _live))
+LIVE_NAMES = set(re.findall(r"data/((?:teams\.[0-9a-f]{8}\.json)|[hp]-[0-9a-f]{8})", _live))
 
 
 def write_jpeg(src, code, width=IMG_W, q=IMG_Q):
@@ -548,9 +548,10 @@ if HIST_SRC.exists():
             continue
         fam = family_of(t.get("comp"))
         src = HIST_SRC / fam / f"{t['slug']}.json"
-        if not src.exists():
-            continue
-        hist = json.loads(src.read_text("utf-8"))
+        # No meetings on file still leaves a career worth drawing -- and the
+        # seasons whose tables the Tabulka tab can go back to.
+        hist = (json.loads(src.read_text("utf-8")) if src.exists()
+                else {"matches": []})
         sq = (squad(hist["matches"], t.get("comp"))
               if hist.get("detail") and t["slug"] not in OPT_OUT_TEAMS else None)
         past = {}
@@ -662,6 +663,78 @@ for comp, divs in current_tables.items():
         thirds.sort(key=lambda x: x[:3], reverse=True)
         for i, x in enumerate(thirds, 1):
             groups[x[3]]["t3r"] = [i, len(thirds)]
+
+# ---------------------------------------------------------------- past tables
+# Every finished season's groups, one file per competition and season, fetched
+# only when a reader picks that season on the Tabulka tab. The zones are
+# today's Propozice applied backwards -- they have barely moved -- and beside
+# them goes what actually happened: the division each side played the next
+# season. Sides decline promotion, fold, or are moved for reasons no table
+# shows, so the column is the record and the stripe only the rule.
+PAST_DIR = ""
+names = {}
+for t in season.get("teams", []):
+    names.setdefault(t["slug"], t["name"])
+if HIST_SRC.exists():
+    for src in HIST_SRC.glob("*/*.json"):
+        h = json.loads(src.read_text("utf-8"))
+        names.setdefault(h["slug"], h.get("team") or h["slug"])
+        for m in h["matches"]:
+            if m.get("opp_slug") and m.get("opponent"):
+                names.setdefault(m["opp_slug"], m["opponent"])
+
+
+def next_div(season_stem, slug):
+    """Where this side played the following season: a division, '' for nowhere,
+    None when that season has not been drawn yet."""
+    order = seen_seasons[family_of(season_stem)]
+    i = order.index(season_stem)
+    if i == 0:
+        return None
+    return where[order[i - 1]].get(slug, "")
+
+
+def split_row(r):
+    """(slug, name or None, [P, W, D, L, 'gf:ga', pts]) from a stored row.
+
+    [place, slug, six numbers] as first stored, with the name appended since
+    names were kept -- and three old rows of a side called "666" that took
+    its name for a number, which carry it at r[2]."""
+    if ":" in str(r[6]):
+        return r[1], (r[8] if len(r) > 8 else None), r[2:8]
+    return r[1], None, r[3:9]
+
+
+past_files = {}
+for stem, divs in standings.items():
+    rules = ZONES.get(zone_key(stem), {})
+    out = {}
+    for div, rows in divs.items():
+        parts = [split_row(r) for r in rows]
+        if not any(int(n[0]) for _, _, n in parts):
+            continue                  # jaro 2020: every group nought, no table
+        rows_out = []
+        for slug, nm, num in parts:
+            gf, ga = map(int, num[4].split(":"))
+            rows_out.append([slug, nm or names.get(slug) or slug, int(num[0]), int(num[1]),
+                             int(num[2]), int(num[3]), gf, ga, int(num[5]),
+                             next_div(stem, slug)])
+        out[div] = rows_out
+    if out:
+        z = {lvl: list(v) for lvl, v in rules.items()}
+        past_files[stem] = json.dumps({"g": out, "z": z}, ensure_ascii=False,
+                                      separators=(",", ":")).encode()
+if past_files:
+    PAST_DIR = "p-" + digest(b"".join(past_files[k] for k in sorted(past_files)))
+    room = OUT / "data" / PAST_DIR
+    room.mkdir(parents=True, exist_ok=True)
+    for stem, payload in past_files.items():
+        (room / f"{stem}.json").write_bytes(payload)
+    for stale in [] if PAST_DIR in LIVE_NAMES else (OUT / "data").glob("p-*"):
+        if stale.name not in (PAST_DIR, *LIVE_NAMES) and stale.is_dir():
+            shutil.rmtree(stale)
+    print(f"   {len(past_files)} past seasons of tables, "
+          f"{sum(len(v) for v in past_files.values())/1e6:.1f} MB", file=sys.stderr)
 
 # Written last: the history pass above hangs a balance on the fixtures that
 # have one, and that has to be in the file the browser fetches.
@@ -985,6 +1058,9 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .gt td.sk { font-size:12.5px; color:var(--muted); }
 .gt td.b sup { color:var(--away); font-size:10.5px; margin-left:2px; }
 .gt td.out { white-space:nowrap; }
+.gt .mvs { font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; color:var(--faint); padding:4px 6px; }
+.sezpick { margin:0 0 14px; }
+.sezpick select { max-width:calc(100vw - 120px); }
 .st { display:inline-block; font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
   letter-spacing:.06em; text-transform:uppercase; padding:4px 6px; border-radius:2px;
   white-space:nowrap; color:var(--faint); }
@@ -1725,6 +1801,110 @@ function groupBlock(t) {
     <p class="nt">Výsledná tabulka z psmf.cz: při rovnosti bodů rozhodují vzájemné zápasy (SŘ čl. 10) a odečtené body už jsou v ní. Počty postupujících a sestupujících jsou z propozic na podzim 2026. Výhled zkouší všechny výsledky zbývajících zápasů (výhra, remíza, prohra): rozmezí a pruh ukazují, kde tým ještě může skončit, tečka je dnešní místo. Při rovnosti bodů rozhoduje minitabulka a pak rozdíl skóre; kde by rozhodovaly ještě nevstřelené góly, počítá se s oběma možnostmi.${t3}</p>`};
 }
 
+// A finished season's group, from docs/data/p-*/<season>.json, fetched when a
+// reader picks it. The stripe is today's Propozice applied backwards; the last
+// column is what really happened -- where each side played the next season --
+// because sides turn promotion down, fold, or get moved, and no rule says so.
+const pastCache = new Map();
+const FAMILY = {Vet: 'veteranska-liga', Super: 'superveteranska-liga', Ultra: 'ultraveteranska-liga'};
+function pastStem(t, code) {
+  const tag = (t.div.match(/^(Vet|Super|Ultra) /) || [])[1];
+  return `${code.slice(1)}-${FAMILY[tag] || 'hanspaulska-liga'}-${code[0] === 'p' ? 'podzim' : 'jaro'}`;
+}
+function pastFor(stem) {
+  if (!pastCache.has(stem)) {
+    pastCache.set(stem, fetch(`${PAST_DIR}/${stem}.json`)
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+  }
+  return pastCache.get(stem);
+}
+const nextCode = c => c[0] === 'j' ? 'p' + c.slice(1) : 'j' + (+c.slice(1) + 1);
+
+function pastTable(t, code, div, data) {
+  const rows = (data.g || {})[div];
+  if (!rows) return '<p class="empty">Tabulka této sezony chybí.</p>';
+  const N = rows.length, lvl = level(div);
+  const z = (data.z || {})[lvl] || [[], []];
+  const up = new Set(z[0]), dn = new Set(z[1]);
+  const lastUp = z[0].length ? Math.max(...z[0]) : 0;
+  const firstDn = z[1].length ? Math.min(...z[1]) : N + 1;
+  const third = z[2] && N >= 3;
+  const slIdx = new Map(D.teams.map((x, i) => [x.sl, i]));
+  let rose = 0, fell = 0, gone = 0;
+  const body = rows.map((r, i) => {
+    const [sl, n, pz, v, d, l, gf, ga, b, nx] = r;
+    const p = i + 1, ded = b - (2 * v + d);
+    const cls = [up.has(p) ? 'z-up' : dn.has(p) ? 'z-down' : third && p === 3 ? 'z-third' : '',
+      sl === t.sl ? 'me' : '', (p === lastUp || p === firstDn - 1 || (third && p === 3)) && p < N ? 'cut' : ''].join(' ');
+    const k = slIdx.get(sl);
+    const name = sl === t.sl || k === undefined ? esc(n) : `<a href="#" class="tlink" data-i="${k}">${esc(n)}</a>`;
+    let mv = '';
+    if (nx === '') { mv = '<span class="st" title="Další sezonu v soutěži nehrál">nehrál</span>'; gone++; }
+    else if (nx) {
+      const l2 = level(nx), lab = esc(nx.toUpperCase());
+      if (l2 < lvl) { mv = `<span class="st upd">↑ ${lab}</span>`; rose++; }
+      else if (l2 > lvl) { mv = `<span class="st dn">↓ ${lab}</span>`; fell++; }
+      else mv = `<span class="mvs">${lab}</span>`;
+    }
+    return `<tr class="${cls}">
+      <td class="pos">${p}.</td><td><span class="tn">${name}</span></td>
+      <td class="num hx">${pz}</td><td class="num hx">${v}–${d}–${l}</td>
+      <td class="num b">${b}${ded ? `<sup title="Odečteno ${-ded} b.">&minus;${-ded}</sup>` : ''}</td>
+      <td class="num sk">${gf}:${ga}</td><td class="out">${mv}</td></tr>`;
+  }).join('');
+  const nc = nextCode(code);
+  const upTxt = z[0].length ? `podle dnešních propozic postupuje ${z[0].length === 1 ? '1.' : '1.–' + lastUp + '.'}${third ? ', 3. možná' : ''}` : 'nejvyšší liga';
+  const dnTxt = z[1].length ? `sestupuje ${z[1].length === 1 ? z[1][0] + '.' : firstDn + '.–' + Math.max(...z[1]) + '.'}` : 'nikdo nesestupuje';
+  const real = rows.some(r => r[9] !== null && r[9] !== undefined)
+    ? `skutečně o ligu výš ${rose}, níž ${fell}${gone ? `, ${gone} další sezonu nehrál${gone > 1 ? 'o' : ''}` : ''}` : '';
+  return `<div class="scroll gt"><table>
+      <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num">B</th><th class="num sk">Skóre</th>
+      <th title="Kde tým hrál v další sezoně">${esc(seasonName(nc))}</th></tr></thead>
+      <tbody>${body}</tbody></table></div>
+    <p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(div.toUpperCase())}, ${esc(seasonName(code))}${real ? ' · ' + real : ''}</span></p>
+    <p class="nt">Konečná tabulka z psmf.cz, odečtené body už jsou v ní. Pruh u místa je podle dnešních propozic, tehdy mohla pravidla být trochu jiná. Poslední sloupec ukazuje, co se opravdu stalo: ve které skupině tým hrál další sezonu. Týmy se postupu vzdávají, končí nebo je liga přesune, a to žádná tabulka neřekne.</p>`;
+}
+
+// The Tabulka tab's own season: this one by default, any finished one the
+// team played in on demand. In the URL as ?sezona=p2025, replaced rather than
+// pushed, like the tab itself.
+function seasonPicker(t, cr) {
+  const box = document.getElementById('sezpick');
+  if (!box) return;
+  const past = cr.filter(c => c[2] && c[0] !== NOW_SEASON).reverse();
+  if (!past.length) return;
+  box.innerHTML = `Sezona <select id="sezsel" aria-label="Sezona">
+      <option value="">letos · ${esc(t.div)}</option>
+      ${past.map(c => `<option value="${c[0]}|${c[1]}">${esc(seasonName(c[0]))} · ${esc(c[1].toUpperCase())} · ${c[2]}. místo</option>`).join('')}
+    </select>`;
+  box.hidden = false;
+  const sel = document.getElementById('sezsel');
+  const now = document.getElementById('gtnow'), then = document.getElementById('gtpast');
+  const show = v => {
+    if (!v) { now.hidden = false; then.hidden = true; return; }
+    const [code, div] = v.split('|');
+    then.innerHTML = '<p class="nt">Načítám…</p>';
+    now.hidden = true; then.hidden = false;
+    pastFor(pastStem(t, code)).then(data => {
+      if (sel.value === v) then.innerHTML = pastTable(t, code, div, data);
+    }).catch(() => { then.innerHTML = '<p class="empty">Tabulku se nepodařilo načíst.</p>'; });
+  };
+  sel.addEventListener('change', () => {
+    show(sel.value);
+    try {
+      const u = new URL(location.href);
+      if (sel.value) u.searchParams.set('sezona', sel.value.split('|')[0]);
+      else u.searchParams.delete('sezona');
+      history.replaceState(null, '', u);
+    } catch (e) { }
+  });
+  try {
+    const q = new URLSearchParams(location.search).get('sezona');
+    const opt = q && [...sel.options].find(o => o.value.startsWith(q + '|'));
+    if (opt) { sel.value = opt.value; show(opt.value); }
+  } catch (e) { }
+}
+
 function bioLine(t) {
   const b = t.bio;
   if (!b) return '';
@@ -2178,7 +2358,7 @@ function renderTeam(i) {
     </div>
     ${bioLine(t)}
     ${tabs}
-    ${table ? `<div class="tabpane" data-pane="t"${tab === 't' ? '' : ' hidden'}>${table}</div>` : ''}
+    ${table ? `<div class="tabpane" data-pane="t"${tab === 't' ? '' : ' hidden'}><div class="sqpick sezpick" id="sezpick" hidden></div><div id="gtnow">${table}</div><div id="gtpast" hidden></div></div>` : ''}
     <div class="tabpane" data-pane="r"${tab === 'r' ? '' : ' hidden'}>
     <div class="scroll"><table>
       <thead><tr><th>K</th><th>Datum</th>
@@ -2226,6 +2406,7 @@ function renderTeam(i) {
   if (t.sq || t.bio) {
     const box = document.getElementById('past');
     histFor(t).then(data => {
+      if (shown === i && table && data.cr && PAST_DIR) seasonPicker(t, data.cr);
       if (shown !== i || (!data.cr && !data.sq)) return;
       const head = `<hr class="rule"><h2>${esc(t.name)} &middot; ${
         'historie'}</h2>`;
@@ -2537,6 +2718,7 @@ if (window.requestAnimationFrame) {
 """
 
 hist_dir = f'"data/{HIST_DIR}"' if HIST_DIR else "null"
+past_dir = f'"data/{PAST_DIR}"' if PAST_DIR else "null"
 # Which season the page is about, so a career can say "letos" instead of
 # naming it. Every competition rolls over together, so one is enough.
 now_season = season_code(seen_seasons["hanspaulska-liga"][0])
@@ -2676,6 +2858,7 @@ takže tahle část potřebuje JavaScript. Samotná měření jsou v souboru
 <script type="application/json" id="psmf-data">{blob}</script>
 <script>const TEAMS_URL = "data/{TEAMS_FILE}";
 const HIST_DIR = {hist_dir};
+const PAST_DIR = {past_dir};
 const NOW_SEASON = "{now_season}";</script>
 <script>{JS}</script>
 {ANALYTICS}

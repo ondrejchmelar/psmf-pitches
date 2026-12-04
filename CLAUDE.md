@@ -200,6 +200,17 @@ derivable — veteran spring 2026 is season=10, super-veteran the same spring
 season=21 — so each season is probed once and the ids read off the link the
 division page would have called itself.
 
+Those tables are also on the page: the Tabulka tab has a season picker
+(`?sezona=p2025`) going back through every finished season the team played,
+fetched per competition-season from `docs/data/p-<hash>/`. The stripe is today's
+`ZONES` applied backwards; the last column is what really happened, the division
+each side played the next season, from `data/archive` — sides turn promotion
+down, fold or get moved, so that column is the record and the stripe only the
+rule. Rows carry the team's name last (`[place, slug, P, W, D, L, score, pts,
+name]`); tables read before names were kept fall back to names from data/hist.
+`.github/workflows/tables.yml` re-reads the seasons without names
+(`--unnamed`), on demand, at night.
+
 That gives every team a placing per season, and the career paragraph a real
 top and bottom: **the league first, the place within it second**, because
 fourth in the 6th is a better season than third in the 7th and ranking on the
