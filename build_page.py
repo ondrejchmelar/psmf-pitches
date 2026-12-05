@@ -1118,6 +1118,7 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .wik.V { color:var(--home); } .wik.R { color:var(--muted); } .wik.P { color:var(--away); }
 .wo { font-weight:650; } .wo.up { color:var(--home); } .wo.dn { color:var(--away); } .wo.mid { color:var(--ink); } .wo.goals, .wo.mix { color:var(--muted); }
 .wig table { width:100%; min-width:0; border-collapse:collapse; }
+.wig tbody tr:last-child td { border-bottom:1px solid var(--rule); }
 .wig th, .wig td { white-space:normal; padding:8px 10px; text-align:center; border:1px solid var(--rule); font-size:13px; }
 .wig thead th { font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 .wig thead .op { text-transform:none; letter-spacing:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:12.5px; }
@@ -1663,11 +1664,14 @@ function whatIf(t, g, left, pos) {
   const summ = ks => {
     let a = N, b = 1; const f = new Set();
     for (const k of ks) { a = Math.min(a, S.lo[k]); b = Math.max(b, S.hi[k]); f.add(fate(k)); }
-    return {a, b, f, key: [...f].sort().join('+') + a + '-' + b};
+    const lk = f.size === 1 ? [...f][0] : 'mix';  // every undecided cell says the same word
+    return {a, b, f, lk, key: lk + a + '-' + b, ks};
   };
   const rng = s => s.a === s.b ? `${s.a}.` : `${s.a}.–${s.b}.`;
   const cls = s => s.f.size === 1 ? [...s.f][0] : 'mix';
   const label = s => s.f.size === 1 ? NAME[[...s.f][0]] : 'záleží';
+  const sv = s => race !== 'up' && cls(s) === 'mid' ? ' sv' : '';
+  const out = s => `<span class="wo ${cls(s)}">${label(s)}</span> ${rng(s)}`;
   // A match is said from the side of whichever team stands nearer us.
   const subj = j => { const m = left[j], p = pos.get(me);
     return Math.abs(pos.get(m.home) - p) <= Math.abs(pos.get(m.away) - p) ? 'h' : 'a'; };
@@ -1677,29 +1681,35 @@ function whatIf(t, g, left, pos) {
       '02': 'nehraje nerozhodně'}[os.map(o => s === 'h' ? o : 2 - o).sort().join('')];
     return `<b>${esc(who)}</b> ${v} <span class="op">s ${esc(opp)}</span>`;
   };
-  // The match whose result settles the most of what is still open.
+  // The match whose result settles the most of what is still open. A match
+  // that changes the verdict (postup / bez postupu / ...) beats one that only
+  // moves the range of places.
   const split = (ks, used) => {
-    let bj = -1, bs = -1;
+    let best = null, bs = -1;
     for (let j = 0; j < left.length; j++) {
       if (used.includes(j)) continue;
       const parts = [0, 1, 2].map(o => summ(ks.filter(k => S.res(k, j) === o)));
-      const distinct = new Set(parts.map(p => p.key)).size;
-      const score = distinct > 1 ? parts.filter(p => p.f.size === 1).length * 10 + distinct : -1;
-      if (score > bs) { bs = score; bj = j; }
+      const dl = new Set(parts.map(p => p.lk)).size, dr = new Set(parts.map(p => p.key)).size;
+      const done = parts.filter(p => p.f.size === 1).length;
+      const score = dl > 1 ? 1000 + done * 10 + dl : dr > 1 ? done * 10 + dr : -1;
+      if (score > bs) { bs = score; best = {j, byLabel: dl > 1}; }
     }
-    return bj;
+    return best;
   };
-  const branches = (ks, j) => {
+  // Results of that match that lead to the same verdict are one line, their
+  // places joined: "vyhraje → bez postupu 3.–5.; remizuje → bez postupu 3.–6."
+  // reads "vyhraje nebo remizuje → bez postupu 3.–6.".
+  const branches = (ks, sp) => {
     const br = new Map();
     for (const o of [0, 1, 2]) {
-      const sub = ks.filter(k => S.res(k, j) === o), s = summ(sub);
-      if (!br.has(s.key)) br.set(s.key, {os: [], s});
-      br.get(s.key).os.push(o);
+      const sub = ks.filter(k => S.res(k, sp.j) === o), s0 = summ(sub), key = sp.byLabel ? s0.lk : s0.key;
+      if (!br.has(key)) br.set(key, {os: [], ks: []});
+      const e = br.get(key); e.os.push(o); e.ks.push(...sub);
     }
     // What we need first: the better outcome leads, so a footnote reads as
     // "we need X to happen", whichever way round the match is written.
     const rank = b => b.s.a * 2 + (b.s.f.has('dn') ? 100 : 0);
-    return [...br.values()].sort((x, y) => rank(x) - rank(y));
+    return [...br.values()].map(e => ({os: e.os, s: summ(e.ks)})).sort((x, y) => rank(x) - rank(y));
   };
   const myJ = left.map((m, j) => j).filter(j => left[j].home === me || left[j].away === me);
   const mj = myJ[0], mm = left[mj], opp = mm.home === me ? mm.away : mm.home;
@@ -1707,33 +1717,68 @@ function whatIf(t, g, left, pos) {
   const R = [['V', 'Výhra', 0], ['R', 'Remíza', 1], ['P', 'Prohra', 2]];
   const head = `<p class="wih">Co když… <span class="op">${esc(me)} – ${esc(opp)} (${pos.get(opp)}.)${
     myJ.length > 1 ? ', pak ještě jeden zápas' : ''}</span></p>`;
-  const j = split(all, [mj]);
-  const notes = [];
-  const cell = ks => {
+
+  // Across the top: the match that leaves the fewest cells undecided. With a
+  // second match of our own still to play, that one -- it is ours to win.
+  let j = null;
+  if (myJ.length > 1) j = {j: myJ[1]};
+  else {
+    let bs = -1;
+    for (let jj = 0; jj < left.length; jj++) {
+      if (jj === mj) continue;
+      let done = 0; const ks9 = new Set();
+      for (const [, , o] of R) for (const c of [0, 1, 2]) {
+        const sm = summ(mine(o).filter(k => S.res(k, jj) === c));
+        if (sm.f.size === 1) done++; ks9.add(o + sm.key);
+      }
+      const score = done * 100 + ks9.size;
+      if (ks9.size > 3 && score > bs) { bs = score; j = {j: jj}; }
+    }
+  }
+  const used = j ? [mj, j.j] : [mj];
+  const notes = [], noteIdx = new Map(); let many = false;
+  const cell = (ks, span) => {
     const s = summ(ks);
     let note = '';
     if (s.f.size > 1) {
-      const k2 = split(ks, [mj, j]);
-      if (k2 >= 0) { notes.push(branches(ks, k2).map(b => `${phrase(k2, b.os)} → <span class="wo ${cls(b.s)}">${label(b.s)}</span> ${rng(b.s)}`).join('; '));
-        note = `<sup>${notes.length}</sup>`; }
+      const sp = split(ks, used);
+      if (sp && !sp.byLabel) { note = '<sup>*</sup>'; many = true; }
+      else if (sp) {
+        const txt = branches(ks, sp).map(b => `${phrase(sp.j, b.os)} → ${out(b.s)}`).join('; ');
+        let n = noteIdx.get(txt);
+        if (!n) { notes.push(txt); n = notes.length; noteIdx.set(txt, n); }
+        note = `<sup>${n}</sup>`;
+      }
     }
-    return `<td class="wc ${cls(s)}${race !== 'up' && cls(s) === 'mid' ? ' sv' : ''}"><b>${label(s)}${note}</b><span>${rng(s)}</span></td>`;
+    return `<td${span > 1 ? ` colspan="${span}"` : ''} class="wc ${cls(s)}${sv(s)}"><b>${label(s)}${note}</b><span>${rng(s)}</span></td>`;
+  };
+  // Neighbouring cells with the same settled verdict are one cell: a row that
+  // reads "sestup" three times says it once, across.
+  const row = sets => {
+    const runs = [];
+    for (const ks of sets) {
+      const s = summ(ks), r = runs[runs.length - 1];
+      if (r && s.f.size === 1 && r.s.f.size === 1 && r.s.lk === s.lk) { r.ks = r.ks.concat(ks); r.n++; r.s = summ(r.ks); }
+      else runs.push({ks, n: 1, s});
+    }
+    return runs.map(r => cell(r.ks, r.n)).join('');
   };
   let grid;
-  if (j < 0) {  // no other match moves us: one row, our result alone
+  if (!j) {  // no other match moves us: one row, our result alone
     grid = `<table><thead><tr>${R.map(([c, w]) => `<th><span class="wik ${c}">${w}</span></th>`).join('')}</tr></thead>
-      <tbody><tr>${R.map(([, , o]) => cell(mine(o))).join('')}</tr></tbody></table>`;
+      <tbody><tr>${R.map(([, , o]) => cell(mine(o), 1)).join('')}</tr></tbody></table>`;
   } else {
-    const s = subj(j), m = left[j], who = s === 'h' ? m.home : m.away;
+    const s = subj(j.j), m = left[j.j], who = s === 'h' ? m.home : m.away;
     const toO = c => s === 'h' ? c : 2 - c;
     const body = R.map(([c, w, o]) => `<tr><th><span class="wik ${c}">${w}</span></th>${
-      [0, 1, 2].map(cc => cell(mine(o).filter(k => S.res(k, j) === toO(cc)))).join('')}</tr>`).join('');
+      row([0, 1, 2].map(cc => mine(o).filter(k => S.res(k, j.j) === toO(cc))))}</tr>`).join('');
     grid = `<table><thead><tr><th></th><th colspan="3">${esc(who)} <span class="op">s ${esc(s === 'h' ? m.away : m.home)}</span></th></tr>
       <tr><th><span class="hx">${esc(me)}</span></th><th>vyhraje</th><th>remizuje</th><th>prohraje</th></tr></thead>
       <tbody>${body}</tbody></table>`;
   }
-  return `<div class="wi">${head}<div class="wig">${grid}</div>${notes.length
-    ? `<ol class="wifoot">${notes.map((n, i) => `<li><sup>${i + 1}</sup> ${n}</li>`).join('')}</ol>` : ''}</div>`;
+  return `<div class="wi">${head}<div class="wig">${grid}</div>${notes.length || many
+    ? `<ol class="wifoot">${notes.map((n, i) => `<li><sup>${i + 1}</sup> ${n}</li>`).join('')}${
+      many ? '<li><sup>*</sup> rozhodne víc zápasů najednou</li>' : ''}</ol>` : ''}</div>`;
 }
 
 function groupBlock(t) {
