@@ -348,7 +348,9 @@ def bio(slug, comp):
     if len(c) > 1:
         was = re.match(r"(\d+)", c[1][1])
         if was and int(was.group(1)) != hi_now(c):
-            out["pv"] = int(was.group(1))
+            # With the season it was in: the one before need not be last
+            # spring or last autumn, and "než loni" said so of a jaro.
+            out["pv"] = [int(was.group(1)), season_code(c[1][0])]
     # How high they got, judged by the league first and the place within it
     # second: fourth in the 6th is a better season than third in the 7th, and
     # ranking on the place alone said otherwise. Where no table has been read
@@ -359,7 +361,12 @@ def bio(slug, comp):
         worst = max(got, key=lambda g: (g[1], g[2]))
         out["top"] = best[1:] + best[:1]
         out["bot"] = worst[1:] + worst[:1]
-        won = [g for g in got if g[2] == 1]
+        # First in the 1st league is the whole competition, not a group, and
+        # was being counted as just another group won.
+        champ = [g for g in got if g[2] == 1 and g[1] == 1]
+        if champ:
+            out["ch"] = [len(champ), champ[0][0]]
+        won = [g for g in got if g[2] == 1 and g[1] != 1]
         if won:
             out["won"] = [len(won), won[0][0]]
     else:
@@ -371,6 +378,20 @@ def bio(slug, comp):
     # written only when true: false is twelve bytes nine hundred times over.
     if c[-1][0] == order[-1]:
         out["cap"] = 1
+    else:
+        # A side that first shows up above the bottom league did not start
+        # there: in the main league everyone new comes in at the 8th, so this
+        # is a club under a new name (AVE Cars top of the 1st in its "first"
+        # season, where Hoverla Žák had been). Said as likely, not as fact.
+        first = re.match(r"(\d+)", c[-1][1])
+        if (family_of(comp) == "hanspaulska-liga" and first
+                and int(first.group(1)) < 8):
+            out["rn"] = int(first.group(1))
+        # Same name, longer ago than the career reaches: a return after a
+        # long gap. Not the same team for the numbers, but it was here.
+        older = [x for x in order[order.index(c[-1][0]) + 1:] if slug in where[x]]
+        if older:
+            out["ea"] = season_code(older[-1])
     if order.index(c[-1][0]) - order.index(c[0][0]) + 1 != len(c):
         out["gap"] = 1
     return out
@@ -2009,18 +2030,41 @@ function seasonPicker(t, cr) {
 function bioLine(t) {
   const b = t.bio;
   if (!b) return '';
-  const said = [b.n === 1 ? 'V soutěži je letos poprvé.'
-    : `Hraje ${b.cap ? 'od jara 2007 nebo dřív' : 'od ' + seasonFrom(b.od)}${
-        b.gap ? ', s přestávkou' : ''}, letos ${b.n}. sezonu.`];
-  // The season cited is the most recent one at that level, so it has to say so
-  // -- "6. liga (podzim 2025)" reads as the only time they were there.
+  // Everything here is what psmf.cz's own records say, and they begin in jaro
+  // 2007 under whatever name the side had then. A club that renamed itself
+  // reads as a new team, and anything before 2007 -- a start in 1981, a title
+  // in the nineties -- is out of sight. So the paragraph says where its
+  // knowledge stops instead of passing a slug's first season off as a club's.
+  const said = [b.cap
+    ? `Hraje přinejmenším od jara 2007, odkud sahají záznamy psmf.cz${
+        b.gap ? ', s přestávkou' : ''}, letos nejméně ${b.n}. sezonu.`
+    : b.n === 1 ? 'V záznamech psmf.cz (od jara 2007) je pod tímto názvem letos poprvé.'
+    : `V záznamech psmf.cz (od jara 2007) je pod tímto názvem od ${seasonFrom(b.od)}${
+        b.gap ? ', s přestávkou' : ''}, letos ${b.n}. sezonu (počítáno jaro i podzim).`];
+  if (b.rn) said.push(`Začal ale rovnou ${b.rn >= 2 && b.rn <= 4 ? 've' : 'v'} ${b.rn}. lize, kde nováčci obvykle nezačínají, takže nejspíš dřív hrál pod jiným názvem.`);
+  if (b.ea) said.push(`Stejný název je v záznamech už od ${seasonFrom(b.ea)}, pak se na několik let ztratil.`);
   const when = c => c === NOW_SEASON ? 'letos' : 'naposledy ' + seasonName(c);
   // League first, place second: fourth in the 6th is a better season than third
-  // in the 7th, and the league is named so nobody has to take that on trust.
-  const fin = g => `${g[1]}. z ${g[2]} v ${g[0]}. lize (${seasonName(g[3])})`;
-  if (b.top) {
-    said.push(b.top[3] === b.bot[3] ? `Skončil ${fin(b.top)}.`
-      : `Nejvýš skončil ${fin(b.top)}, nejníž ${fin(b.bot)}.`);
+  // in the 7th. Worded as the league played, then the place in it, because
+  // "nejvýš skončil 11." read as nonsense to the people it was about.
+  const fin = g => `${seasonName(g[3])}, ${g[1]}. z ${g[2]}`;
+  if (b.ch) {
+    const comp = /^Vet /.test(t.div) ? 'Veteránskou ligu' : /^Super /.test(t.div)
+      ? 'Superveteránskou ligu' : /^Ultra /.test(t.div) ? 'Ultraveteránskou ligu'
+      : 'Hanspaulskou ligu';
+    said.push(b.ch[0] === 1 ? `Vyhrál 1. ligu, tedy celou ${comp} (${seasonName(b.ch[1])}).`
+      : `Vyhrál 1. ligu, tedy celou ${comp}, ${b.ch[0]}&times;, naposledy ${seasonName(b.ch[1])}.`);
+  }
+  if (b.top && b.ch) {
+    if (b.bot[0] > 1) said.push(`Nejníž hrál ${b.bot[0]}. ligu (${fin(b.bot)}).`);
+    if (b.won) said.push(`Skupinu nižší ligy vyhrál ${b.won[0] === 1 ? 'jednou'
+      : b.won[0] + '&times;, naposledy'} ${b.won[0] === 1 ? '(' + seasonName(b.won[1]) + ')'
+      : seasonName(b.won[1])}.`);
+  } else if (b.top) {
+    if (b.top[3] === b.bot[3]) said.push(`Hrál ${b.top[0]}. ligu (${fin(b.top)}).`);
+    else if (b.top[0] === b.bot[0]) said.push(
+      `Celou dobu ${b.top[0]}. liga, nejlépe ${b.top[1]}. z ${b.top[2]} (${seasonName(b.top[3])}).`);
+    else said.push(`Nejvýš hrál ${b.top[0]}. ligu (${fin(b.top)}), nejníž ${b.bot[0]}. ligu (${fin(b.bot)}).`);
     if (b.won) {
       said.push(b.won[0] === 1 ? `Skupinu vyhrál jednou (${seasonName(b.won[1])}).`
         : `Skupinu vyhrál ${b.won[0]}&times;, naposledy ${seasonName(b.won[1])}.`);
@@ -2034,8 +2078,10 @@ function bioLine(t) {
     // "7-G", "Vet 3-B", "Ultra 1-A" -- the tag carries no digits, so the first
     // number in the label is always the league.
     const m = /(\d+)/.exec(t.div);
-    const d = m ? b.pv - +m[1] : 0;
-    if (d) said.push(`Letos ${leagues(Math.abs(d))} ${d > 0 ? 'výš' : 'níž'} než loni.`);
+    const d = m ? b.pv[0] - +m[1] : 0;
+    const c = b.pv[1];
+    if (d) said.push(`Letos ${leagues(Math.abs(d))} ${d > 0 ? 'výš' : 'níž'} než na ${
+      c[0] === 'p' ? 'podzim' : 'jaře'} ${c.slice(1)}.`);
   }
   return `<p class="bio">${said.join(' ')}</p>`;
 }

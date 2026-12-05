@@ -415,6 +415,16 @@ extremes — 2-A to 8-L in one step — are a side re-entering at the bottom, or
 slug two different clubs have held. That last one is worth remembering, because
 the career model assumes one slug is one team.
 
+Everything it says is scoped to psmf.cz's records, which start in jaro 2007
+and know a club only by its current slug. A Facebook admin read "Hraje od jara
+2011" for TJ Bohemia Chips 1980, a club playing since 1981 and once champion,
+as nonsense, and he was right: they were "Bohemia Chips TJ A" in 2007. So the
+paragraph says "v záznamech psmf.cz … pod tímto názvem", a side whose first
+season is above the 8th league is said to have probably played under another
+name (AVE Cars, top of the 1st in its "first" season after Hoverla Žák), and
+first in the 1st league is a title of its own ("vyhrál 1. ligu, tedy celou …"),
+not one more group won. There is no older history anywhere on psmf.cz.
+
 Two more things it is careful about. A team already present in the oldest archived
 season has been here longer than can be said, so it reads "od jara 2007 nebo
 dřív" rather than naming a start it does not know. And the season cited beside a
