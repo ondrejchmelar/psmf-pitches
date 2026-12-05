@@ -399,6 +399,9 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .wc.mix, .wc.goals { color:var(--muted); background:repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--away) 10%, transparent) 6px 12px); }
 .wifoot { list-style:none; margin:10px 0 0; padding:0; font-size:13px; color:var(--muted); } .wifoot li { margin:4px 0; }
 .wifoot b { color:var(--ink); font-weight:600; }
+.wt { list-style:none; margin:2px 0 0; padding:0; } .wifoot > li:has(> .wt) { display:flex; gap:4px; } .wifoot > li > .wt { margin:0; }
+.wt .wt { margin:3px 0 3px 4px; padding-left:12px; border-left:2px solid var(--rule); } .wt li { margin:3px 0; }
+.wmany { font-style:italic; }
 @media (max-width:640px) { .wi { padding:12px; } .wig th, .wig td { padding:7px 4px; font-size:12.5px; } .wig .hx { display:none; } .wig tbody th { width:auto; } }
 .gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
 .gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }

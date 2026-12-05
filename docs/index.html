@@ -396,6 +396,9 @@ td a.tlink:hover { color:var(--accent); border-color:currentColor; }
 .wc.mix, .wc.goals { color:var(--muted); background:repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--away) 10%, transparent) 6px 12px); }
 .wifoot { list-style:none; margin:10px 0 0; padding:0; font-size:13px; color:var(--muted); } .wifoot li { margin:4px 0; }
 .wifoot b { color:var(--ink); font-weight:600; }
+.wt { list-style:none; margin:2px 0 0; padding:0; } .wifoot > li:has(> .wt) { display:flex; gap:4px; } .wifoot > li > .wt { margin:0; }
+.wt .wt { margin:3px 0 3px 4px; padding-left:12px; border-left:2px solid var(--rule); } .wt li { margin:3px 0; }
+.wmany { font-style:italic; }
 @media (max-width:640px) { .wi { padding:12px; } .wig th, .wig td { padding:7px 4px; font-size:12.5px; } .wig .hx { display:none; } .wig tbody th { width:auto; } }
 .gtleg { display:flex; gap:6px 18px; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; color:var(--muted); }
 .gtleg i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
@@ -1057,19 +1060,33 @@ function whatIf(t, g, left, pos) {
     }
   }
   const used = j ? [mj, j.j] : [mj];
+  // A footnote is a tree: a záleží outcome in it splits again on the next
+  // match that decides, until every line is settled or no single match can
+  // settle it ("rozhodne víc zápasů najednou").
+  const expand = (ks, usedNow, depth) => {
+    const sp = split(ks, usedNow);
+    if (!sp) return null;
+    if (!sp.byLabel) return {many: true};
+    const u = usedNow.concat(sp.j);
+    return {j: sp.j, br: branches(ks, sp).map(b => ({os: b.os, s: b.s,
+      kids: b.s.f.size > 1 && depth < 3 ? expand(b.s.ks, u, depth + 1) : null}))};
+  };
+  const keyOf = n => n.many ? '*' : n.j + ':' + n.br.map(b => b.os.join('') + b.s.key + (b.kids ? '[' + keyOf(b.kids) + ']' : '')).join(';');
   const notes = [], noteIdx = new Map(); let many = false;
+  const reg = n => { const k = keyOf(n); let i = noteIdx.get(k);
+    if (!i) { notes.push(n); i = notes.length; noteIdx.set(k, i); } return i; };
+  const MANY = '<span class="wmany">rozhodne víc zápasů najednou</span>';
+  // Always open: one result a line, the match that decides a záleží indented
+  // under it, so the whole way to a settled place reads top to bottom.
+  const render = n => n.many ? `<ul class="wt"><li>${MANY}</li></ul>` : `<ul class="wt">${n.br.map(b =>
+    `<li>${phrase(n.j, b.os)} → ${out(b.s)}${b.kids ? render(b.kids) : ''}</li>`).join('')}</ul>`;
   const cell = (ks, span) => {
     const s = summ(ks);
     let note = '';
     if (s.f.size > 1) {
-      const sp = split(ks, used);
-      if (sp && !sp.byLabel) { note = '<sup>*</sup>'; many = true; }
-      else if (sp) {
-        const txt = branches(ks, sp).map(b => `${phrase(sp.j, b.os)} → ${out(b.s)}`).join('; ');
-        let n = noteIdx.get(txt);
-        if (!n) { notes.push(txt); n = notes.length; noteIdx.set(txt, n); }
-        note = `<sup>${n}</sup>`;
-      }
+      const n = expand(ks, used, 0);
+      if (n && n.many) { note = '<sup>*</sup>'; many = true; }
+      else if (n) note = `<sup>${reg(n)}</sup>`;
     }
     return `<td${span > 1 ? ` colspan="${span}"` : ''} class="wc ${cls(s)}${sv(s)}"><b>${label(s)}${note}</b><span>${rng(s)}</span></td>`;
   };
@@ -1098,7 +1115,7 @@ function whatIf(t, g, left, pos) {
       <tbody>${body}</tbody></table>`;
   }
   return `<div class="wi">${head}<div class="wig">${grid}</div>${notes.length || many
-    ? `<ol class="wifoot">${notes.map((n, i) => `<li><sup>${i + 1}</sup> ${n}</li>`).join('')}${
+    ? `<ol class="wifoot">${notes.map(render).map((n, i) => `<li><sup>${i + 1}</sup> ${n}</li>`).join('')}${
       many ? '<li><sup>*</sup> rozhodne víc zápasů najednou</li>' : ''}</ol>` : ''}</div>`;
 }
 

@@ -193,7 +193,11 @@ With two rounds or fewer left, a "Co když…" grid sits above the table for the
 picked team, when it can still reach a zone: its own next result down the side,
 across the top the one other match that settles most of what is open, each
 cell the outcome and places. Where a third match still decides, the cell says
-"záleží" and a footnote names that match. Results of that match that lead to the same verdict are
+"záleží" and a footnote names that match. A záleží inside a footnote splits
+again on the next match that decides it, one result a line and the next match
+indented under it, always open, until every line is settled or no single match
+can settle it (three levels at most); chained footnote numbers and
+tap-to-open were mocked for Žlutý balet in 5-I and turned down for this. Results of that match that lead to the same verdict are
 one line, their places joined ("vyhraje nebo remizuje → bez postupu 3.–6."),
 identical footnotes share a number, neighbouring cells with the same settled
 verdict become one wide cell, and a cell no single match can settle carries a
