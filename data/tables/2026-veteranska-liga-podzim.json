@@ -46,6 +46,17 @@
   ],
   [
    5,
+   "santa-tranta-vet-a",
+   "11",
+   "6",
+   "0",
+   "5",
+   "47:59",
+   "12",
+   "Santa Tranta VET A"
+  ],
+  [
+   6,
    "restaurace-u-pecku-vet",
    "11",
    "5",
@@ -56,7 +67,7 @@
    "Restaurace U Pecků VET"
   ],
   [
-   6,
+   7,
    "mc-sarmat-vet",
    "11",
    "5",
@@ -65,17 +76,6 @@
    "42:35",
    "11",
    "MC Sarmat VET"
-  ],
-  [
-   7,
-   "santa-tranta-vet-a",
-   "10",
-   "5",
-   "0",
-   "5",
-   "40:55",
-   "10",
-   "Santa Tranta VET A"
   ],
   [
    8,
@@ -113,11 +113,11 @@
   [
    11,
    "inter-lotysak-vet-a",
-   "10",
+   "11",
    "2",
    "2",
-   "6",
-   "24:42",
+   "7",
+   "28:49",
    "6",
    "Inter Lotyšák VET A"
   ],
@@ -225,16 +225,27 @@
   [
    9,
    "ekonom-wt-vet",
-   "10",
+   "11",
    "4",
    "0",
-   "6",
-   "31:25",
+   "7",
+   "31:31",
    "8",
    "Ekonom WT VET"
   ],
   [
    10,
+   "kojots-united-vet",
+   "11",
+   "3",
+   "0",
+   "8",
+   "27:50",
+   "6",
+   "Kojots United VET"
+  ],
+  [
+   11,
    "po-utlumu-06",
    "10",
    "2",
@@ -245,7 +256,7 @@
    "Po Útlumu 06"
   ],
   [
-   11,
+   12,
    "klamovska-skvadra-vet-a",
    "10",
    "2",
@@ -254,17 +265,6 @@
    "24:43",
    "4",
    "Klamovská skvadra VET A"
-  ],
-  [
-   12,
-   "kojots-united-vet",
-   "10",
-   "2",
-   "0",
-   "8",
-   "21:50",
-   "4",
-   "Kojots United VET"
   ]
  ],
  "2-b": [
@@ -727,6 +727,17 @@
   ],
   [
    6,
+   "bechovice-vet",
+   "11",
+   "6",
+   "1",
+   "4",
+   "28:19",
+   "13",
+   "Běchovice VET"
+  ],
+  [
+   7,
    "real-prd-vet",
    "11",
    "6",
@@ -737,46 +748,35 @@
    "Real Prd VET"
   ],
   [
-   7,
-   "bechovice-vet",
-   "10",
-   "5",
-   "1",
-   "4",
-   "22:18",
+   8,
+   "atomovy-veverky-vet",
    "11",
-   "Běchovice VET"
+   "4",
+   "1",
+   "6",
+   "28:39",
+   "9",
+   "Atomový veverky VET"
   ],
   [
-   8,
+   9,
    "sananim-legends",
-   "10",
+   "11",
    "4",
    "0",
-   "6",
-   "28:36",
+   "7",
+   "29:42",
    "8",
    "Sananim Legends"
   ],
   [
-   9,
-   "atomovy-veverky-vet",
-   "10",
-   "3",
-   "1",
-   "6",
-   "25:37",
-   "7",
-   "Atomový veverky VET"
-  ],
-  [
    10,
    "bronx-kkk-vet-b",
-   "10",
+   "11",
    "2",
    "1",
-   "7",
-   "24:40",
+   "8",
+   "26:43",
    "5",
    "Bronx KKK VET B"
   ],
@@ -974,35 +974,35 @@
   [
    4,
    "santa-tranta-vet-b",
-   "9",
-   "5",
+   "10",
+   "6",
    "0",
    "4",
-   "28:35",
-   "10",
+   "34:35",
+   "12",
    "Santa Tranta VET B"
   ],
   [
    5,
-   "heart-attack",
-   "9",
-   "4",
+   "tatarsky-biftek-vet",
+   "10",
+   "5",
    "1",
    "4",
-   "26:18",
-   "9",
-   "Heart Attack"
+   "34:24",
+   "11",
+   "Tatarský biftek VET"
   ],
   [
    6,
-   "tatarsky-biftek-vet",
-   "9",
+   "heart-attack",
+   "10",
    "4",
    "1",
-   "4",
-   "28:24",
+   "5",
+   "26:24",
    "9",
-   "Tatarský biftek VET"
+   "Heart Attack"
   ],
   [
    7,
@@ -1051,11 +1051,11 @@
   [
    11,
    "alej-fk-vet-b",
-   "9",
+   "10",
    "1",
    "0",
-   "8",
-   "13:49",
+   "9",
+   "13:55",
    "2",
    "Alej FK VET B"
   ]
