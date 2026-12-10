@@ -154,7 +154,8 @@
      "opponent": "Gremio",
      "home": true,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -164,7 +165,8 @@
      "opponent": "Dromedarians Praha",
      "home": false,
      "score": "0:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -174,7 +176,8 @@
      "opponent": "Bandidoz",
      "home": true,
      "score": "3:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -184,7 +187,8 @@
      "opponent": "Zde je místo ...",
      "home": true,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -194,7 +198,8 @@
      "opponent": "Intertoto",
      "home": false,
      "score": "0:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -204,7 +209,8 @@
      "opponent": "Mestek 97 FC",
      "home": true,
      "score": "1:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -214,7 +220,8 @@
      "opponent": "Zavináč FC",
      "home": true,
      "score": "2:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -224,7 +231,8 @@
      "opponent": "Tohle není hokej?",
      "home": false,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -234,7 +242,8 @@
      "opponent": "Nulová šance",
      "home": true,
      "score": "8:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -244,7 +253,8 @@
      "opponent": "Orange Predators B",
      "home": false,
      "score": "7:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -254,7 +264,8 @@
      "opponent": "Kluci z Vršovic",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "bílá, černá"
@@ -638,6 +649,17 @@
    "name": "64! FC Kobylisy A",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "STER2",
+     "opponent": "Sváteční mančaft",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -745,17 +767,6 @@
      "home": true,
      "score": "2:2",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "STER2",
-     "opponent": "Sváteční mančaft",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -5997,6 +6008,17 @@
    "name": "Balbín FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "DEKAN",
+     "opponent": "Lachtánci 1.WC",
+     "home": false,
+     "score": "0:10",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:30",
@@ -6104,17 +6126,6 @@
      "home": true,
      "score": "1:1",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "DEKAN",
-     "opponent": "Lachtánci 1.WC",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -6528,7 +6539,8 @@
      "opponent": "Dromedarians Praha",
      "home": true,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -6538,7 +6550,8 @@
      "opponent": "Zde je místo ...",
      "home": true,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -6548,7 +6561,8 @@
      "opponent": "1.FP Praha",
      "home": false,
      "score": "3:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -6558,7 +6572,8 @@
      "opponent": "Intertoto",
      "home": true,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -6568,7 +6583,8 @@
      "opponent": "Mestek 97 FC",
      "home": false,
      "score": "6:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -6578,7 +6594,8 @@
      "opponent": "Orange Predators B",
      "home": true,
      "score": "5:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -6588,7 +6605,8 @@
      "opponent": "Tohle není hokej?",
      "home": true,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -6598,7 +6616,8 @@
      "opponent": "Nulová šance",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -6608,7 +6627,8 @@
      "opponent": "Kluci z Vršovic",
      "home": true,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -6618,7 +6638,8 @@
      "opponent": "Zavináč FC",
      "home": false,
      "score": "0:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -6628,7 +6649,8 @@
      "opponent": "Gremio",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "oranžová"
@@ -6903,6 +6925,17 @@
    "name": "Batalion 91 A",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "HOSTI",
+     "opponent": "Penál AFK",
+     "home": false,
+     "score": "3:6",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -7010,17 +7043,6 @@
      "home": true,
      "score": "5:0",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "HOSTI",
-     "opponent": "Penál AFK",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -8940,7 +8962,8 @@
      "opponent": "Lunochod 1.MFK A",
      "home": true,
      "score": "3:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -8950,7 +8973,8 @@
      "opponent": "J.R.Club B",
      "home": false,
      "score": "7:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -8960,7 +8984,8 @@
      "opponent": "Dynamo Žižkov",
      "home": true,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -8970,7 +8995,8 @@
      "opponent": "Hertha Hostivice",
      "home": false,
      "score": "3:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -8980,7 +9006,8 @@
      "opponent": "Warrior MAC B",
      "home": true,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -8990,7 +9017,8 @@
      "opponent": "Slavoj Houslice",
      "home": true,
      "score": "5:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -9000,7 +9028,8 @@
      "opponent": "DHL Brohemians",
      "home": false,
      "score": "0:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -9010,7 +9039,8 @@
      "opponent": "Modrý Svině A",
      "home": true,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -9020,7 +9050,8 @@
      "opponent": "Růžoví delfínci 97,2",
      "home": false,
      "score": "7:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -9030,7 +9061,8 @@
      "opponent": "Paprication",
      "home": true,
      "score": "2:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -9040,7 +9072,8 @@
      "opponent": "Matadores FC",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "oranžová, černá"
@@ -10887,6 +10920,17 @@
    "name": "Borussia Dortšpunt B",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "STER2",
+     "opponent": "Lesy mírného pásu",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "18:30",
@@ -10995,17 +11039,6 @@
      "score": "2:1",
      "official": true,
      "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "STER2",
-     "opponent": "Lesy mírného pásu",
-     "home": false,
-     "score": "",
-     "official": false,
-     "forfeit": false
     }
    ],
    "colours": "bílo-modro-žlutá, černá"
@@ -11017,6 +11050,17 @@
    "comp": "2026-hanspaulska-liga-podzim",
    "name": "Botič FC",
    "fixtures": [
+    {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "CESMI",
+     "opponent": "Favorit FC",
+     "home": true,
+     "score": "12:4",
+     "official": false,
+     "forfeit": false
+    },
     {
      "round": 10,
      "date": "St 25.11.26",
@@ -11126,17 +11170,6 @@
      "score": "0:6",
      "official": true,
      "forfeit": true
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "CESMI",
-     "opponent": "Favorit FC",
-     "home": true,
-     "score": "",
-     "official": false,
-     "forfeit": false
     }
    ],
    "colours": "zelená"
@@ -11155,7 +11188,7 @@
      "venue_code": "STER3",
      "opponent": "Trigonum Anale FC",
      "home": false,
-     "score": "",
+     "score": "13:3",
      "official": false,
      "forfeit": false
     },
@@ -11418,7 +11451,8 @@
      "opponent": "Youngsters FC A",
      "home": false,
      "score": "11:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -11428,7 +11462,8 @@
      "opponent": "Trops 1.SK",
      "home": false,
      "score": "4:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -11438,7 +11473,8 @@
      "opponent": "Sací komando Modřany",
      "home": true,
      "score": "9:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -11448,7 +11484,8 @@
      "opponent": "Hostivař AC",
      "home": false,
      "score": "6:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -11458,7 +11495,8 @@
      "opponent": "Hajduk Hůrka A",
      "home": true,
      "score": "7:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -11468,7 +11506,8 @@
      "opponent": "AT FK",
      "home": false,
      "score": "10:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -11478,7 +11517,8 @@
      "opponent": "Černý koně TMK",
      "home": true,
      "score": "3:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -11488,7 +11528,8 @@
      "opponent": "Defect Praha",
      "home": false,
      "score": "5:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -11498,7 +11539,8 @@
      "opponent": "UTS Vršovice",
      "home": true,
      "score": "2:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -11508,7 +11550,8 @@
      "opponent": "Rito Pls",
      "home": false,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -11518,7 +11561,8 @@
      "opponent": "Huňáč PK B",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "tmavě modrá, tyrkysová"
@@ -15413,7 +15457,8 @@
      "opponent": "AT FK",
      "home": true,
      "score": "4:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -15423,7 +15468,8 @@
      "opponent": "Youngsters FC A",
      "home": true,
      "score": "2:8",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -15433,7 +15479,8 @@
      "opponent": "Defect Praha",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -15443,7 +15490,8 @@
      "opponent": "UTS Vršovice",
      "home": true,
      "score": "1:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -15453,7 +15501,8 @@
      "opponent": "Rito Pls",
      "home": false,
      "score": "0:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -15463,7 +15512,8 @@
      "opponent": "Huňáč PK B",
      "home": true,
      "score": "4:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -15473,7 +15523,8 @@
      "opponent": "BP AC",
      "home": false,
      "score": "3:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -15483,7 +15534,8 @@
      "opponent": "Trops 1.SK",
      "home": true,
      "score": "3:10",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -15493,7 +15545,8 @@
      "opponent": "Sací komando Modřany",
      "home": false,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -15503,7 +15556,8 @@
      "opponent": "Hostivař AC",
      "home": true,
      "score": "4:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -15513,7 +15567,8 @@
      "opponent": "Hajduk Hůrka A",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "lososovo-černá"
@@ -17094,7 +17149,8 @@
      "opponent": "Ol´school Fellas BK",
      "home": true,
      "score": "2:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -17104,7 +17160,8 @@
      "opponent": "Nekopnem si FC",
      "home": false,
      "score": "0:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -17114,7 +17171,8 @@
      "opponent": "InBev Tigers",
      "home": true,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -17124,7 +17182,8 @@
      "opponent": "Kolíci",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -17134,7 +17193,8 @@
      "opponent": "Kipsta FC",
      "home": true,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -17144,7 +17204,8 @@
      "opponent": "Vo",
      "home": true,
      "score": "4:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -17154,7 +17215,8 @@
      "opponent": "Bába FC",
      "home": false,
      "score": "4:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -17164,7 +17226,8 @@
      "opponent": "Vojenské lesy B",
      "home": true,
      "score": "3:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -17174,7 +17237,8 @@
      "opponent": "Těsně vedle",
      "home": false,
      "score": "6:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -17184,7 +17248,8 @@
      "opponent": "Rapid Libeň",
      "home": true,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -17194,7 +17259,8 @@
      "opponent": "Pyjavíce FK",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "černo-žlutá"
@@ -17327,6 +17393,17 @@
    "name": "Cirkus Praha",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:15",
+     "venue_code": "ZABEH",
+     "opponent": "Pěstební dělníci A",
+     "home": true,
+     "score": "1:3",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:30",
@@ -17434,17 +17511,6 @@
      "home": false,
      "score": "5:1",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:15",
-     "venue_code": "ZABEH",
-     "opponent": "Pěstební dělníci A",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -17982,6 +18048,17 @@
    "name": "Credit Praha FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:30",
+     "venue_code": "ZAK",
+     "opponent": "Masáže FC",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:30",
@@ -18090,17 +18167,6 @@
      "score": "0:6",
      "official": true,
      "forfeit": true
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:30",
-     "venue_code": "ZAK",
-     "opponent": "Masáže FC",
-     "home": false,
-     "score": "",
-     "official": false,
-     "forfeit": false
     }
    ],
    "colours": "černá"
@@ -18512,7 +18578,7 @@
      "venue_code": "STER2",
      "opponent": "Pigs FC",
      "home": false,
-     "score": "",
+     "score": "2:5",
      "official": false,
      "forfeit": false
     },
@@ -21265,7 +21331,8 @@
      "opponent": "Matadores FC",
      "home": true,
      "score": "2:8",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -21275,7 +21342,8 @@
      "opponent": "Lunochod 1.MFK A",
      "home": false,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -21285,7 +21353,8 @@
      "opponent": "J.R.Club B",
      "home": true,
      "score": "7:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -21295,7 +21364,8 @@
      "opponent": "Dynamo Žižkov",
      "home": false,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -21305,7 +21375,8 @@
      "opponent": "Hertha Hostivice",
      "home": true,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -21315,7 +21386,8 @@
      "opponent": "Warrior MAC B",
      "home": false,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -21325,7 +21397,8 @@
      "opponent": "Blamáž FK",
      "home": true,
      "score": "0:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -21335,7 +21408,8 @@
      "opponent": "Slavoj Houslice",
      "home": true,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -21345,7 +21419,8 @@
      "opponent": "Modrý Svině A",
      "home": false,
      "score": "2:8",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -21355,7 +21430,8 @@
      "opponent": "Růžoví delfínci 97,2",
      "home": true,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -21365,7 +21441,8 @@
      "opponent": "Paprication",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "bílá, černá"
@@ -21646,7 +21723,7 @@
      "venue_code": "STER1",
      "opponent": "Union Zlonín",
      "home": true,
-     "score": "",
+     "score": "5:0",
      "official": false,
      "forfeit": false
     },
@@ -23339,7 +23416,8 @@
      "opponent": "Bandidoz",
      "home": false,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -23349,7 +23427,8 @@
      "opponent": "1.FP Praha",
      "home": true,
      "score": "0:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -23359,7 +23438,8 @@
      "opponent": "Intertoto",
      "home": false,
      "score": "1:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -23369,7 +23449,8 @@
      "opponent": "Mestek 97 FC",
      "home": true,
      "score": "2:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -23379,7 +23460,8 @@
      "opponent": "Orange Predators B",
      "home": false,
      "score": "4:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -23389,7 +23471,8 @@
      "opponent": "Zavináč FC",
      "home": true,
      "score": "5:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -23399,7 +23482,8 @@
      "opponent": "Nulová šance",
      "home": true,
      "score": "6:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -23409,7 +23493,8 @@
      "opponent": "Kluci z Vršovic",
      "home": false,
      "score": "0:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -23419,7 +23504,8 @@
      "opponent": "Gremio",
      "home": true,
      "score": "3:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -23429,7 +23515,8 @@
      "opponent": "Tohle není hokej?",
      "home": false,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -23439,7 +23526,8 @@
      "opponent": "Zde je místo ...",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "modro-žlutá"
@@ -24332,7 +24420,8 @@
      "opponent": "Kehar club VET",
      "home": false,
      "score": "4:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -24342,7 +24431,8 @@
      "opponent": "J.R.Club VET A",
      "home": true,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -24352,7 +24442,8 @@
      "opponent": "Galaksia Praha 23 VET",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -24362,7 +24453,8 @@
      "opponent": "Vojenské lesy VET",
      "home": true,
      "score": "2:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -24372,7 +24464,8 @@
      "opponent": "Horst 1.FC VET",
      "home": false,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -24382,7 +24475,8 @@
      "opponent": "Metro AFK VET",
      "home": true,
      "score": "8:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -24392,7 +24486,8 @@
      "opponent": "Ferax FC",
      "home": false,
      "score": "0:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -24402,7 +24497,8 @@
      "opponent": "Exact old boys",
      "home": true,
      "score": "7:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -24412,7 +24508,8 @@
      "opponent": "Pražská náplava A",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -24422,7 +24519,8 @@
      "opponent": "Bílý lev CF VET",
      "home": false,
      "score": "0:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -24432,7 +24530,8 @@
      "opponent": "Benda 1964 OFC VET",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "oranžová, zelená"
@@ -25739,7 +25838,7 @@
      "venue_code": "ARIT",
      "opponent": "PAPE Dejvice",
      "home": true,
-     "score": "",
+     "score": "3:5",
      "official": false,
      "forfeit": false
     },
@@ -26383,7 +26482,7 @@
      "venue_code": "ZAK",
      "opponent": "Úžas 1.FC A",
      "home": false,
-     "score": "",
+     "score": "3:2",
      "official": false,
      "forfeit": false
     },
@@ -27774,6 +27873,17 @@
    "name": "Executors United",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:00",
+     "venue_code": "ZABEH",
+     "opponent": "Pohoda FC B",
+     "home": false,
+     "score": "8:3",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "18:30",
@@ -27881,17 +27991,6 @@
      "home": true,
      "score": "1:4",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:00",
-     "venue_code": "ZABEH",
-     "opponent": "Pohoda FC B",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -28549,6 +28648,17 @@
    "name": "Favorit FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "CESMI",
+     "opponent": "Botič FC",
+     "home": false,
+     "score": "12:4",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:30",
@@ -28656,17 +28766,6 @@
      "home": false,
      "score": "2:6",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "CESMI",
-     "opponent": "Botič FC",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -31547,7 +31646,8 @@
      "opponent": "Ferax FC",
      "home": true,
      "score": "3:10",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -31557,7 +31657,8 @@
      "opponent": "Exact old boys",
      "home": false,
      "score": "2:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -31567,7 +31668,8 @@
      "opponent": "Dynamix",
      "home": true,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -31577,7 +31679,8 @@
      "opponent": "Bílý lev CF VET",
      "home": false,
      "score": "1:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -31587,7 +31690,8 @@
      "opponent": "Benda 1964 OFC VET",
      "home": true,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -31597,7 +31701,8 @@
      "opponent": "Kehar club VET",
      "home": false,
      "score": "1:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -31607,7 +31712,8 @@
      "opponent": "J.R.Club VET A",
      "home": true,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -31617,7 +31723,8 @@
      "opponent": "Pražská náplava A",
      "home": true,
      "score": "0:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -31627,7 +31734,8 @@
      "opponent": "Vojenské lesy VET",
      "home": false,
      "score": "2:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -31637,7 +31745,8 @@
      "opponent": "Horst 1.FC VET",
      "home": true,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -31647,7 +31756,8 @@
      "opponent": "Metro AFK VET",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "růžová, černá"
@@ -34364,7 +34474,8 @@
      "opponent": "1.FP Praha",
      "home": false,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -34374,7 +34485,8 @@
      "opponent": "Intertoto",
      "home": true,
      "score": "0:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -34384,7 +34496,8 @@
      "opponent": "Mestek 97 FC",
      "home": false,
      "score": "7:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -34394,7 +34507,8 @@
      "opponent": "Orange Predators B",
      "home": true,
      "score": "1:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -34404,7 +34518,8 @@
      "opponent": "Zavináč FC",
      "home": false,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -34414,7 +34529,8 @@
      "opponent": "Tohle není hokej?",
      "home": true,
      "score": "5:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -34424,7 +34540,8 @@
      "opponent": "Kluci z Vršovic",
      "home": true,
      "score": "0:6",
-     "official": false
+     "official": true,
+     "forfeit": true
     },
     {
      "round": 2,
@@ -34434,7 +34551,8 @@
      "opponent": "Zde je místo ...",
      "home": false,
      "score": "5:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -34444,7 +34562,8 @@
      "opponent": "Dromedarians Praha",
      "home": false,
      "score": "3:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -34454,7 +34573,8 @@
      "opponent": "Nulová šance",
      "home": false,
      "score": "7:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -34464,7 +34584,8 @@
      "opponent": "Bandidoz",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "modrá, fialová"
@@ -36027,6 +36148,17 @@
    "name": "Hany Bany TJ",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:15",
+     "venue_code": "LITVI",
+     "opponent": "Krutohlav United",
+     "home": false,
+     "score": "6:2",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "18:15",
@@ -36134,17 +36266,6 @@
      "home": true,
      "score": "1:4",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:15",
-     "venue_code": "LITVI",
-     "opponent": "Krutohlav United",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -37453,7 +37574,8 @@
      "opponent": "Dynamo Žižkov",
      "home": true,
      "score": "5:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -37463,7 +37585,8 @@
      "opponent": "Slavoj Houslice",
      "home": true,
      "score": "4:8",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -37473,7 +37596,8 @@
      "opponent": "Warrior MAC B",
      "home": false,
      "score": "0:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -37483,7 +37607,8 @@
      "opponent": "Blamáž FK",
      "home": true,
      "score": "3:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -37493,7 +37618,8 @@
      "opponent": "DHL Brohemians",
      "home": false,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -37503,7 +37629,8 @@
      "opponent": "Modrý Svině A",
      "home": true,
      "score": "5:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -37513,7 +37640,8 @@
      "opponent": "Růžoví delfínci 97,2",
      "home": false,
      "score": "3:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -37523,7 +37651,8 @@
      "opponent": "Paprication",
      "home": true,
      "score": "0:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -37533,7 +37662,8 @@
      "opponent": "Matadores FC",
      "home": false,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -37543,7 +37673,8 @@
      "opponent": "Lunochod 1.MFK A",
      "home": true,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -37553,7 +37684,8 @@
      "opponent": "J.R.Club B",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "růžová, bílá"
@@ -38210,6 +38342,17 @@
    "name": "Hlavonožci na niti FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:15",
+     "venue_code": "ZAK",
+     "opponent": "Zelení lenochodi FC",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:30",
@@ -38317,17 +38460,6 @@
      "home": true,
      "score": "1:3",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:15",
-     "venue_code": "ZAK",
-     "opponent": "Zelení lenochodi FC",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -38974,6 +39106,17 @@
    "name": "Horká cesta",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:30",
+     "venue_code": "LITVI",
+     "opponent": "Kbelské vosy B",
+     "home": false,
+     "score": "2:3",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "18:15",
@@ -39082,17 +39225,6 @@
      "score": "6:0",
      "official": true,
      "forfeit": true
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:30",
-     "venue_code": "LITVI",
-     "opponent": "Kbelské vosy B",
-     "home": false,
-     "score": "",
-     "official": false,
-     "forfeit": false
     }
    ],
    "colours": "černá"
@@ -39374,7 +39506,8 @@
      "opponent": "Pražská náplava A",
      "home": false,
      "score": "1:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -39384,7 +39517,8 @@
      "opponent": "Metro AFK VET",
      "home": false,
      "score": "2:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -39394,7 +39528,8 @@
      "opponent": "Ferax FC",
      "home": true,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -39404,7 +39539,8 @@
      "opponent": "Exact old boys",
      "home": false,
      "score": "6:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -39414,7 +39550,8 @@
      "opponent": "Dynamix",
      "home": true,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -39424,7 +39561,8 @@
      "opponent": "Bílý lev CF VET",
      "home": false,
      "score": "4:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -39434,7 +39572,8 @@
      "opponent": "Benda 1964 OFC VET",
      "home": true,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -39444,7 +39583,8 @@
      "opponent": "Kehar club VET",
      "home": false,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -39454,7 +39594,8 @@
      "opponent": "J.R.Club VET A",
      "home": true,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -39464,7 +39605,8 @@
      "opponent": "Galaksia Praha 23 VET",
      "home": false,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -39474,7 +39616,8 @@
      "opponent": "Vojenské lesy VET",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "červená, černá"
@@ -39745,7 +39888,8 @@
      "opponent": "UTS Vršovice",
      "home": false,
      "score": "1:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -39755,7 +39899,8 @@
      "opponent": "Rito Pls",
      "home": true,
      "score": "6:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -39765,7 +39910,8 @@
      "opponent": "Huňáč PK B",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -39775,7 +39921,8 @@
      "opponent": "BP AC",
      "home": true,
      "score": "6:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -39785,7 +39932,8 @@
      "opponent": "Trops 1.SK",
      "home": false,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -39795,7 +39943,8 @@
      "opponent": "Sací komando Modřany",
      "home": true,
      "score": "2:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -39805,7 +39954,8 @@
      "opponent": "Youngsters FC A",
      "home": false,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -39815,7 +39965,8 @@
      "opponent": "Hajduk Hůrka A",
      "home": false,
      "score": "1:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -39825,7 +39976,8 @@
      "opponent": "AT FK",
      "home": true,
      "score": "1:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -39835,7 +39987,8 @@
      "opponent": "Černý koně TMK",
      "home": false,
      "score": "4:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -39845,7 +39998,8 @@
      "opponent": "Defect Praha",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "červeno-černá"
@@ -40509,7 +40663,8 @@
      "opponent": "Trops 1.SK",
      "home": true,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -40519,7 +40674,8 @@
      "opponent": "Sací komando Modřany",
      "home": false,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -40529,7 +40685,8 @@
      "opponent": "Hostivař AC",
      "home": true,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -40539,7 +40696,8 @@
      "opponent": "Hajduk Hůrka A",
      "home": false,
      "score": "2:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -40549,7 +40707,8 @@
      "opponent": "AT FK",
      "home": true,
      "score": "1:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -40559,7 +40718,8 @@
      "opponent": "Černý koně TMK",
      "home": false,
      "score": "4:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -40569,7 +40729,8 @@
      "opponent": "Defect Praha",
      "home": true,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -40579,7 +40740,8 @@
      "opponent": "UTS Vršovice",
      "home": false,
      "score": "4:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -40589,7 +40751,8 @@
      "opponent": "Rito Pls",
      "home": true,
      "score": "6:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -40599,7 +40762,8 @@
      "opponent": "Youngsters FC A",
      "home": true,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -40609,7 +40773,8 @@
      "opponent": "BP AC",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "modro-bílá"
@@ -40742,6 +40907,17 @@
    "name": "Hustá pěna FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "DEKAN",
+     "opponent": "Vošach gang-bang",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -40849,17 +41025,6 @@
      "home": true,
      "score": "2:2",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "DEKAN",
-     "opponent": "Vošach gang-bang",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -41373,7 +41538,8 @@
      "opponent": "Kolíci",
      "home": false,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -41383,7 +41549,8 @@
      "opponent": "Kipsta FC",
      "home": true,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -41393,7 +41560,8 @@
      "opponent": "Chrontodont ARV",
      "home": false,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -41403,7 +41571,8 @@
      "opponent": "Vojenské lesy B",
      "home": false,
      "score": "7:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -41413,7 +41582,8 @@
      "opponent": "Rapid Libeň",
      "home": false,
      "score": "5:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -41423,7 +41593,8 @@
      "opponent": "Pyjavíce FK",
      "home": true,
      "score": "4:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -41433,7 +41604,8 @@
      "opponent": "Ol´school Fellas BK",
      "home": false,
      "score": "3:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -41443,7 +41615,8 @@
      "opponent": "Těsně vedle",
      "home": true,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -41453,7 +41626,8 @@
      "opponent": "Bába FC",
      "home": true,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -41463,7 +41637,8 @@
      "opponent": "Nekopnem si FC",
      "home": true,
      "score": "8:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -41473,7 +41648,8 @@
      "opponent": "Vo",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "černá"
@@ -42119,6 +42295,17 @@
    "name": "Inter Ještě Jedno",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "STER1",
+     "opponent": "Juventus Pivus",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:30",
@@ -42226,17 +42413,6 @@
      "home": false,
      "score": "1:3",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "STER1",
-     "opponent": "Juventus Pivus",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -43156,6 +43332,17 @@
    "name": "IQ Landia",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "STER1",
+     "opponent": "VSK MFF UK Praha A",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "18:15",
@@ -43263,17 +43450,6 @@
      "home": true,
      "score": "7:6",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "STER1",
-     "opponent": "VSK MFF UK Praha A",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -44855,7 +45031,8 @@
      "opponent": "Warrior MAC B",
      "home": false,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -44865,7 +45042,8 @@
      "opponent": "Blamáž FK",
      "home": true,
      "score": "7:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -44875,7 +45053,8 @@
      "opponent": "DHL Brohemians",
      "home": false,
      "score": "7:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -44885,7 +45064,8 @@
      "opponent": "Modrý Svině A",
      "home": true,
      "score": "6:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -44895,7 +45075,8 @@
      "opponent": "Růžoví delfínci 97,2",
      "home": false,
      "score": "7:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -44905,7 +45086,8 @@
      "opponent": "Paprication",
      "home": true,
      "score": "1:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -44915,7 +45097,8 @@
      "opponent": "Matadores FC",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -44925,7 +45108,8 @@
      "opponent": "Lunochod 1.MFK A",
      "home": true,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -44935,7 +45119,8 @@
      "opponent": "Slavoj Houslice",
      "home": false,
      "score": "4:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -44945,7 +45130,8 @@
      "opponent": "Dynamo Žižkov",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -44955,7 +45141,8 @@
      "opponent": "Hertha Hostivice",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "světle modrá"
@@ -44975,7 +45162,8 @@
      "opponent": "Exact old boys",
      "home": true,
      "score": "8:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -44985,7 +45173,8 @@
      "opponent": "Dynamix",
      "home": false,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -44995,7 +45184,8 @@
      "opponent": "Bílý lev CF VET",
      "home": true,
      "score": "4:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -45005,7 +45195,8 @@
      "opponent": "Benda 1964 OFC VET",
      "home": false,
      "score": "4:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -45015,7 +45206,8 @@
      "opponent": "Kehar club VET",
      "home": true,
      "score": "3:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -45025,7 +45217,8 @@
      "opponent": "Pražská náplava A",
      "home": true,
      "score": "0:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -45035,7 +45228,8 @@
      "opponent": "Galaksia Praha 23 VET",
      "home": false,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -45045,7 +45239,8 @@
      "opponent": "Vojenské lesy VET",
      "home": true,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -45055,7 +45250,8 @@
      "opponent": "Horst 1.FC VET",
      "home": false,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -45065,7 +45261,8 @@
      "opponent": "Metro AFK VET",
      "home": true,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -45075,7 +45272,8 @@
      "opponent": "Ferax FC",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "modro-černá, žlutá"
@@ -45612,6 +45810,17 @@
    "name": "Juventus Pivus",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "STER1",
+     "opponent": "Inter Ještě Jedno",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "18:15",
@@ -45719,17 +45928,6 @@
      "home": true,
      "score": "3:6",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "STER1",
-     "opponent": "Inter Ještě Jedno",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -46638,6 +46836,17 @@
    "name": "Kbelské vosy B",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:30",
+     "venue_code": "LITVI",
+     "opponent": "Horká cesta",
+     "home": true,
+     "score": "2:3",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:30",
@@ -46745,17 +46954,6 @@
      "home": false,
      "score": "7:6",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:30",
-     "venue_code": "LITVI",
-     "opponent": "Horká cesta",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -46907,7 +47105,8 @@
      "opponent": "Dynamix",
      "home": true,
      "score": "4:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -46917,7 +47116,8 @@
      "opponent": "Bílý lev CF VET",
      "home": false,
      "score": "1:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -46927,7 +47127,8 @@
      "opponent": "Benda 1964 OFC VET",
      "home": true,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -46937,7 +47138,8 @@
      "opponent": "Pražská náplava A",
      "home": true,
      "score": "4:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -46947,7 +47149,8 @@
      "opponent": "J.R.Club VET A",
      "home": false,
      "score": "3:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -46957,7 +47160,8 @@
      "opponent": "Galaksia Praha 23 VET",
      "home": true,
      "score": "1:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -46967,7 +47171,8 @@
      "opponent": "Vojenské lesy VET",
      "home": false,
      "score": "4:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -46977,7 +47182,8 @@
      "opponent": "Horst 1.FC VET",
      "home": true,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -46987,7 +47193,8 @@
      "opponent": "Metro AFK VET",
      "home": false,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -46997,7 +47204,8 @@
      "opponent": "Ferax FC",
      "home": true,
      "score": "4:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -47007,7 +47215,8 @@
      "opponent": "Exact old boys",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "žlutá, modrá"
@@ -47802,7 +48011,8 @@
      "opponent": "Nekopnem si FC",
      "home": true,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -47812,7 +48022,8 @@
      "opponent": "InBev Tigers",
      "home": false,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -47822,7 +48033,8 @@
      "opponent": "Kolíci",
      "home": true,
      "score": "0:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -47832,7 +48044,8 @@
      "opponent": "Vo",
      "home": true,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -47842,7 +48055,8 @@
      "opponent": "Chrontodont ARV",
      "home": false,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -47852,7 +48066,8 @@
      "opponent": "Bába FC",
      "home": true,
      "score": "0:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -47862,7 +48077,8 @@
      "opponent": "Vojenské lesy B",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -47872,7 +48088,8 @@
      "opponent": "Těsně vedle",
      "home": true,
      "score": "1:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -47882,7 +48099,8 @@
      "opponent": "Rapid Libeň",
      "home": false,
      "score": "1:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -47892,7 +48110,8 @@
      "opponent": "Pyjavíce FK",
      "home": true,
      "score": "0:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -47902,7 +48121,8 @@
      "opponent": "Ol´school Fellas BK",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "červená, černá"
@@ -49679,7 +49899,8 @@
      "opponent": "Intertoto",
      "home": false,
      "score": "4:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -49689,7 +49910,8 @@
      "opponent": "Mestek 97 FC",
      "home": true,
      "score": "3:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -49699,7 +49921,8 @@
      "opponent": "Orange Predators B",
      "home": false,
      "score": "5:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -49709,7 +49932,8 @@
      "opponent": "Zavináč FC",
      "home": true,
      "score": "6:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -49719,7 +49943,8 @@
      "opponent": "Tohle není hokej?",
      "home": false,
      "score": "8:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -49729,7 +49954,8 @@
      "opponent": "Nulová šance",
      "home": true,
      "score": "6:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -49739,7 +49965,8 @@
      "opponent": "Zde je místo ...",
      "home": false,
      "score": "2:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -49749,7 +49976,8 @@
      "opponent": "Gremio",
      "home": false,
      "score": "0:6",
-     "official": false
+     "official": true,
+     "forfeit": true
     },
     {
      "round": 2,
@@ -49759,7 +49987,8 @@
      "opponent": "Dromedarians Praha",
      "home": true,
      "score": "0:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -49769,7 +49998,8 @@
      "opponent": "Bandidoz",
      "home": false,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -49779,7 +50009,8 @@
      "opponent": "1.FP Praha",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "bílá"
@@ -50181,7 +50412,8 @@
      "opponent": "InBev Tigers",
      "home": true,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -50191,7 +50423,8 @@
      "opponent": "Vo",
      "home": true,
      "score": "8:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -50201,7 +50434,8 @@
      "opponent": "Kipsta FC",
      "home": false,
      "score": "0:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -50211,7 +50445,8 @@
      "opponent": "Chrontodont ARV",
      "home": true,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -50221,7 +50456,8 @@
      "opponent": "Bába FC",
      "home": false,
      "score": "4:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -50231,7 +50467,8 @@
      "opponent": "Vojenské lesy B",
      "home": true,
      "score": "4:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -50241,7 +50478,8 @@
      "opponent": "Těsně vedle",
      "home": false,
      "score": "4:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -50251,7 +50489,8 @@
      "opponent": "Rapid Libeň",
      "home": true,
      "score": "2:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -50261,7 +50500,8 @@
      "opponent": "Pyjavíce FK",
      "home": false,
      "score": "9:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -50271,7 +50511,8 @@
      "opponent": "Ol´school Fellas BK",
      "home": true,
      "score": "2:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -50281,7 +50522,8 @@
      "opponent": "Nekopnem si FC",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "červená"
@@ -51834,6 +52076,17 @@
    "name": "Krutohlav United",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:15",
+     "venue_code": "LITVI",
+     "opponent": "Hany Bany TJ",
+     "home": true,
+     "score": "6:2",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "18:30",
@@ -51942,17 +52195,6 @@
      "score": "3:6",
      "official": true,
      "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:15",
-     "venue_code": "LITVI",
-     "opponent": "Hany Bany TJ",
-     "home": true,
-     "score": "",
-     "official": false,
-     "forfeit": false
     }
    ],
    "colours": "bílá, černá"
@@ -51964,6 +52206,17 @@
    "comp": "2026-hanspaulska-liga-podzim",
    "name": "K.T.S. FC",
    "fixtures": [
+    {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "HOSTI",
+     "opponent": "Vibromax 1985",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
     {
      "round": 10,
      "date": "St 25.11.26",
@@ -52072,17 +52325,6 @@
      "home": true,
      "score": "3:8",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "HOSTI",
-     "opponent": "Vibromax 1985",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -53373,6 +53615,17 @@
    "name": "Lachtánci 1.WC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "DEKAN",
+     "opponent": "Balbín FC",
+     "home": true,
+     "score": "0:10",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "18:30",
@@ -53481,17 +53734,6 @@
      "score": "6:0",
      "official": true,
      "forfeit": true
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "DEKAN",
-     "opponent": "Balbín FC",
-     "home": true,
-     "score": "",
-     "official": false,
-     "forfeit": false
     }
    ],
    "colours": "černo-bílá"
@@ -55174,6 +55416,17 @@
    "name": "Lesy mírného pásu",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "STER2",
+     "opponent": "Borussia Dortšpunt B",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:00",
@@ -55281,17 +55534,6 @@
      "home": false,
      "score": "1:1",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "STER2",
-     "opponent": "Borussia Dortšpunt B",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -57206,6 +57448,17 @@
    "name": "Lucián FC B",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "BECH",
+     "opponent": "Ukradený širáci",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:15",
@@ -57313,17 +57566,6 @@
      "home": false,
      "score": "2:2",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "BECH",
-     "opponent": "Ukradený širáci",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -57606,7 +57848,8 @@
      "opponent": "Blamáž FK",
      "home": false,
      "score": "3:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -57616,7 +57859,8 @@
      "opponent": "DHL Brohemians",
      "home": true,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -57626,7 +57870,8 @@
      "opponent": "Modrý Svině A",
      "home": false,
      "score": "1:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -57636,7 +57881,8 @@
      "opponent": "Růžoví delfínci 97,2",
      "home": true,
      "score": "15:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -57646,7 +57892,8 @@
      "opponent": "Paprication",
      "home": false,
      "score": "0:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -57656,7 +57903,8 @@
      "opponent": "Matadores FC",
      "home": true,
      "score": "6:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -57666,7 +57914,8 @@
      "opponent": "Slavoj Houslice",
      "home": false,
      "score": "3:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -57676,7 +57925,8 @@
      "opponent": "J.R.Club B",
      "home": false,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -57686,7 +57936,8 @@
      "opponent": "Dynamo Žižkov",
      "home": true,
      "score": "6:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -57696,7 +57947,8 @@
      "opponent": "Hertha Hostivice",
      "home": false,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -57706,7 +57958,8 @@
      "opponent": "Warrior MAC B",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "bílá"
@@ -58756,6 +59009,17 @@
    "name": "Masáže FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:30",
+     "venue_code": "ZAK",
+     "opponent": "Credit Praha FC",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -58863,17 +59127,6 @@
      "home": false,
      "score": "2:2",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:30",
-     "venue_code": "ZAK",
-     "opponent": "Credit Praha FC",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -60426,6 +60679,17 @@
    "name": "Medvídkova tlapička",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "CESMI",
+     "opponent": "Polární záře",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:45",
@@ -60533,17 +60797,6 @@
      "home": true,
      "score": "17:0",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "CESMI",
-     "opponent": "Polární záře",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -60688,6 +60941,17 @@
    "name": "Mensa AC A",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:00",
+     "venue_code": "ARIT",
+     "opponent": "Nanosekundy",
+     "home": false,
+     "score": "2:8",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:00",
@@ -60795,17 +61059,6 @@
      "home": true,
      "score": "1:4",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:00",
-     "venue_code": "ARIT",
-     "opponent": "Nanosekundy",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -61197,7 +61450,8 @@
      "opponent": "Nulová šance",
      "home": true,
      "score": "5:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -61207,7 +61461,8 @@
      "opponent": "Kluci z Vršovic",
      "home": false,
      "score": "3:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -61217,7 +61472,8 @@
      "opponent": "Gremio",
      "home": true,
      "score": "7:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -61227,7 +61483,8 @@
      "opponent": "Dromedarians Praha",
      "home": false,
      "score": "2:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -61237,7 +61494,8 @@
      "opponent": "Bandidoz",
      "home": true,
      "score": "6:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -61247,7 +61505,8 @@
      "opponent": "1.FP Praha",
      "home": false,
      "score": "1:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -61257,7 +61516,8 @@
      "opponent": "Intertoto",
      "home": true,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -61267,7 +61527,8 @@
      "opponent": "Zde je místo ...",
      "home": true,
      "score": "4:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -61277,7 +61538,8 @@
      "opponent": "Orange Predators B",
      "home": false,
      "score": "4:8",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -61287,7 +61549,8 @@
      "opponent": "Zavináč FC",
      "home": true,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -61297,7 +61560,8 @@
      "opponent": "Tohle není hokej?",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "žluto-zelená"
@@ -61688,7 +61952,8 @@
      "opponent": "Horst 1.FC VET",
      "home": true,
      "score": "2:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -61698,7 +61963,8 @@
      "opponent": "Pražská náplava A",
      "home": false,
      "score": "6:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 10,
@@ -61708,7 +61974,8 @@
      "opponent": "Vojenské lesy VET",
      "home": false,
      "score": "6:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -61718,7 +61985,8 @@
      "opponent": "Ferax FC",
      "home": false,
      "score": "6:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -61728,7 +61996,8 @@
      "opponent": "Exact old boys",
      "home": true,
      "score": "1:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -61738,7 +62007,8 @@
      "opponent": "Dynamix",
      "home": false,
      "score": "8:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -61748,7 +62018,8 @@
      "opponent": "Bílý lev CF VET",
      "home": true,
      "score": "1:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -61758,7 +62029,8 @@
      "opponent": "Benda 1964 OFC VET",
      "home": false,
      "score": "5:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -61768,7 +62040,8 @@
      "opponent": "Kehar club VET",
      "home": true,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -61778,7 +62051,8 @@
      "opponent": "J.R.Club VET A",
      "home": false,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -61788,7 +62062,8 @@
      "opponent": "Galaksia Praha 23 VET",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "černo-modrá, červeno-černá"
@@ -62702,7 +62977,7 @@
      "venue_code": "CESMI",
      "opponent": "Uragan",
      "home": false,
-     "score": "",
+     "score": "13:2",
      "official": false,
      "forfeit": false
     },
@@ -64405,7 +64680,7 @@
      "venue_code": "BECH",
      "opponent": "Speciál Bráník A",
      "home": false,
-     "score": "",
+     "score": "6:7",
      "official": false,
      "forfeit": false
     },
@@ -64661,6 +64936,17 @@
    "name": "Nanosekundy",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:00",
+     "venue_code": "ARIT",
+     "opponent": "Mensa AC A",
+     "home": true,
+     "score": "2:8",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:15",
@@ -64768,17 +65054,6 @@
      "home": false,
      "score": "2:1",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:00",
-     "venue_code": "ARIT",
-     "opponent": "Mensa AC A",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -67266,7 +67541,8 @@
      "opponent": "Mestek 97 FC",
      "home": false,
      "score": "5:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -67276,7 +67552,8 @@
      "opponent": "Orange Predators B",
      "home": true,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -67286,7 +67563,8 @@
      "opponent": "Zavináč FC",
      "home": false,
      "score": "8:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -67296,7 +67574,8 @@
      "opponent": "Tohle není hokej?",
      "home": true,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -67306,7 +67585,8 @@
      "opponent": "Zde je místo ...",
      "home": false,
      "score": "4:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -67316,7 +67596,8 @@
      "opponent": "Kluci z Vršovic",
      "home": false,
      "score": "6:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -67326,7 +67607,8 @@
      "opponent": "Dromedarians Praha",
      "home": false,
      "score": "6:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -67336,7 +67618,8 @@
      "opponent": "Bandidoz",
      "home": true,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -67346,7 +67629,8 @@
      "opponent": "1.FP Praha",
      "home": false,
      "score": "8:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -67356,7 +67640,8 @@
      "opponent": "Gremio",
      "home": true,
      "score": "7:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -67366,7 +67651,8 @@
      "opponent": "Intertoto",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "bílo-zelená, zelená"
@@ -68123,6 +68409,17 @@
    "name": "Olexton FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "STER3",
+     "opponent": "XXX",
+     "home": true,
+     "score": "3:6",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -68231,17 +68528,6 @@
      "score": "0:6",
      "official": true,
      "forfeit": true
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "STER3",
-     "opponent": "XXX",
-     "home": true,
-     "score": "",
-     "official": false,
-     "forfeit": false
     }
    ],
    "colours": "bílá, červená"
@@ -68916,7 +69202,8 @@
      "opponent": "Tohle není hokej?",
      "home": true,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -68926,7 +69213,8 @@
      "opponent": "Nulová šance",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -68936,7 +69224,8 @@
      "opponent": "Kluci z Vršovic",
      "home": true,
      "score": "5:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -68946,7 +69235,8 @@
      "opponent": "Gremio",
      "home": false,
      "score": "1:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -68956,7 +69246,8 @@
      "opponent": "Dromedarians Praha",
      "home": true,
      "score": "4:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -68966,7 +69257,8 @@
      "opponent": "Bandidoz",
      "home": false,
      "score": "5:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -68976,7 +69268,8 @@
      "opponent": "Intertoto",
      "home": false,
      "score": "2:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -68986,7 +69279,8 @@
      "opponent": "Mestek 97 FC",
      "home": true,
      "score": "4:8",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -68996,7 +69290,8 @@
      "opponent": "Zde je místo ...",
      "home": true,
      "score": "2:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -69006,7 +69301,8 @@
      "opponent": "1.FP Praha",
      "home": true,
      "score": "7:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -69016,7 +69312,8 @@
      "opponent": "Zavináč FC",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "oranžová, modrá"
@@ -70323,7 +70620,7 @@
      "venue_code": "ARIT",
      "opponent": "Educasoft",
      "home": false,
-     "score": "",
+     "score": "3:5",
      "official": false,
      "forfeit": false
     },
@@ -70455,7 +70752,8 @@
      "opponent": "Modrý Svině A",
      "home": false,
      "score": "1:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -70465,7 +70763,8 @@
      "opponent": "Růžoví delfínci 97,2",
      "home": true,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -70475,7 +70774,8 @@
      "opponent": "Slavoj Houslice",
      "home": false,
      "score": "5:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -70485,7 +70785,8 @@
      "opponent": "Matadores FC",
      "home": false,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -70495,7 +70796,8 @@
      "opponent": "Lunochod 1.MFK A",
      "home": true,
      "score": "0:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -70505,7 +70807,8 @@
      "opponent": "J.R.Club B",
      "home": false,
      "score": "1:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -70515,7 +70818,8 @@
      "opponent": "Dynamo Žižkov",
      "home": true,
      "score": "4:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -70525,7 +70829,8 @@
      "opponent": "Hertha Hostivice",
      "home": false,
      "score": "0:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -70535,7 +70840,8 @@
      "opponent": "Warrior MAC B",
      "home": true,
      "score": "8:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -70545,7 +70851,8 @@
      "opponent": "Blamáž FK",
      "home": false,
      "score": "2:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -70555,7 +70862,8 @@
      "opponent": "DHL Brohemians",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "černo-červená"
@@ -71856,6 +72164,17 @@
    "name": "Penál AFK",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "HOSTI",
+     "opponent": "Batalion 91 A",
+     "home": true,
+     "score": "3:6",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -71964,17 +72283,6 @@
      "score": "0:6",
      "official": true,
      "forfeit": true
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "HOSTI",
-     "opponent": "Batalion 91 A",
-     "home": true,
-     "score": "",
-     "official": false,
-     "forfeit": false
     }
    ],
    "colours": "bílo-zelená, modrá"
@@ -72358,6 +72666,17 @@
    "name": "Pěstební dělníci A",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:15",
+     "venue_code": "ZABEH",
+     "opponent": "Cirkus Praha",
+     "home": false,
+     "score": "1:3",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -72465,17 +72784,6 @@
      "home": true,
      "score": "2:2",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:15",
-     "venue_code": "ZABEH",
-     "opponent": "Cirkus Praha",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -74067,7 +74375,7 @@
      "venue_code": "STER2",
      "opponent": "Czech line",
      "home": true,
-     "score": "",
+     "score": "2:5",
      "official": false,
      "forfeit": false
     },
@@ -74847,6 +75155,17 @@
    "name": "Pivovar Moucha FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:30",
+     "venue_code": "HANSP",
+     "opponent": "Yamato Day 22",
+     "home": true,
+     "score": "1:2",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -74954,17 +75273,6 @@
      "home": false,
      "score": "1:4",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:30",
-     "venue_code": "HANSP",
-     "opponent": "Yamato Day 22",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -75486,7 +75794,7 @@
      "venue_code": "ZABEH",
      "opponent": "Pohoda FC A",
      "home": true,
-     "score": "",
+     "score": "0:6",
      "official": false,
      "forfeit": false
     },
@@ -75988,7 +76296,7 @@
      "venue_code": "ZABEH",
      "opponent": "Pneuservis-Bartoušek",
      "home": false,
-     "score": "",
+     "score": "0:6",
      "official": false,
      "forfeit": false
     },
@@ -76113,6 +76421,17 @@
    "name": "Pohoda FC B",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:00",
+     "venue_code": "ZABEH",
+     "opponent": "Executors United",
+     "home": true,
+     "score": "8:3",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -76220,17 +76539,6 @@
      "home": false,
      "score": "1:4",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:00",
-     "venue_code": "ZABEH",
-     "opponent": "Executors United",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -76375,6 +76683,17 @@
    "name": "Polární záře",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "CESMI",
+     "opponent": "Medvídkova tlapička",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "18:00",
@@ -76482,17 +76801,6 @@
      "home": false,
      "score": "1:5",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "CESMI",
-     "opponent": "Medvídkova tlapička",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -79997,7 +80305,8 @@
      "opponent": "Horst 1.FC VET",
      "home": true,
      "score": "1:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -80007,7 +80316,8 @@
      "opponent": "Benda 1964 OFC VET",
      "home": false,
      "score": "4:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -80017,7 +80327,8 @@
      "opponent": "Metro AFK VET",
      "home": true,
      "score": "6:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -80027,7 +80338,8 @@
      "opponent": "Kehar club VET",
      "home": false,
      "score": "4:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -80037,7 +80349,8 @@
      "opponent": "Ferax FC",
      "home": true,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -80047,7 +80360,8 @@
      "opponent": "J.R.Club VET A",
      "home": false,
      "score": "0:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -80057,7 +80371,8 @@
      "opponent": "Exact old boys",
      "home": true,
      "score": "6:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -80067,7 +80382,8 @@
      "opponent": "Galaksia Praha 23 VET",
      "home": false,
      "score": "0:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -80077,7 +80393,8 @@
      "opponent": "Dynamix",
      "home": true,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -80087,7 +80404,8 @@
      "opponent": "Vojenské lesy VET",
      "home": false,
      "score": "2:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -80097,7 +80415,8 @@
      "opponent": "Bílý lev CF VET",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "šedo-bílá, černá"
@@ -81256,6 +81575,17 @@
    "name": "Princ Praha FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "BECH",
+     "opponent": "Santovi Sobi",
+     "home": false,
+     "score": "7:3",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -81363,17 +81693,6 @@
      "home": true,
      "score": "2:6",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "BECH",
-     "opponent": "Santovi Sobi",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -82311,7 +82630,8 @@
      "opponent": "Bába FC",
      "home": false,
      "score": "4:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -82321,7 +82641,8 @@
      "opponent": "Vojenské lesy B",
      "home": true,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -82331,7 +82652,8 @@
      "opponent": "Těsně vedle",
      "home": false,
      "score": "0:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -82341,7 +82663,8 @@
      "opponent": "Rapid Libeň",
      "home": true,
      "score": "5:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -82351,7 +82674,8 @@
      "opponent": "Vo",
      "home": false,
      "score": "1:11",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -82361,7 +82685,8 @@
      "opponent": "Ol´school Fellas BK",
      "home": false,
      "score": "4:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -82371,7 +82696,8 @@
      "opponent": "Nekopnem si FC",
      "home": true,
      "score": "3:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -82381,7 +82707,8 @@
      "opponent": "InBev Tigers",
      "home": false,
      "score": "4:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -82391,7 +82718,8 @@
      "opponent": "Kolíci",
      "home": true,
      "score": "9:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -82401,7 +82729,8 @@
      "opponent": "Kipsta FC",
      "home": false,
      "score": "0:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -82411,7 +82740,8 @@
      "opponent": "Chrontodont ARV",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "červená"
@@ -83325,7 +83655,7 @@
      "venue_code": "HOSTI",
      "opponent": "Sparta Pivaři AC",
      "home": true,
-     "score": "",
+     "score": "1:3",
      "official": false,
      "forfeit": false
     },
@@ -83457,7 +83787,8 @@
      "opponent": "Vojenské lesy B",
      "home": false,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -83467,7 +83798,8 @@
      "opponent": "Těsně vedle",
      "home": true,
      "score": "3:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -83477,7 +83809,8 @@
      "opponent": "Vo",
      "home": false,
      "score": "0:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -83487,7 +83820,8 @@
      "opponent": "Pyjavíce FK",
      "home": false,
      "score": "5:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -83497,7 +83831,8 @@
      "opponent": "Ol´school Fellas BK",
      "home": true,
      "score": "1:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -83507,7 +83842,8 @@
      "opponent": "Nekopnem si FC",
      "home": false,
      "score": "1:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -83517,7 +83853,8 @@
      "opponent": "InBev Tigers",
      "home": true,
      "score": "5:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -83527,7 +83864,8 @@
      "opponent": "Kolíci",
      "home": false,
      "score": "2:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -83537,7 +83875,8 @@
      "opponent": "Kipsta FC",
      "home": true,
      "score": "1:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -83547,7 +83886,8 @@
      "opponent": "Chrontodont ARV",
      "home": false,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -83557,7 +83897,8 @@
      "opponent": "Bába FC",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "zelená, černo-fialová"
@@ -83821,6 +84162,17 @@
    "name": "Reage boys",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "STER3",
+     "opponent": "Tuscarora 03",
+     "home": false,
+     "score": "2:4",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:30",
@@ -83928,17 +84280,6 @@
      "home": true,
      "score": "2:5",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "STER3",
-     "opponent": "Tuscarora 03",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -86277,6 +86618,17 @@
    "name": "Rošambo",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:15",
+     "venue_code": "HANSP",
+     "opponent": "Yellow Dildos B",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -86384,17 +86736,6 @@
      "home": false,
      "score": "17:0",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:15",
-     "venue_code": "HANSP",
-     "opponent": "Yellow Dildos B",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -87059,7 +87400,8 @@
      "opponent": "Slavoj Houslice",
      "home": false,
      "score": "6:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -87069,7 +87411,8 @@
      "opponent": "Paprication",
      "home": false,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -87079,7 +87422,8 @@
      "opponent": "Matadores FC",
      "home": true,
      "score": "4:11",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -87089,7 +87433,8 @@
      "opponent": "Lunochod 1.MFK A",
      "home": false,
      "score": "15:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -87099,7 +87444,8 @@
      "opponent": "J.R.Club B",
      "home": true,
      "score": "7:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -87109,7 +87455,8 @@
      "opponent": "Dynamo Žižkov",
      "home": false,
      "score": "1:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -87119,7 +87466,8 @@
      "opponent": "Hertha Hostivice",
      "home": true,
      "score": "3:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -87129,7 +87477,8 @@
      "opponent": "Warrior MAC B",
      "home": false,
      "score": "6:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -87139,7 +87488,8 @@
      "opponent": "Blamáž FK",
      "home": true,
      "score": "7:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -87149,7 +87499,8 @@
      "opponent": "DHL Brohemians",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -87159,7 +87510,8 @@
      "opponent": "Modrý Svině A",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "bílá, černá"
@@ -87441,7 +87793,8 @@
      "opponent": "Rito Pls",
      "home": false,
      "score": "3:18",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -87451,7 +87804,8 @@
      "opponent": "Huňáč PK B",
      "home": true,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -87461,7 +87815,8 @@
      "opponent": "BP AC",
      "home": false,
      "score": "9:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -87471,7 +87826,8 @@
      "opponent": "Trops 1.SK",
      "home": true,
      "score": "0:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -87481,7 +87837,8 @@
      "opponent": "Youngsters FC A",
      "home": false,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -87491,7 +87848,8 @@
      "opponent": "Hostivař AC",
      "home": false,
      "score": "2:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -87501,7 +87859,8 @@
      "opponent": "Hajduk Hůrka A",
      "home": true,
      "score": "0:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -87511,7 +87870,8 @@
      "opponent": "AT FK",
      "home": false,
      "score": "5:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -87521,7 +87881,8 @@
      "opponent": "Černý koně TMK",
      "home": true,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -87531,7 +87892,8 @@
      "opponent": "Defect Praha",
      "home": false,
      "score": "0:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -87541,7 +87903,8 @@
      "opponent": "UTS Vršovice",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "modrá, žlutá"
@@ -88676,7 +89039,7 @@
      "venue_code": "DEKAN",
      "opponent": "Warrior MAC A",
      "home": true,
-     "score": "",
+     "score": "8:8",
      "official": false,
      "forfeit": false
     },
@@ -89162,6 +89525,17 @@
    "name": "Santovi Sobi",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "BECH",
+     "opponent": "Princ Praha FC",
+     "home": true,
+     "score": "7:3",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:30",
@@ -89269,17 +89643,6 @@
      "home": false,
      "score": "5:0",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "BECH",
-     "opponent": "Princ Praha FC",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -96003,7 +96366,7 @@
      "venue_code": "HOSTI",
      "opponent": "Ramutant CF",
      "home": false,
-     "score": "",
+     "score": "1:3",
      "official": false,
      "forfeit": false
     },
@@ -96134,7 +96497,7 @@
      "venue_code": "BECH",
      "opponent": "Nalejto 1.FC",
      "home": true,
-     "score": "",
+     "score": "6:7",
      "official": false,
      "forfeit": false
     },
@@ -100374,6 +100737,17 @@
    "name": "Sváteční mančaft",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "STER2",
+     "opponent": "64! FC Kobylisy A",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:30",
@@ -100481,17 +100855,6 @@
      "home": false,
      "score": "1:4",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "STER2",
-     "opponent": "64! FC Kobylisy A",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -102826,7 +103189,8 @@
      "opponent": "Vo",
      "home": false,
      "score": "4:8",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -102836,7 +103200,8 @@
      "opponent": "Rapid Libeň",
      "home": false,
      "score": "3:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -102846,7 +103211,8 @@
      "opponent": "Pyjavíce FK",
      "home": true,
      "score": "0:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -102856,7 +103222,8 @@
      "opponent": "Ol´school Fellas BK",
      "home": false,
      "score": "0:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -102866,7 +103233,8 @@
      "opponent": "Nekopnem si FC",
      "home": true,
      "score": "8:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -102876,7 +103244,8 @@
      "opponent": "Kolíci",
      "home": true,
      "score": "4:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -102886,7 +103255,8 @@
      "opponent": "Kipsta FC",
      "home": false,
      "score": "1:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -102896,7 +103266,8 @@
      "opponent": "Chrontodont ARV",
      "home": true,
      "score": "6:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -102906,7 +103277,8 @@
      "opponent": "InBev Tigers",
      "home": false,
      "score": "2:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -102916,7 +103288,8 @@
      "opponent": "Bába FC",
      "home": false,
      "score": "3:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -102926,7 +103299,8 @@
      "opponent": "Vojenské lesy B",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "bílo-modrá, červeno-černá"
@@ -105315,7 +105689,7 @@
      "venue_code": "STER3",
      "opponent": "Botostroj SK",
      "home": true,
-     "score": "",
+     "score": "13:3",
      "official": false,
      "forfeit": false
     },
@@ -106434,6 +106808,17 @@
    "name": "Tuscarora 03",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "STER3",
+     "opponent": "Reage boys",
+     "home": true,
+     "score": "2:4",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:30",
@@ -106541,17 +106926,6 @@
      "home": false,
      "score": "2:2",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "STER3",
-     "opponent": "Reage boys",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -108859,6 +109233,17 @@
    "name": "Ukradený širáci",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "BECH",
+     "opponent": "Lucián FC B",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -108966,17 +109351,6 @@
      "home": false,
      "score": "3:7",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "BECH",
-     "opponent": "Lucián FC B",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -109609,7 +109983,7 @@
      "venue_code": "STER1",
      "opponent": "Die Bombardieren",
      "home": false,
-     "score": "",
+     "score": "5:0",
      "official": false,
      "forfeit": false
     },
@@ -110264,7 +110638,7 @@
      "venue_code": "CESMI",
      "opponent": "M+M Star FC",
      "home": true,
-     "score": "",
+     "score": "13:2",
      "official": false,
      "forfeit": false
     },
@@ -110657,7 +111031,7 @@
      "venue_code": "ZAK",
      "opponent": "Enchillada",
      "home": true,
-     "score": "",
+     "score": "3:2",
      "official": false,
      "forfeit": false
     },
@@ -112474,6 +112848,17 @@
    "name": "Vibromax 1985",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "HOSTI",
+     "opponent": "K.T.S. FC",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:15",
@@ -112581,17 +112966,6 @@
      "home": true,
      "score": "2:1",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "HOSTI",
-     "opponent": "K.T.S. FC",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -113496,7 +113870,8 @@
      "opponent": "Těsně vedle",
      "home": true,
      "score": "4:8",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -113506,7 +113881,8 @@
      "opponent": "Kolíci",
      "home": false,
      "score": "8:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -113516,7 +113892,8 @@
      "opponent": "Rapid Libeň",
      "home": true,
      "score": "0:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -113526,7 +113903,8 @@
      "opponent": "Kipsta FC",
      "home": false,
      "score": "3:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -113536,7 +113914,8 @@
      "opponent": "Pyjavíce FK",
      "home": true,
      "score": "1:11",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -113546,7 +113925,8 @@
      "opponent": "Chrontodont ARV",
      "home": false,
      "score": "4:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -113556,7 +113936,8 @@
      "opponent": "Ol´school Fellas BK",
      "home": true,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -113566,7 +113947,8 @@
      "opponent": "Bába FC",
      "home": false,
      "score": "12:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -113576,7 +113958,8 @@
      "opponent": "Nekopnem si FC",
      "home": true,
      "score": "2:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -113586,7 +113969,8 @@
      "opponent": "Vojenské lesy B",
      "home": false,
      "score": "10:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -113596,7 +113980,8 @@
      "opponent": "InBev Tigers",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "modrá, bílá"
@@ -114384,6 +114769,17 @@
    "name": "Vošach gang-bang",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:30",
+     "venue_code": "DEKAN",
+     "opponent": "Hustá pěna FC",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -114491,17 +114887,6 @@
      "home": false,
      "score": "3:1",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:30",
-     "venue_code": "DEKAN",
-     "opponent": "Hustá pěna FC",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -114777,6 +115162,17 @@
    "name": "VSK MFF UK Praha A",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "STER1",
+     "opponent": "IQ Landia",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "20:45",
@@ -114884,17 +115280,6 @@
      "home": false,
      "score": "6:0",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "STER1",
-     "opponent": "IQ Landia",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -115951,7 +116336,7 @@
      "venue_code": "DEKAN",
      "opponent": "Santa Tranta PC C",
      "home": false,
-     "score": "",
+     "score": "8:8",
      "official": false,
      "forfeit": false
     },
@@ -116083,7 +116468,8 @@
      "opponent": "J.R.Club B",
      "home": true,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -116093,7 +116479,8 @@
      "opponent": "Dynamo Žižkov",
      "home": false,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -116103,7 +116490,8 @@
      "opponent": "Hertha Hostivice",
      "home": true,
      "score": "0:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -116113,7 +116501,8 @@
      "opponent": "Slavoj Houslice",
      "home": true,
      "score": "7:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -116123,7 +116512,8 @@
      "opponent": "Blamáž FK",
      "home": false,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -116133,7 +116523,8 @@
      "opponent": "Modrý Svině A",
      "home": false,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -116143,7 +116534,8 @@
      "opponent": "DHL Brohemians",
      "home": true,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -116153,7 +116545,8 @@
      "opponent": "Růžoví delfínci 97,2",
      "home": true,
      "score": "6:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -116163,7 +116556,8 @@
      "opponent": "Paprication",
      "home": false,
      "score": "8:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -116173,7 +116567,8 @@
      "opponent": "Matadores FC",
      "home": true,
      "score": "3:8",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -116183,7 +116578,8 @@
      "opponent": "Lunochod 1.MFK A",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "černá, bílá"
@@ -116578,6 +116974,17 @@
    "name": "XXX",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:45",
+     "venue_code": "STER3",
+     "opponent": "Olexton FC",
+     "home": false,
+     "score": "3:6",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:30",
@@ -116685,17 +117092,6 @@
      "home": true,
      "score": "5:1",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:45",
-     "venue_code": "STER3",
-     "opponent": "Olexton FC",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -116829,6 +117225,17 @@
    "name": "Yamato Day 22",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "20:30",
+     "venue_code": "HANSP",
+     "opponent": "Pivovar Moucha FC",
+     "home": false,
+     "score": "1:2",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:15",
@@ -116936,17 +117343,6 @@
      "home": true,
      "score": "6:0",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "20:30",
-     "venue_code": "HANSP",
-     "opponent": "Pivovar Moucha FC",
-     "home": false,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
@@ -117080,6 +117476,17 @@
    "name": "Yellow Dildos B",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:15",
+     "venue_code": "HANSP",
+     "opponent": "Rošambo",
+     "home": false,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "18:00",
@@ -117188,17 +117595,6 @@
      "score": "3:1",
      "official": true,
      "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:15",
-     "venue_code": "HANSP",
-     "opponent": "Rošambo",
-     "home": false,
-     "score": "",
-     "official": false,
-     "forfeit": false
     }
    ],
    "colours": "žlutá"
@@ -117218,7 +117614,8 @@
      "opponent": "BP AC",
      "home": true,
      "score": "11:0",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -117228,7 +117625,8 @@
      "opponent": "Černý koně TMK",
      "home": false,
      "score": "2:8",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -117238,7 +117636,8 @@
      "opponent": "Trops 1.SK",
      "home": true,
      "score": "1:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -117248,7 +117647,8 @@
      "opponent": "Defect Praha",
      "home": false,
      "score": "2:7",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -117258,7 +117658,8 @@
      "opponent": "Sací komando Modřany",
      "home": true,
      "score": "4:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -117268,7 +117669,8 @@
      "opponent": "UTS Vršovice",
      "home": false,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -117278,7 +117680,8 @@
      "opponent": "Hostivař AC",
      "home": true,
      "score": "3:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -117288,7 +117691,8 @@
      "opponent": "Rito Pls",
      "home": false,
      "score": "1:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -117298,7 +117702,8 @@
      "opponent": "Hajduk Hůrka A",
      "home": true,
      "score": "5:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -117308,7 +117713,8 @@
      "opponent": "Huňáč PK B",
      "home": false,
      "score": "1:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -117318,7 +117724,8 @@
      "opponent": "AT FK",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "zelená, černá"
@@ -117971,7 +118378,8 @@
      "opponent": "Zde je místo ...",
      "home": false,
      "score": "3:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -117981,7 +118389,8 @@
      "opponent": "Tohle není hokej?",
      "home": false,
      "score": "2:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -117991,7 +118400,8 @@
      "opponent": "Nulová šance",
      "home": true,
      "score": "8:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -118001,7 +118411,8 @@
      "opponent": "Kluci z Vršovic",
      "home": false,
      "score": "6:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -118011,7 +118422,8 @@
      "opponent": "Gremio",
      "home": true,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -118021,7 +118433,8 @@
      "opponent": "Dromedarians Praha",
      "home": false,
      "score": "5:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -118031,7 +118444,8 @@
      "opponent": "1.FP Praha",
      "home": false,
      "score": "2:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -118041,7 +118455,8 @@
      "opponent": "Intertoto",
      "home": true,
      "score": "0:5",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -118051,7 +118466,8 @@
      "opponent": "Mestek 97 FC",
      "home": false,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -118061,7 +118477,8 @@
      "opponent": "Bandidoz",
      "home": true,
      "score": "0:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -118071,7 +118488,8 @@
      "opponent": "Orange Predators B",
      "home": true,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "žlutá, modrá"
@@ -118222,7 +118640,8 @@
      "opponent": "Zavináč FC",
      "home": true,
      "score": "3:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 9,
@@ -118232,7 +118651,8 @@
      "opponent": "Bandidoz",
      "home": false,
      "score": "2:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 8,
@@ -118242,7 +118662,8 @@
      "opponent": "Tohle není hokej?",
      "home": true,
      "score": "3:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 7,
@@ -118252,7 +118673,8 @@
      "opponent": "1.FP Praha",
      "home": false,
      "score": "3:4",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 6,
@@ -118262,7 +118684,8 @@
      "opponent": "Nulová šance",
      "home": true,
      "score": "4:6",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 5,
@@ -118272,7 +118695,8 @@
      "opponent": "Intertoto",
      "home": false,
      "score": "7:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 4,
@@ -118282,7 +118706,8 @@
      "opponent": "Kluci z Vršovic",
      "home": true,
      "score": "2:9",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 3,
@@ -118292,7 +118717,8 @@
      "opponent": "Mestek 97 FC",
      "home": false,
      "score": "4:2",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 2,
@@ -118302,7 +118728,8 @@
      "opponent": "Gremio",
      "home": true,
      "score": "5:3",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 1,
@@ -118312,7 +118739,8 @@
      "opponent": "Orange Predators B",
      "home": false,
      "score": "2:1",
-     "official": true
+     "official": true,
+     "forfeit": false
     },
     {
      "round": 11,
@@ -118322,7 +118750,8 @@
      "opponent": "Dromedarians Praha",
      "home": false,
      "score": "",
-     "official": false
+     "official": false,
+     "forfeit": false
     }
    ],
    "colours": "žlutá"
@@ -118466,6 +118895,17 @@
    "name": "Zelení lenochodi FC",
    "fixtures": [
     {
+     "round": 11,
+     "date": "St 9.12.26",
+     "time": "19:15",
+     "venue_code": "ZAK",
+     "opponent": "Hlavonožci na niti FC",
+     "home": true,
+     "score": "",
+     "official": false,
+     "forfeit": false
+    },
+    {
      "round": 10,
      "date": "St 25.11.26",
      "time": "19:30",
@@ -118573,17 +119013,6 @@
      "home": false,
      "score": "2:5",
      "official": true,
-     "forfeit": false
-    },
-    {
-     "round": 11,
-     "date": "St 9.12.26",
-     "time": "19:15",
-     "venue_code": "ZAK",
-     "opponent": "Hlavonožci na niti FC",
-     "home": true,
-     "score": "",
-     "official": false,
      "forfeit": false
     }
    ],
