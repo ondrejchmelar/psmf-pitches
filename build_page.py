@@ -1876,25 +1876,36 @@ function groupBlock(t) {
     if (behind.get(m.home) > 0 && behind.get(m.away) > 0) {
       fresh.push(m); behind.set(m.home, behind.get(m.home) - 1); behind.set(m.away, behind.get(m.away) - 1);
     }
-  const pend = new Set();
-  if (fresh.length) {
+  // A score phoned in but not yet confirmed can still change, so the race is
+  // also run with those matches open again: a verdict that holds only on them
+  // is marked as provisional rather than stated as settled.
+  const pend = new Set(), unconf = fresh.filter(m => !m.of);
+  for (const m of unconf) { pend.add(m.home); pend.add(m.away); }
+  const fold = (ms, pl) => {
     const rs = new Map(g.r.map(r => [r[0], r.slice()]));
     const add = (n, f, a) => { const r = rs.get(n); r[1]++; r[5] += f; r[6] += a;
       if (f > a) { r[2]++; r[7] += 2; } else if (f === a) { r[3]++; r[7]++; } else r[4]++; };
-    for (const m of fresh) { add(m.home, m.hg, m.ag); add(m.away, m.ag, m.hg);
-      if (!m.of) { pend.add(m.home); pend.add(m.away); } }
+    for (const m of ms) { add(m.home, m.hg, m.ag); add(m.away, m.ag, m.hg); }
     // Re-ordered by the same rules the race uses; where they cannot split two
     // sides, psmf.cz's own order stands.
-    const r0 = g.r.map(r => rs.get(r[0])), T = tieBase(r0, played, []);
+    const r0 = g.r.map(r => rs.get(r[0])), T = tieBase(r0, pl, []);
     const at = new Map(r0.map((r, i) => [r[0], i]));
-    const r1 = r0.slice().sort((p, q) => {
+    return r0.slice().sort((p, q) => {
       if (p[7] !== q[7]) return q[7] - p[7];
       const tied = r0.map((r, i) => i).filter(i => r0[i][7] === p[7]);
       const v = tieCmp(T, tied, at.get(p[0]), at.get(q[0]), []);
       return v === 1 ? 1 : v === 0 ? -1 : at.get(p[0]) - at.get(q[0]);
     });
-    g = {...g, r: r1};
+  };
+  let open = null;
+  if (unconf.length) {
+    const lOff = left.concat(unconf.map(m => ({home: m.home, away: m.away, d: m.d})));
+    lOff.played = played.filter(m => !unconf.includes(m));
+    const rOff = fold(fresh.filter(m => m.of), lOff.played);
+    const rc = groupRace(rOff, lOff);
+    open = {n: lOff.length, at: new Map(rOff.map((r, i) => [r[0], [i + 1, rc.best[i], rc.worst[i]]]))};
   }
+  if (fresh.length) g = {...g, r: fold(fresh, played)};
   const race = left.length ? groupRace(g.r, left) : null;
   const pos = new Map(g.r.map((r, i) => [r[0], i + 1]));
   const wi = whatIf(t, g, left, pos);
@@ -1920,10 +1931,12 @@ function groupBlock(t) {
     const lo = race ? race.best[i] : p, hi = race ? race.worst[i] : p;
     // Where it stands: sure of going up, sure of going down, or still playing
     // for one of them. A third that may go up across groups is never "sure".
-    const st = !left.length
+    const stOf = (p, lo, hi, nl) => !nl
       ? (up.has(p) ? 'upd' : dn.has(p) ? 'dn' : third && p === 3 ? 't3' : '')
       : hi <= lastUp ? 'up' : lo >= firstDn ? 'dn'
       : lo === 1 && hi === N ? '' : lo <= lastUp || (third && lo <= 3) ? 'upr' : hi >= firstDn ? 'dnr' : '';
+    const st = stOf(p, lo, hi, left.length);
+    const firm = !open || ['', 'upr', 'dnr'].includes(st) || stOf(...open.at.get(n), open.n) === st;
     const rng = lo === hi ? `${lo}.` : `${lo}.–${hi}.`;
     const opp = kitByName.get(n.toLowerCase());
     return `<tr class="${cls}">
@@ -1931,7 +1944,7 @@ function groupBlock(t) {
       <td><span class="tn">${n === t.name ? esc(n) : teamLink(n)}${opp ? kit(opp.sw, opp.kit) : ''}</span></td>
       <td class="num hx">${z}${pend.has(n) ? '<sup title="Včetně předběžného výsledku">*</sup>' : ''}</td><td class="num hx">${v}–${d}–${l}</td><td class="num b">${b}${ded ? `<sup title="Odečteno ${-ded} b.">&minus;${-ded}</sup>` : ''}</td>
       <td class="num sk">${gf}:${ga}</td>
-      <td class="out">${st ? `<span class="st ${st}">${TAGS[st]}</span>` : lo === 1 && hi === N ? '' : '<span class="st">—</span>'}${
+      <td class="out">${st ? `<span class="st ${st}"${firm ? '' : ' title="Podle předběžných výsledků"'}>${TAGS[st]}${firm ? '' : '*'}</span>` : lo === 1 && hi === N ? '' : '<span class="st">—</span>'}${
         left.length ? `<span class="rng" title="Kde ještě může skončit">${rng}</span>` : ''}</td>
       ${left.length ? `<td><div class="rgbar${n === t.name ? ' me' : ''}">${zones}
         <b class="rspan ${hi <= lastUp ? 'up' : lo >= firstDn ? 'dn' : ''}" style="left:${X(lo)};width:${W(hi - lo)}"></b><b class="rdot" style="left:${X(p)}"></b></div></td>
@@ -1949,7 +1962,7 @@ function groupBlock(t) {
   const dnTxt = g.dn.length ? `sestupuje ${g.dn.length === 1 ? g.dn[0] + '.' : firstDn + '.–' + Math.max(...g.dn) + '.'}` : 'nikdo nesestupuje';
   const togo = left.length ? `zbývá ${left.length} ${left.length === 1 ? 'zápas' : left.length < 5 ? 'zápasy' : 'zápasů'}` : 'dohráno';
   const legend = `<p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(t.div)}, ${togo}</span>${pend.size
-    ? '<span>* včetně předběžných výsledků, které ještě nepotvrdil rozhodčí</span>' : ''}</p>`;
+    ? '<span>* předběžné: počítá s výsledky, které ještě nepotvrdil rozhodčí</span>' : ''}</p>`;
   return {table: `${wi}<div class="scroll gt"><table>
       <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num">B</th><th class="num sk">Skóre</th>
       <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th>${left.length ? `<th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th>Zbývá</th>` : ''}</tr></thead>
