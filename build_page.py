@@ -1822,7 +1822,7 @@ function whatIf(t, g, left, pos) {
 }
 
 function groupBlock(t) {
-  const g = D.groups && D.groups[t.div];
+  let g = D.groups && D.groups[t.div];
   if (!g) return null;
   const N = g.r.length;
   const members = new Set(g.r.map(r => r[0]));
@@ -1838,7 +1838,7 @@ function groupBlock(t) {
       if (seen.has(key)) continue;
       seen.add(key);
       const p = (f.s || '').split(':').map(Number);
-      if (p.length === 2 && !p.some(isNaN)) played.push({home, away, hg: p[0], ag: p[1]});
+      if (p.length === 2 && !p.some(isNaN)) played.push({home, away, hg: p[0], ag: p[1], d: f.d, of: f.of});
       else left.push({home, away, d: f.d, t: f.t, c: f.c});
     }
   }
@@ -1861,6 +1861,40 @@ function groupBlock(t) {
     left.push(m); owed.set(m.home, owed.get(m.home) - 1); owed.set(m.away, owed.get(m.away) - 1);
   }
   left.played = played;
+  // psmf.cz's výsledná table lags the scores: the morning after a round it had
+  // none of the scores phoned in the night before (průběžná had some). Those
+  // matches had nowhere to go: scored, so not left to play, and not in the
+  // table either -- the last round simply vanished, and in December 7-G read
+  // "Zavináč sestupuje" when Zavináč had just won and we had lost. Fold every
+  // score the table has not yet counted into it, latest first, while both sides
+  // are short of their scored matches, and say so under the table.
+  const scored = new Map();
+  for (const m of played) for (const n of [m.home, m.away]) scored.set(n, (scored.get(n) || 0) + 1);
+  const behind = new Map(g.r.map(r => [r[0], (scored.get(r[0]) || 0) - r[1]]));
+  const fresh = [];
+  for (const m of played.slice().sort((a, b) => when(b) - when(a)))
+    if (behind.get(m.home) > 0 && behind.get(m.away) > 0) {
+      fresh.push(m); behind.set(m.home, behind.get(m.home) - 1); behind.set(m.away, behind.get(m.away) - 1);
+    }
+  const pend = new Set();
+  if (fresh.length) {
+    const rs = new Map(g.r.map(r => [r[0], r.slice()]));
+    const add = (n, f, a) => { const r = rs.get(n); r[1]++; r[5] += f; r[6] += a;
+      if (f > a) { r[2]++; r[7] += 2; } else if (f === a) { r[3]++; r[7]++; } else r[4]++; };
+    for (const m of fresh) { add(m.home, m.hg, m.ag); add(m.away, m.ag, m.hg);
+      if (!m.of) { pend.add(m.home); pend.add(m.away); } }
+    // Re-ordered by the same rules the race uses; where they cannot split two
+    // sides, psmf.cz's own order stands.
+    const r0 = g.r.map(r => rs.get(r[0])), T = tieBase(r0, played, []);
+    const at = new Map(r0.map((r, i) => [r[0], i]));
+    const r1 = r0.slice().sort((p, q) => {
+      if (p[7] !== q[7]) return q[7] - p[7];
+      const tied = r0.map((r, i) => i).filter(i => r0[i][7] === p[7]);
+      const v = tieCmp(T, tied, at.get(p[0]), at.get(q[0]), []);
+      return v === 1 ? 1 : v === 0 ? -1 : at.get(p[0]) - at.get(q[0]);
+    });
+    g = {...g, r: r1};
+  }
   const race = left.length ? groupRace(g.r, left) : null;
   const pos = new Map(g.r.map((r, i) => [r[0], i + 1]));
   const wi = whatIf(t, g, left, pos);
@@ -1895,7 +1929,7 @@ function groupBlock(t) {
     return `<tr class="${cls}">
       <td class="pos">${p}.</td>
       <td><span class="tn">${n === t.name ? esc(n) : teamLink(n)}${opp ? kit(opp.sw, opp.kit) : ''}</span></td>
-      <td class="num hx">${z}</td><td class="num hx">${v}–${d}–${l}</td><td class="num b">${b}${ded ? `<sup title="Odečteno ${-ded} b.">&minus;${-ded}</sup>` : ''}</td>
+      <td class="num hx">${z}${pend.has(n) ? '<sup title="Včetně předběžného výsledku">*</sup>' : ''}</td><td class="num hx">${v}–${d}–${l}</td><td class="num b">${b}${ded ? `<sup title="Odečteno ${-ded} b.">&minus;${-ded}</sup>` : ''}</td>
       <td class="num sk">${gf}:${ga}</td>
       <td class="out">${st ? `<span class="st ${st}">${TAGS[st]}</span>` : lo === 1 && hi === N ? '' : '<span class="st">—</span>'}${
         left.length ? `<span class="rng" title="Kde ještě může skončit">${rng}</span>` : ''}</td>
@@ -1914,7 +1948,8 @@ function groupBlock(t) {
   const upTxt = g.up.length ? `postupuje ${g.up.length === 1 ? '1.' : '1.–' + lastUp + '.'}${third ? ', 3. možná' : ''}` : 'nejvyšší liga';
   const dnTxt = g.dn.length ? `sestupuje ${g.dn.length === 1 ? g.dn[0] + '.' : firstDn + '.–' + Math.max(...g.dn) + '.'}` : 'nikdo nesestupuje';
   const togo = left.length ? `zbývá ${left.length} ${left.length === 1 ? 'zápas' : left.length < 5 ? 'zápasy' : 'zápasů'}` : 'dohráno';
-  const legend = `<p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(t.div)}, ${togo}</span></p>`;
+  const legend = `<p class="gtleg"><span><i class="zu"></i>${upTxt}</span><span><i class="zd"></i>${dnTxt}</span><span>skupina ${esc(t.div)}, ${togo}</span>${pend.size
+    ? '<span>* včetně předběžných výsledků, které ještě nepotvrdil rozhodčí</span>' : ''}</p>`;
   return {table: `${wi}<div class="scroll gt"><table>
       <thead><tr><th></th><th>Tým</th><th class="num hx">Z</th><th class="num hx">V–R–P</th><th class="num">B</th><th class="num sk">Skóre</th>
       <th title="Kde ještě může skončit podle všech možných výsledků zbývajících zápasů">Výhled</th>${left.length ? `<th class="track">Kde ještě může skončit<div class="rgax">${axis}</div></th><th>Zbývá</th>` : ''}</tr></thead>
